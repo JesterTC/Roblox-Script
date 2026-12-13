@@ -4,7 +4,70 @@ local ACCESS_CODES = {
 	PREFIX .. "ImportBackup=True",
 	PREFIX .. "root@owner:~$ panel",
 }
-local TOGGLE_KEY = Enum.KeyCode.RightShift
+----------------------------------------------------------------------
+-- KEYBINDS: change these to whatever you like.
+--   Aimbot / ESP / Freecam / Noclip are single letters (A-Z, not W A S D).
+--   UI can be any keyboard key. Roblox has no separate "RightEnter": Return is the Enter key and
+--   KeypadEnter is the numpad Enter. Leave UI on Return and BOTH Enter keys open / close the window.
+--   AimHold can be any keyboard key or MouseButton1 / MouseButton2 / MouseButton3.
+----------------------------------------------------------------------
+local KEYBINDS = {
+	UI      = Enum.KeyCode.Return,
+	Aimbot  = Enum.KeyCode.E,
+	ESP     = Enum.KeyCode.H,
+	Freecam = Enum.KeyCode.M,
+	Noclip  = Enum.KeyCode.N,
+	AimHold = Enum.UserInputType.MouseButton2,
+}
+
+local KeyUtil = {
+	defaults = {
+		UI = Enum.KeyCode.Return, Aimbot = Enum.KeyCode.E, ESP = Enum.KeyCode.H, Freecam = Enum.KeyCode.M,
+		Noclip = Enum.KeyCode.N, AimHold = Enum.UserInputType.MouseButton2,
+	},
+	letterOnly = { Aimbot = true, ESP = true, Freecam = true, Noclip = true },
+	reserved = { W = true, A = true, S = true, D = true },
+}
+function KeyUtil.isMouseAim(v)
+	return v == Enum.UserInputType.MouseButton1 or v == Enum.UserInputType.MouseButton2 or v == Enum.UserInputType.MouseButton3
+end
+-- returns the KeyCode if it is a single letter that is allowed, otherwise nil + the reason
+function KeyUtil.valid(k)
+	local n = k and k.Name
+	if not (typeof(k) == "EnumItem" and k.EnumType == Enum.KeyCode and n and #n == 1 and n:match("^%a$")) then
+		return nil, "this bind needs a single letter (A-Z)"
+	end
+	if KeyUtil.reserved[n] then
+		return nil, n .. " is used for movement, pick another letter"
+	end
+	return k
+end
+-- KEYBINDS entry -> key (falls back to the default if the entry isn't allowed for that bind)
+function KeyUtil.make(name)
+	local v = KEYBINDS[name]
+	if type(v) == "string" then
+		local ok, kc = pcall(function()
+			return Enum.KeyCode[v]
+		end)
+		v = ok and kc or nil
+	end
+	local good = false
+	if typeof(v) == "EnumItem" then
+		if KeyUtil.letterOnly[name] then
+			good = KeyUtil.valid(v) ~= nil
+		elseif name == "AimHold" then
+			good = v.EnumType == Enum.KeyCode or KeyUtil.isMouseAim(v)
+		else
+			good = v.EnumType == Enum.KeyCode
+		end
+	end
+	if good then
+		return v
+	end
+	warn(("[TerminalThemes] KEYBINDS.%s is not valid for that bind, using %s"):format(name, KeyUtil.defaults[name].Name))
+	return KeyUtil.defaults[name]
+end
+local TOGGLE_KEY = KeyUtil.make("UI")
 local CONSOLE_CODE = PREFIX .. "root@owner:~$ commands" -- secret: opens the command list
 
 local Players = game:GetService("Players")
@@ -396,6 +459,8 @@ local OpenBtn = new("TextButton", {
 bind(OpenBtn, "BackgroundColor3", "Panel")
 bind(OpenBtn, "TextColor3", "Text")
 
+local OnMainHidden = function() end -- replaced once the command list exists
+
 local function setMenu(v)
 	if v == nil then
 		v = not Main.Visible
@@ -406,6 +471,7 @@ local function setMenu(v)
 		Scale.Scale = baseScale * 0.92
 		tween(Scale, { Scale = baseScale }, 0.18)
 	else
+		OnMainHidden()
 		tween(Scale, { Scale = baseScale * 0.92 }, 0.12)
 		task.delay(0.12, function()
 			Main.Visible = false
@@ -1449,16 +1515,16 @@ local function palette()
 end
 
 -- AIMBOT + ESP ------------------------------------------------------------------
-local AIMBOT_KEY, ESP_KEY = Enum.KeyCode.E, Enum.KeyCode.H
-local AIM_HOLD = Enum.UserInputType.MouseButton2 -- hold to aim (while AimHold is on)
-local Aim = { On = false, FOV = 150, Smooth = 0.35, Hold = true, Team = false, Wall = true, ShowFOV = true, Head = true }
+local AIMBOT_KEY, ESP_KEY = KeyUtil.make("Aimbot"), KeyUtil.make("ESP")
+local AIM_HOLD = KeyUtil.make("AimHold") -- hold to aim (while AimHold is on)
+local Aim = { On = false, FOV = 150, Smooth = 0.35, Hold = true, Team = true, Wall = true, ShowFOV = true, Head = true }
 local setAimbot, setESP
 local ESPOpt = { On = false, Highlight = true, Text = true }
-local FREECAM_KEY = Enum.KeyCode.M
+local FREECAM_KEY = KeyUtil.make("Freecam")
 local Freecam = { On = false, Speed = 48 }
 local setFreecam
-local NOCLIP_KEY = Enum.KeyCode.N
-local Noclip = { On = false }
+local NOCLIP_KEY = KeyUtil.make("Noclip")
+local Noclip = { On = false, Full = false }
 local setNoclip
 
 local function parseBool(arg)
@@ -1800,7 +1866,7 @@ local CMD_LIST = {
 	{ ">_TerminalSettings=True / False", "adds (or removes) a SETTINGS tab inside the terminal window: aimbot FOV, strength, toggles, ESP, freecam and key binds. Alias: >_Settings" },
 	{ ">_Help", "short help in the terminal log" },
 	{ ">_Hide", "hides ALL windows (terminal, command list). Aliases: >_Exit, >_Close" },
-	{ ">_Show", "brings the windows back. Alias: >_Open. RightShift does the same" },
+	{ ">_Show", "brings the windows back. Alias: >_Open. The UI key (Enter by default) does the same" },
 	{ ">_Menu", "show / hide the terminal window only (leaves the [ TERMINAL ] button)" },
 	{ ">_Clear", "wipe the terminal log. Alias: >_Cls" },
 	{ h = "COMBAT" },
@@ -1808,9 +1874,10 @@ local CMD_LIST = {
 	{ ">_AimHold=True / False", "True: aim only while the aim key is held. False: always aim while on" },
 	{ ">_ESP=True / False", "player ESP in each player's TEAM COLOR with the team name. Key H toggles it" },
 	{ ">_Freecam=True / False", "free camera. Key M. WASD + Space/Ctrl to fly, Shift = fast, hold right mouse to look, scroll = speed" },
-	{ ">_Noclip=True / False", "walk through walls (R6 and R15). Key N. Only collision is turned off, your character is not changed" },
-	{ ">_Keybind=<command> <key>", "rebind a key, e.g. >_Keybind=Noclip C. Commands: aimbot, esp, freecam, noclip, ui, aimhold. >_Keybind alone lists them" },
+	{ ">_Noclip=True / False", "walk through walls (R6 and R15) but still stand on floors. Key N. >_Noclip=Full also drops you through floors" },
+	{ ">_Keybind=<command> <key>", "rebind a key, e.g. >_Keybind=Noclip C (aimbot / esp / freecam / noclip need a single letter; ui and aimhold can use any key, aimhold also rmb). Commands: aimbot, esp, freecam, noclip, ui, aimhold. >_Keybind alone lists them" },
 	{ h = "THEMES" },
+	{ ">_ThemeMenu=True / False", "adds (or removes) a THEMES tab with every theme, secret ones included. Click a theme to apply it" },
 	{ ">_Themes", "list every theme and show which is active. Alias: >_Ls" },
 	{ ">_Theme=<name>", "Terminal (default). Secret themes work once unlocked" },
 	{ ">_Palette", "print the colors of the current theme" },
@@ -1827,7 +1894,7 @@ local CMD_LIST = {
 	{ "[o] button", "tiny button in the bottom right corner of the terminal: unlocks and applies Olden Days" },
 	{ "[auto] button", "on the startup screen: types the third access code for you" },
 	{ h = "KEYS" },
-	{ "E / H / M / N", "aimbot / ESP / freecam / noclip (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. RightShift = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
+	{ "E / H / M / N", "aimbot / ESP / freecam / noclip (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. Enter = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
 	{ "chat", "every command also works in the Roblox chat when it starts with >_" },
 }
 
@@ -1938,13 +2005,16 @@ do
 	function CmdUIOpen()
 		return Frame.Visible
 	end
+	OnMainHidden = function()
+		Frame.Visible = false
+	end
 end
 
 ----------------------------------------------------------------------
 -- SETTINGS TAB (>_TerminalSettings=True adds a tab INSIDE the main window)
 -- one compact card per hack: AIMBOT, ESP, FREECAM, NOCLIP, WINDOW
 ----------------------------------------------------------------------
-local SettingsUI, SettingsUIOpen
+local SettingsUI, SettingsUIOpen, ThemeUI, ThemeUIOpen
 do
 	local Tabs = new("Frame", {
 		Name = "Tabs", Position = UDim2.fromOffset(12, 32), Size = UDim2.fromOffset(696, 22),
@@ -1960,6 +2030,20 @@ do
 	local SetTab = tabBtn("settings", 94, 90)
 	local SetClose = tabBtn("x", 188, 20)
 	SetTab.Visible, SetClose.Visible = false, false
+
+	local ThemeTab = tabBtn("themes", 212, 90)
+	local ThemeClose = tabBtn("x", 306, 20)
+	ThemeTab.Visible, ThemeClose.Visible = false, false
+
+	local ThemePage = new("Frame", {
+		Name = "ThemePage", Position = UDim2.fromOffset(12, 58), Size = UDim2.fromOffset(696, 370),
+		BackgroundTransparency = 1, Visible = false, ZIndex = 35, Parent = Main,
+	})
+	local ThemeList = new("ScrollingFrame", {
+		Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 3,
+		CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 35, Parent = ThemePage,
+	}, { new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
+	bind(ThemeList, "ScrollBarImageColor3", "Accent")
 
 	local Page = new("Frame", {
 		Name = "SettingsPage", Position = UDim2.fromOffset(12, 58), Size = UDim2.fromOffset(696, 370),
@@ -1979,12 +2063,15 @@ do
 	local function TabRefresh()
 		paint(TermTab, current == "terminal")
 		paint(SetTab, current == "settings")
+		paint(ThemeTab, current == "themes")
 		paint(SetClose, false)
+		paint(ThemeClose, false)
 	end
 	local function showTab(name)
 		current = name
 		Log.Visible = (name == "terminal")
 		Page.Visible = (name == "settings")
+		ThemePage.Visible = (name == "themes")
 		TabRefresh()
 	end
 	TermTab.Activated:Connect(function()
@@ -1992,6 +2079,9 @@ do
 	end)
 	SetTab.Activated:Connect(function()
 		showTab("settings")
+	end)
+	ThemeTab.Activated:Connect(function()
+		showTab("themes")
 	end)
 
 	local refreshers, order = {}, 0
@@ -2002,6 +2092,44 @@ do
 	local function addRefresh(f)
 		table.insert(refreshers, f)
 		f()
+	end
+
+	-- theme rows for the THEMES tab (every theme, secret ones included)
+	do
+		local all = {}
+		for _, n in ipairs(ThemeOrder) do table.insert(all, n) end
+		for _, n in ipairs(SecretOrder) do table.insert(all, n) end
+
+		for i, name in ipairs(all) do
+			local pv = Themes[name].preview
+			local btn = new("TextButton", {
+				Size = UDim2.new(1, -6, 0, 34), BorderSizePixel = 0, AutoButtonColor = false, Text = "",
+				LayoutOrder = i, ZIndex = 36, Parent = ThemeList,
+			}, { stroke("Stroke") })
+			bind(btn, "BackgroundColor3", "Panel")
+			new("Frame", {
+				Position = UDim2.fromOffset(8, 8), Size = UDim2.fromOffset(18, 18), BackgroundColor3 = pv[1],
+				BorderSizePixel = 0, ZIndex = 37, Parent = btn,
+			})
+			new("Frame", {
+				Position = UDim2.fromOffset(28, 8), Size = UDim2.fromOffset(18, 18), BackgroundColor3 = pv[2],
+				BorderSizePixel = 0, ZIndex = 37, Parent = btn,
+			})
+			local lb = new("TextLabel", {
+				Position = UDim2.fromOffset(58, 0), Size = UDim2.new(1, -66, 1, 0), BackgroundTransparency = 1,
+				Font = Enum.Font.Code, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
+				Text = name, ZIndex = 37, Parent = btn,
+			})
+			btn.Activated:Connect(function()
+				SecretUnlocked = true
+				applyTheme(name)
+			end)
+			addRefresh(function()
+				local active = (name == CurrentThemeName)
+				lb.Text = (active and "[*] " or "[ ] ") .. name
+				lb.TextColor3 = active and Theme.Accent or Theme.Text
+			end)
+		end
 	end
 
 	-- two columns of cards ---------------------------------------------------
@@ -2126,30 +2254,46 @@ do
 		addRefresh(refresh)
 	end
 
-	local function cycleRow(label, options, get, set)
+	local KEY_SHORT = {
+		MouseButton1 = "LMB", MouseButton2 = "RMB", MouseButton3 = "MMB", Return = "Enter",
+		KeypadEnter = "NumEnter", RightShift = "RShift", LeftShift = "LShift",
+		RightControl = "RCtrl", LeftControl = "LCtrl",
+	}
+	-- mode: nil = single letter, "key" = any keyboard key, "aim" = keyboard key or mouse button
+	local function keyRow(label, get, set, mode)
 		local row = new("Frame", { Size = UDim2.new(1, 0, 0, 20), BackgroundTransparency = 1, LayoutOrder = nextOrder(), ZIndex = 22, Parent = cur })
 		rowLabel(row, label)
 		local btn = new("TextButton", {
-			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(86, 16),
-			Font = Enum.Font.Code, TextSize = 10, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 23, Parent = row,
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, 0, 0.5, 0), Size = UDim2.fromOffset(mode and 66 or 40, 16),
+			Font = Enum.Font.Code, TextSize = 11, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 23, Parent = row,
 		}, { stroke("Stroke") })
 		bind(btn, "BackgroundColor3", "Elem")
 		bind(btn, "TextColor3", "Accent")
-		local function idx()
-			for i, o in ipairs(options) do
-				if o[2] == get() then
-					return i
-				end
-			end
-			return 0 -- custom bind set with >_Keybind
-		end
 		local function refresh()
-			local o = options[idx()]
-			btn.Text = o and o[1] or get().Name
+			local n = get().Name
+			btn.Text = KEY_SHORT[n] or n
 		end
+		-- click, then press the key (letters only unless this row allows more). Esc cancels.
 		btn.Activated:Connect(function()
-			set(options[idx() % #options + 1][2])
-			refresh()
+			btn.Text = "..."
+			State.BindListen = function(key)
+				if key ~= Enum.KeyCode.Escape then
+					if mode == nil then
+						local k, why = KeyUtil.valid(key)
+						if k then
+							set(k)
+						else
+							addLine("{S}[ XX ] " .. why .. "{/}")
+						end
+					elseif key.EnumType == Enum.KeyCode or (mode == "aim" and KeyUtil.isMouseAim(key)) then
+						set(key)
+					else
+						addLine("{S}[ XX ] pick a keyboard key{/}")
+					end
+				end
+				refresh()
+				RefreshSettings()
+			end
 		end)
 		addRefresh(refresh)
 	end
@@ -2160,53 +2304,37 @@ do
 	toggleRow("Hold key to aim", function() return Aim.Hold end, function(v) Aim.Hold = v end)
 	toggleRow("Show FOV circle", function() return Aim.ShowFOV end, function(v) Aim.ShowFOV = v end)
 	toggleRow("Target head", function() return Aim.Head end, function(v) Aim.Head = v end)
-	toggleRow("Team check", function() return Aim.Team end, function(v) Aim.Team = v end)
 	toggleRow("Wall check", function() return Aim.Wall end, function(v) Aim.Wall = v end)
 	sliderRow("FOV radius", 20, 500, 5, function() return Aim.FOV end, function(v) Aim.FOV = v end,
 		function(v) return v .. " px" end)
 	sliderRow("Strength (1 = snap)", 0.05, 1, 0.05, function() return Aim.Smooth end, function(v) Aim.Smooth = v end,
 		function(v) return string.format("%.2f", v) end)
-	cycleRow("Aim hold key", {
-		{ "Right Mouse", Enum.UserInputType.MouseButton2 }, { "Left Mouse", Enum.UserInputType.MouseButton1 },
-		{ "Q", Enum.KeyCode.Q }, { "Left Shift", Enum.KeyCode.LeftShift }, { "F", Enum.KeyCode.F },
-	}, function() return AIM_HOLD end, function(v) AIM_HOLD = v end)
-	cycleRow("Aimbot key", {
-		{ "E", Enum.KeyCode.E }, { "Z", Enum.KeyCode.Z }, { "X", Enum.KeyCode.X },
-		{ "V", Enum.KeyCode.V }, { "G", Enum.KeyCode.G },
-	}, function() return AIMBOT_KEY end, function(v) AIMBOT_KEY = v end)
+	keyRow("Aim hold key", function() return AIM_HOLD end, function(v) AIM_HOLD = v end, "aim")
+	keyRow("Aimbot key", function() return AIMBOT_KEY end, function(v) AIMBOT_KEY = v end)
 
 	-- ESP (right column) --------------------------------------------------
 	section("ESP", ColR)
 	toggleRow("ESP", function() return ESPOpt.On end, function(v) setESP(v) end)
 	toggleRow("Highlight fill", function() return ESPOpt.Highlight end, function(v) ESPOpt.Highlight = v end)
 	toggleRow("Name / HP tag", function() return ESPOpt.Text end, function(v) ESPOpt.Text = v end)
-	cycleRow("ESP key", {
-		{ "H", Enum.KeyCode.H }, { "J", Enum.KeyCode.J }, { "K", Enum.KeyCode.K },
-		{ "I", Enum.KeyCode.I }, { "B", Enum.KeyCode.B },
-	}, function() return ESP_KEY end, function(v) ESP_KEY = v end)
+	keyRow("ESP key", function() return ESP_KEY end, function(v) ESP_KEY = v end)
 
 	-- FREECAM ---------------------------------------------------------------
 	section("FREECAM", ColR)
 	toggleRow("Freecam", function() return Freecam.On end, function(v) setFreecam(v) end)
 	sliderRow("Speed", 8, 300, 4, function() return Freecam.Speed end, function(v) Freecam.Speed = v end,
 		function(v) return v .. " st/s" end)
-	cycleRow("Freecam key", {
-		{ "M", Enum.KeyCode.M }, { "P", Enum.KeyCode.P }, { "O", Enum.KeyCode.O }, { "U", Enum.KeyCode.U },
-	}, function() return FREECAM_KEY end, function(v) FREECAM_KEY = v end)
+	keyRow("Freecam key", function() return FREECAM_KEY end, function(v) FREECAM_KEY = v end)
 
 	-- NOCLIP ----------------------------------------------------------------
 	section("NOCLIP", ColR)
 	toggleRow("Noclip (walk through walls)", function() return Noclip.On end, function(v) setNoclip(v) end)
-	cycleRow("Noclip key", {
-		{ "N", Enum.KeyCode.N }, { "L", Enum.KeyCode.L }, { "T", Enum.KeyCode.T }, { "Y", Enum.KeyCode.Y },
-	}, function() return NOCLIP_KEY end, function(v) NOCLIP_KEY = v end)
+	toggleRow("Full noclip (floors too)", function() return Noclip.Full end, function(v) Noclip.Full = v end)
+	keyRow("Noclip key", function() return NOCLIP_KEY end, function(v) NOCLIP_KEY = v end)
 
 	-- WINDOW ----------------------------------------------------------------
 	section("WINDOW", ColR)
-	cycleRow("UI toggle key", {
-		{ "Right Shift", Enum.KeyCode.RightShift }, { "Right Ctrl", Enum.KeyCode.RightControl },
-		{ "Insert", Enum.KeyCode.Insert }, { "Delete", Enum.KeyCode.Delete },
-	}, function() return TOGGLE_KEY end, function(v) TOGGLE_KEY = v end)
+	keyRow("UI toggle key", function() return TOGGLE_KEY end, function(v) TOGGLE_KEY = v end, "key")
 
 	RefreshSettings = function()
 		for _, f in ipairs(refreshers) do
@@ -2228,8 +2356,24 @@ do
 	function SettingsUIOpen()
 		return SetTab.Visible
 	end
+	function ThemeUI(v)
+		if v == nil then
+			v = not ThemeTab.Visible
+		end
+		ThemeTab.Visible, ThemeClose.Visible = v, v
+		showTab(v and "themes" or "terminal")
+		if v then
+			RefreshSettings()
+		end
+	end
+	function ThemeUIOpen()
+		return ThemeTab.Visible
+	end
 	SetClose.Activated:Connect(function()
 		SettingsUI(false)
+	end)
+	ThemeClose.Activated:Connect(function()
+		ThemeUI(false)
 	end)
 	TabRefresh()
 end
@@ -2326,50 +2470,80 @@ end
 
 ----------------------------------------------------------------------
 -- NOCLIP (>_Noclip=True, key N) - works on R6 and R15.
--- Only collision is switched off on the character's parts (so you pass through
--- walls). The character itself is untouched: it stays visible, solid-looking and
--- keeps standing on the ground like normal.
+-- Wall mode (default): your own body is untouched, so R6 and R15 behave the same. Every anchored part
+-- touching you from the knees up gets CanCollide off on YOUR client only, so you walk through walls
+-- but still stand on floors. Full mode (Noclip.Full) also disables your own parts (you fall through floors).
 ----------------------------------------------------------------------
 do
-	local touched = setmetatable({}, { __mode = "k" }) -- parts we switched off (they were colliding before)
-	local conn
+	local noclipTouched = {} -- character parts made non-solid (full mode)
+	local noclipWorld = {}   -- walls made passable (wall mode)
+	local NOCLIP_OP = OverlapParams.new()
+	NOCLIP_OP.FilterType = Enum.RaycastFilterType.Exclude
 
-	local function restore()
-		for part in pairs(touched) do
-			if part.Parent then
-				part.CanCollide = true
+	local function restoreNoclipChar()
+		if next(noclipTouched) then
+			for part in pairs(noclipTouched) do
+				if part and part.Parent then
+					part.CanCollide = true
+				end
+			end
+			table.clear(noclipTouched)
+		end
+	end
+
+	local function restoreNoclipWorld(keep)
+		for part in pairs(noclipWorld) do
+			if not (keep and keep[part]) then
+				if part.Parent then
+					part.CanCollide = true
+				end
+				noclipWorld[part] = nil
 			end
 		end
-		table.clear(touched)
 	end
+
+	RunService.Stepped:Connect(function()
+		local char = LocalPlayer.Character
+		if Noclip.On and char then
+			if Noclip.Full then
+				restoreNoclipWorld()
+				for _, part in ipairs(char:GetDescendants()) do
+					if part:IsA("BasePart") and part.CanCollide then
+						noclipTouched[part] = true
+						part.CanCollide = false
+					end
+				end
+			else
+				restoreNoclipChar()
+				local cf, size = char:GetBoundingBox()
+				local width = math.max(size.X, size.Z) + 3
+				local bottom = cf.Position.Y - size.Y / 2 + 1.2 -- skip the feet so the floor stays solid
+				local top = cf.Position.Y + size.Y / 2 + 0.5
+				local boxCF = CFrame.new(cf.Position.X, (bottom + top) / 2, cf.Position.Z)
+				NOCLIP_OP.FilterDescendantsInstances = { char }
+				local seen = {}
+				for _, part in ipairs(Workspace:GetPartBoundsInBox(boxCF, Vector3.new(width, top - bottom, width), NOCLIP_OP)) do
+					if part.Anchored and (part.CanCollide or noclipWorld[part]) then
+						seen[part] = true
+						noclipWorld[part] = true
+						part.CanCollide = false
+					end
+				end
+				restoreNoclipWorld(seen)
+			end
+		else
+			restoreNoclipChar()
+			restoreNoclipWorld()
+		end
+	end)
 
 	function setNoclip(v)
 		if v == nil then
 			v = not Noclip.On
 		end
 		Noclip.On = v
-		if conn then
-			conn:Disconnect()
-			conn = nil
-		end
-		if v then
-			conn = RunService.Stepped:Connect(function()
-				local char = LocalPlayer.Character
-				if not char then
-					return
-				end
-				for _, p in ipairs(char:GetDescendants()) do
-					if p:IsA("BasePart") and p.CanCollide then
-						touched[p] = true
-						p.CanCollide = false
-					end
-				end
-			end)
-		else
-			restore()
-		end
 		RefreshSettings()
-		addLine("{A}[ OK ]{/} noclip: " .. (v and "on" or "off") .. "  {S}(key " .. NOCLIP_KEY.Name .. "){/}")
+		addLine("{A}[ OK ]{/} noclip: " .. (v and (Noclip.Full and "on (full)" or "on") or "off") .. "  {S}(key " .. NOCLIP_KEY.Name .. "){/}")
 	end
 end
 
@@ -2377,12 +2551,12 @@ end
 -- KEYBIND COMMAND (>_Keybind=<command> <key>)
 ----------------------------------------------------------------------
 local Binds = {
-	aimbot = { get = function() return AIMBOT_KEY end, set = function(k) AIMBOT_KEY = k end },
-	esp = { get = function() return ESP_KEY end, set = function(k) ESP_KEY = k end },
-	freecam = { get = function() return FREECAM_KEY end, set = function(k) FREECAM_KEY = k end },
-	noclip = { get = function() return NOCLIP_KEY end, set = function(k) NOCLIP_KEY = k end },
-	ui = { get = function() return TOGGLE_KEY end, set = function(k) TOGGLE_KEY = k end },
-	aimhold = { mouse = true, get = function() return AIM_HOLD end, set = function(k) AIM_HOLD = k end },
+	aimbot = { kind = "letter", get = function() return AIMBOT_KEY end, set = function(k) AIMBOT_KEY = k end },
+	esp = { kind = "letter", get = function() return ESP_KEY end, set = function(k) ESP_KEY = k end },
+	freecam = { kind = "letter", get = function() return FREECAM_KEY end, set = function(k) FREECAM_KEY = k end },
+	noclip = { kind = "letter", get = function() return NOCLIP_KEY end, set = function(k) NOCLIP_KEY = k end },
+	ui = { kind = "key", get = function() return TOGGLE_KEY end, set = function(k) TOGGLE_KEY = k end },
+	aimhold = { kind = "aim", get = function() return AIM_HOLD end, set = function(k) AIM_HOLD = k end },
 }
 local BindOrder = { "aimbot", "esp", "freecam", "noclip", "ui", "aimhold" }
 local BindAlias = { menu = "ui", toggle = "ui", hold = "aimhold", aimkey = "aimhold", fc = "freecam", nc = "noclip" }
@@ -2390,18 +2564,18 @@ local KeyAlias = {
 	rmb = Enum.UserInputType.MouseButton2, rightmouse = Enum.UserInputType.MouseButton2, mouse2 = Enum.UserInputType.MouseButton2,
 	lmb = Enum.UserInputType.MouseButton1, leftmouse = Enum.UserInputType.MouseButton1, mouse1 = Enum.UserInputType.MouseButton1,
 	mmb = Enum.UserInputType.MouseButton3, mouse3 = Enum.UserInputType.MouseButton3,
+	enter = Enum.KeyCode.Return, rightenter = Enum.KeyCode.Return, ["return"] = Enum.KeyCode.Return,
+	keypadenter = Enum.KeyCode.KeypadEnter, numenter = Enum.KeyCode.KeypadEnter,
 	shift = Enum.KeyCode.LeftShift, ctrl = Enum.KeyCode.LeftControl, alt = Enum.KeyCode.LeftAlt,
 }
-local DIGITS = { "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine" }
 
 local function resolveKey(s)
-	local l = (s:lower():gsub("[%s_]", ""))
+	local l = (s:gsub("[%s_]", "")):lower()
 	if KeyAlias[l] then
 		return KeyAlias[l]
 	end
-	local d = tonumber(l)
-	if d and d >= 0 and d <= 9 then
-		return Enum.KeyCode[DIGITS[d + 1]]
+	if #l == 1 and l:match("^%a$") then
+		return Enum.KeyCode[l:upper()]
 	end
 	for _, k in ipairs(Enum.KeyCode:GetEnumItems()) do
 		if k.Name:lower() == l then
@@ -2411,7 +2585,7 @@ local function resolveKey(s)
 end
 
 local function listBinds()
-	addLine("{A}keybinds{/}  {S}usage: >_Keybind=<command> <key>   e.g. >_Keybind=Freecam P{/}")
+	addLine("{A}keybinds{/}  {S}usage: >_Keybind=<command> <key>   e.g. >_Keybind=Freecam P  (aimbot / esp / freecam / noclip = one letter){/}")
 	for _, n in ipairs(BindOrder) do
 		addLine(("  %-8s %s"):format(n, Binds[n].get().Name))
 	end
@@ -2426,9 +2600,14 @@ local function setBind(c, k)
 	end
 	local key = resolveKey(k)
 	if not key then
-		return addLine("{S}unknown key '" .. esc(k) .. "'{/}")
+		return addLine("{S}[ XX ] unknown key '" .. esc(k) .. "'{/}")
 	end
-	if key.EnumType ~= Enum.KeyCode and not b.mouse then
+	if b.kind == "letter" then
+		local ok, why = KeyUtil.valid(key)
+		if not ok then
+			return addLine("{S}[ XX ] " .. c .. ": " .. why .. "{/}")
+		end
+	elseif key.EnumType ~= Enum.KeyCode and not (b.kind == "aim" and KeyUtil.isMouseAim(key)) then
 		return addLine("{S}[ XX ] " .. c .. " needs a keyboard key{/}")
 	end
 	b.set(key)
@@ -2502,10 +2681,28 @@ local function runCommand(raw)
 		end
 		SettingsUI(v)
 		addLine("{A}[ OK ]{/} settings tab: " .. (SettingsUIOpen() and "open" or "closed"))
+	elseif name == "thememenu" then
+		local v = parseBool(arg)
+		if v ~= false then
+			SecretUnlocked = true -- the menu lists every theme, secret ones included
+			if UIHidden then
+				showAll()
+			elseif not Main.Visible then
+				setMenu(true)
+			end
+		end
+		ThemeUI(v)
+		addLine("{A}[ OK ]{/} theme menu: " .. (ThemeUIOpen() and "open" or "closed"))
 	elseif name == "freecam" then
 		setFreecam(parseBool(arg))
 	elseif name == "noclip" then
-		setNoclip(parseBool(arg))
+		if arg:lower() == "full" then
+			Noclip.Full = true
+			RefreshSettings()
+			setNoclip(true)
+		else
+			setNoclip(parseBool(arg))
+		end
 	elseif name == "keybind" or name == "keybinds" or name == "bind" then
 		local c, k = (arg:gsub("[()]", "")):match("^%s*([%w_]+)[%s=,]+(%S+)")
 		if c then
@@ -2670,6 +2867,18 @@ UIS.InputBegan:Connect(function(input, gpe)
 	if not Unlocked then
 		return
 	end
+	-- a settings-tab key button is waiting for a letter
+	if State.BindListen then
+		local cb = State.BindListen
+		if input.UserInputType == Enum.UserInputType.Keyboard then
+			State.BindListen = nil
+			cb(input.KeyCode)
+		elseif input.UserInputType == Enum.UserInputType.MouseButton2 or input.UserInputType == Enum.UserInputType.MouseButton3 then
+			State.BindListen = nil
+			cb(input.UserInputType)
+		end
+		return
+	end
 	if Input:IsFocused() then
 		if input.KeyCode == Enum.KeyCode.Up and #history > 0 then
 			histIdx = math.max(histIdx - 1, 1)
@@ -2685,7 +2894,7 @@ UIS.InputBegan:Connect(function(input, gpe)
 	if gpe then
 		return
 	end
-	if input.KeyCode == TOGGLE_KEY then
+	if input.KeyCode == TOGGLE_KEY or (TOGGLE_KEY == Enum.KeyCode.Return and input.KeyCode == Enum.KeyCode.KeypadEnter) then
 		if UIHidden then
 			showAll()
 		else
