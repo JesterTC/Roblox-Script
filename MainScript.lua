@@ -2,7 +2,7 @@
 -- OWNER SETTINGS  (edit these) --
 ----------------------------------------------------------------------
 local OWNER_USER_IDS = {
-	11407166455, -- <- REPLACE with your UserId (add more IDs separated by commas)
+	11407166455,12182894043 -- <- REPLACE with your UserId (add more IDs separated by commas)
 }
 local ALLOW_GAME_CREATOR = true       -- the place's creator is also treated as owner
 local STUDIO_TESTER_IS_OWNER = true   -- in Roblox Studio test sessions you are always the owner
