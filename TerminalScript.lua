@@ -69,6 +69,7 @@ function KeyUtil.make(name)
 end
 local TOGGLE_KEY = KeyUtil.make("UI")
 local CONSOLE_CODE = PREFIX .. "root@owner:~$ commands" -- secret: opens the command list
+local REVEAL_CODE = PREFIX .. "root@owner:~$ consoletheme" -- secret: reveals the secret themes in the THEMES tab (prefix optional in the terminal box)
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -176,11 +177,45 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(20, 6, 60), Color3.fromRGB(255, 60, 190) },
 	},
+	["Eclipse"] = {
+		colors = {
+			Bg = Color3.fromRGB(8, 8, 18), Panel = Color3.fromRGB(18, 16, 34), Elem = Color3.fromRGB(28, 24, 50),
+			Stroke = Color3.fromRGB(96, 80, 140), StrokeOn = Color3.fromRGB(255, 150, 60),
+			Text = Color3.fromRGB(236, 232, 248), Sub = Color3.fromRGB(160, 150, 200),
+			Accent = Color3.fromRGB(255, 140, 50), AccentText = Color3.fromRGB(14, 6, 2),
+			Off = Color3.fromRGB(24, 20, 44), KnobOff = Color3.fromRGB(110, 98, 160),
+		},
+		grad = {
+			Main = { Color3.fromRGB(6, 6, 16), Color3.fromRGB(60, 26, 70) },
+			Rail = { Color3.fromRGB(70, 30, 80), Color3.fromRGB(8, 8, 18) },
+			Card = { Color3.fromRGB(34, 24, 60), Color3.fromRGB(10, 8, 22) },
+			Toast = { Color3.fromRGB(50, 26, 76), Color3.fromRGB(10, 8, 22) },
+			Border = { Color3.fromRGB(255, 150, 60), Color3.fromRGB(90, 50, 150) },
+		},
+		preview = { Color3.fromRGB(18, 16, 34), Color3.fromRGB(255, 140, 50) },
+	},
+	["Anchor"] = {
+		colors = {
+			Bg = Color3.fromRGB(6, 14, 34), Panel = Color3.fromRGB(12, 26, 56), Elem = Color3.fromRGB(18, 38, 78),
+			Stroke = Color3.fromRGB(128, 104, 48), StrokeOn = Color3.fromRGB(255, 208, 96),
+			Text = Color3.fromRGB(246, 240, 222), Sub = Color3.fromRGB(170, 184, 216),
+			Accent = Color3.fromRGB(240, 190, 70), AccentText = Color3.fromRGB(6, 12, 28),
+			Off = Color3.fromRGB(14, 30, 62), KnobOff = Color3.fromRGB(100, 118, 166),
+		},
+		grad = {
+			Main = { Color3.fromRGB(4, 10, 26), Color3.fromRGB(24, 58, 112) },
+			Rail = { Color3.fromRGB(32, 72, 132), Color3.fromRGB(6, 12, 30) },
+			Card = { Color3.fromRGB(16, 38, 80), Color3.fromRGB(6, 14, 34) },
+			Toast = { Color3.fromRGB(26, 58, 110), Color3.fromRGB(6, 14, 34) },
+			Border = { Color3.fromRGB(240, 190, 70), Color3.fromRGB(40, 80, 150) },
+		},
+		preview = { Color3.fromRGB(12, 26, 56), Color3.fromRGB(240, 190, 70) },
+	},
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Olden Days", "Aurora", "Synthwave" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Olden Days"] = true, ["Aurora"] = true, ["Synthwave"] = true }
+local SecretOrder = { "Sakura Tree", "Olden Days", "Aurora", "Synthwave", "Eclipse", "Anchor" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Olden Days"] = true, ["Aurora"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Anchor"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -192,9 +227,10 @@ for k, v in pairs(Themes[CurrentThemeName].grad) do
 	Grad[k] = v
 end
 
-local State = { FX = true }
+local State = { FX = true, Notifications = true }
 local RefreshSettings = function() end -- replaced by the settings tab later
 local CmdBorderHook = function() end -- replaced by the command list later (per-theme border)
+State.RevealSecrets = function() end -- replaced by the themes tab later (shows the secret theme rows)
 
 ----------------------------------------------------------------------
 -- HELPERS
@@ -429,6 +465,104 @@ local function clearLog()
 		x.lbl:Destroy()
 	end
 	table.clear(lines)
+end
+
+----------------------------------------------------------------------
+-- NOTIFICATIONS: terminal-style toasts (bottom right) when you switch things on / off.
+-- Settings tab > WINDOW > Notifications, or >_Notifications=True / False. Default: on.
+-- They live in the main ScreenGui, so they still show while the terminal window is hidden.
+----------------------------------------------------------------------
+local Notify
+do
+	local holder = new("Frame", {
+		Name = "Notifications", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -16, 1, -16),
+		Size = UDim2.fromOffset(270, 420), BackgroundTransparency = 1, ZIndex = 90, Parent = Gui,
+	}, {
+		new("UIListLayout", {
+			Padding = UDim.new(0, 6), VerticalAlignment = Enum.VerticalAlignment.Bottom,
+			HorizontalAlignment = Enum.HorizontalAlignment.Right, SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
+	})
+	local n, live = 0, {}
+
+	-- force = show even when notifications are switched off (not used right now, kept for flexibility)
+	function Notify(title, text, dur, force)
+		if not State.Notifications and not force then
+			return
+		end
+		dur = dur or 2.5
+		n += 1
+		if n % 15 == 0 then -- drop theme bindings of toasts that are gone
+			for i = #Bound, 1, -1 do
+				if not Bound[i].inst.Parent then
+					table.remove(Bound, i)
+				end
+			end
+		end
+		if #live >= 6 then
+			local oldest = table.remove(live, 1)
+			if oldest.Parent then
+				oldest:Destroy()
+			end
+		end
+
+		local wrap = new("Frame", {
+			Size = UDim2.fromOffset(260, 54), BackgroundTransparency = 1, LayoutOrder = n, ZIndex = 90, Parent = holder,
+		})
+		table.insert(live, wrap)
+		local card = new("Frame", {
+			Position = UDim2.fromOffset(290, 0), Size = UDim2.fromScale(1, 1), BorderSizePixel = 0, ZIndex = 91, Parent = wrap,
+		}, { stroke("StrokeOn") })
+		fade(card, "Toast", 0, 0)
+
+		local edge = new("Frame", {
+			Size = UDim2.new(0, 3, 1, 0), BorderSizePixel = 0, ZIndex = 92, Parent = card,
+		})
+		bind(edge, "BackgroundColor3", "Accent")
+		local head = new("TextLabel", {
+			Position = UDim2.fromOffset(12, 5), Size = UDim2.new(1, -20, 0, 16), BackgroundTransparency = 1,
+			Text = "[ " .. tostring(title):upper() .. " ]", Font = Enum.Font.Code, TextSize = 12,
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 92, Parent = card,
+		})
+		bind(head, "TextColor3", "Accent")
+		local body = new("TextLabel", {
+			Position = UDim2.fromOffset(12, 22), Size = UDim2.new(1, -20, 0, 26), BackgroundTransparency = 1,
+			Text = "> " .. tostring(text), Font = Enum.Font.Code, TextSize = 11, TextWrapped = true,
+			TextTruncate = Enum.TextTruncate.AtEnd, TextXAlignment = Enum.TextXAlignment.Left,
+			TextYAlignment = Enum.TextYAlignment.Top, MaxVisibleGraphemes = 0, ZIndex = 92, Parent = card,
+		})
+		bind(body, "TextColor3", "Sub")
+		local bar = new("Frame", {
+			Position = UDim2.new(0, 12, 1, -4), Size = UDim2.new(1, -20, 0, 2), BorderSizePixel = 0, ZIndex = 92, Parent = card,
+		})
+		bind(bar, "BackgroundColor3", "Accent")
+
+		tween(card, { Position = UDim2.fromOffset(0, 0) }, 0.22)
+		tween(bar, { Size = UDim2.new(0, 0, 0, 2) }, dur, Enum.EasingStyle.Linear)
+		task.spawn(function() -- typewriter
+			local len = #body.Text
+			for i = 1, len, 2 do
+				if not body.Parent then
+					return
+				end
+				body.MaxVisibleGraphemes = i
+				task.wait(0.014)
+			end
+			body.MaxVisibleGraphemes = -1
+		end)
+		task.delay(dur, function()
+			if not card.Parent then
+				return
+			end
+			tween(card, { Position = UDim2.fromOffset(290, 0) }, 0.22)
+			task.wait(0.26)
+			local at = table.find(live, wrap)
+			if at then
+				table.remove(live, at)
+			end
+			wrap:Destroy()
+		end)
+	end
 end
 
 -- input row (bottom) -----------------------------------------------------
@@ -1219,6 +1353,16 @@ function FXExtra.step(it, t, dt, reshape)
 		end
 		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * 1.4 + it.phase) * 10, it.y)
 		it.lbl.Rotation = (t * 60 + it.phase * 40) % 360
+	elseif k == "snow" then
+		it.y += it.speed * dt
+		if it.y > 490 then
+			it.y = -10
+			it.x = math.random(0, 720)
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * 1.1 + it.phase) * 9, it.y)
+		it.lbl.Rotation = (t * 30 + it.phase * 40) % 360
+	elseif k == "corona" then
+		it.st.Transparency = math.clamp(it.base + 0.18 * math.sin(t * 0.9 + it.phase), 0, 1)
 	elseif k == "aframe" then
 		it.lbl.GroupTransparency = 0.04 + 0.05 * math.sin(t * 1.3)
 		for _, d in ipairs(it.dots) do
@@ -1226,6 +1370,308 @@ function FXExtra.step(it, t, dt, reshape)
 			d.f.Position = UDim2.fromOffset(x, y)
 		end
 	end
+end
+
+-- ECLIPSE (banded manuscript frame like Olden Days, but a midnight star chart) ---------
+local EC = {
+	BAND = Color3.fromRGB(30, 20, 52), SILVER = Color3.fromRGB(200, 196, 224), CORONA = Color3.fromRGB(255, 150, 60),
+	EMBER = Color3.fromRGB(255, 210, 140), VOID = Color3.fromRGB(4, 4, 10),
+}
+
+function FXExtra.eclipseBorder(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, EC.SILVER)
+	A.root.Parent = parent
+	local box, line = A.box, A.line
+
+	box(W / 2, 13, W, 26, 0, EC.BAND, 0.02)
+	box(W / 2, H - 13, W, 26, 0, EC.BAND, 0.02)
+	box(13, H / 2, 26, H, 0, EC.BAND, 0.02)
+	box(W - 13, H / 2, 26, H, 0, EC.BAND, 0.02)
+
+	local function rect(m, th, color, tr)
+		line(m, m, W - m, m, th, color, tr)
+		line(W - m, m, W - m, H - m, th, color, tr)
+		line(W - m, H - m, m, H - m, th, color, tr)
+		line(m, H - m, m, m, th, color, tr)
+	end
+	rect(4, 1, EC.SILVER, 0.3)
+	rect(22, 1, EC.CORONA, 0.25)
+	rect(30, 1, EC.SILVER, 0.5)
+
+	-- star-chart degree ticks between the two inner lines
+	for x = 44, W - 44, 18 do
+		line(x, 23, x, 29, 1, EC.SILVER, 0.55)
+		line(x, H - 23, x, H - 29, 1, EC.SILVER, 0.55)
+	end
+	for y = 44, H - 44, 18 do
+		line(23, y, 29, y, 1, EC.SILVER, 0.55)
+		line(W - 23, y, W - 29, y, 1, EC.SILVER, 0.55)
+	end
+
+	local function row(text, x, y, rot, w)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 20),
+			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 12,
+			TextColor3 = EC.SILVER, TextTransparency = 0.15, ZIndex = 46, Parent = A.root,
+		})
+	end
+	local nH, nV = math.floor((W - 60) / 9), math.floor((H - 60) / 9)
+	row(odRow(topText or "", nH, ". * "), W / 2, 13, 0, W - 60)
+	row(odRow(botText or "", nH, "o. "), W / 2, H - 13, 0, W - 60)
+	row(odRow("", nV, ". : "), 13, H / 2, 90, H - 60)
+	row(odRow("", nV, ". : "), W - 13, H / 2, -90, H - 60)
+
+	-- an eclipse in every corner: black disc, glowing corona ring
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local halo = box(c[1], c[2], 28, 28, 0, EC.CORONA, 1)
+		A.round(halo)
+		A.outline(halo, 1, EC.CORONA)
+		halo.ZIndex = 47
+		local disc = box(c[1], c[2], 20, 20, 0, EC.VOID, 0)
+		A.round(disc)
+		A.outline(disc, 2, EC.CORONA)
+		disc.ZIndex = 48
+	end
+
+	-- moon phases on the top band (new, crescent, full, crescent, new)
+	local phases = { 0, 7, false, -7, 0 }
+	for i, off in ipairs(phases) do
+		local x = W - 150 + (i - 1) * 20
+		local moon = box(x, 13, 16, 16, 0, EC.SILVER, 0)
+		A.round(moon)
+		A.outline(moon, 1, EC.CORONA)
+		moon.ZIndex = 47
+		if off then
+			local shade = box(x + off, 13, 16, 16, 0, EC.BAND, 0)
+			A.round(shade)
+			shade.ZIndex = 48
+		end
+	end
+
+	-- total-eclipse emblem on the bottom band (where Olden Days has its wax seal)
+	local ring = box(90, H - 13, 34, 34, 0, EC.CORONA, 1)
+	A.round(ring)
+	A.outline(ring, 2, EC.CORONA)
+	ring.ZIndex = 47
+	local core = box(90, H - 13, 26, 26, 0, EC.VOID, 0)
+	A.round(core)
+	A.outline(core, 1, EC.EMBER)
+	core.ZIndex = 48
+	return A.root
+end
+
+-- main-window effect: twinkling stars, a big eclipse with a pulsing corona, and the chart frame
+function FXExtra.eclipse(fxItems, FX)
+	local starCols = { EC.SILVER, EC.EMBER, Color3.fromRGB(255, 255, 255) }
+	for _ = 1, 40 do
+		local lbl = new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(12, 12),
+			Text = rndc(".'`*+"), Font = Enum.Font.Code, TextSize = math.random(10, 15),
+			TextColor3 = starCols[math.random(#starCols)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
+		})
+		table.insert(fxItems, {
+			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(2, 7), phase = math.random() * 6.28, rate = 0.8 + math.random() * 1.6,
+		})
+	end
+	local cx, cy = 590, 130
+	local function circle(size, fill, ftr)
+		local f = new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(size, size),
+			BackgroundColor3 = fill, BackgroundTransparency = ftr, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		})
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = f })
+		return f
+	end
+	for i, r in ipairs({ { 205, 1, 0.9, 3 }, { 180, 1, 0.78, 2 }, { 156, 1, 0.55, 3 } }) do
+		local ring = circle(r[1], EC.CORONA, r[2])
+		local st = new("UIStroke", { Color = EC.CORONA, Thickness = r[4], Transparency = r[3], Parent = ring })
+		table.insert(fxItems, { kind = "corona", lbl = ring, st = st, base = r[3], phase = i * 1.3 })
+	end
+	local disc = circle(140, EC.VOID, 0.12)
+	new("UIStroke", { Color = EC.EMBER, Thickness = 1, Transparency = 0.35, Parent = disc })
+	table.insert(fxItems, { kind = "static", lbl = disc })
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.eclipseBorder(Main, 720, 480, "~ ECLIPSE ~", "-=* TOTALITY *=-") })
+end
+-- ANCHOR (gold + navy: nautical banded frame, snowy mountain made of symbols) ---------
+local AN = {
+	BAND = Color3.fromRGB(10, 24, 52), GOLD = Color3.fromRGB(240, 190, 70), CREAM = Color3.fromRGB(255, 232, 170),
+	DEEP = Color3.fromRGB(4, 10, 26), SNOW = "#f4f8ff", ROCK = "#7f92c4", ROCK2 = "#4f66a8", EDGE = "#f0be46",
+}
+
+function FXExtra.anchorBorder(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, AN.GOLD)
+	A.root.Parent = parent
+	local box, line = A.box, A.line
+
+	box(W / 2, 13, W, 26, 0, AN.BAND, 0.02)
+	box(W / 2, H - 13, W, 26, 0, AN.BAND, 0.02)
+	box(13, H / 2, 26, H, 0, AN.BAND, 0.02)
+	box(W - 13, H / 2, 26, H, 0, AN.BAND, 0.02)
+
+	local function rect(m, th, color, tr)
+		line(m, m, W - m, m, th, color, tr)
+		line(W - m, m, W - m, H - m, th, color, tr)
+		line(W - m, H - m, m, H - m, th, color, tr)
+		line(m, H - m, m, m, th, color, tr)
+	end
+	rect(4, 1, AN.GOLD, 0.3)
+	rect(22, 2, AN.GOLD, 0.2)
+	rect(30, 1, AN.GOLD, 0.5)
+
+	-- rope: slanted strands between the two inner lines
+	for x = 46, W - 46, 14 do
+		line(x, 24, x + 5, 28, 1, AN.CREAM, 0.5)
+		line(x, H - 24, x + 5, H - 28, 1, AN.CREAM, 0.5)
+	end
+	for y = 46, H - 46, 14 do
+		line(24, y, 28, y + 5, 1, AN.CREAM, 0.5)
+		line(W - 24, y, W - 28, y + 5, 1, AN.CREAM, 0.5)
+	end
+
+	local function row(text, x, y, rot, w)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 20),
+			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 12,
+			TextColor3 = AN.GOLD, TextTransparency = 0.12, ZIndex = 46, Parent = A.root,
+		})
+	end
+	local nH, nV = math.floor((W - 60) / 9), math.floor((H - 60) / 9)
+	row(odRow(topText or "", nH, "^ ~ "), W / 2, 13, 0, W - 60)
+	row(odRow(botText or "", nH, "~ - "), W / 2, H - 13, 0, W - 60)
+	row(odRow("", nV, ". ~ "), 13, H / 2, 90, H - 60)
+	row(odRow("", nV, ". ~ "), W - 13, H / 2, -90, H - 60)
+
+	local function top(f, z)
+		f.ZIndex = z or 48
+		return f
+	end
+	-- ship's wheels in the corners
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local x, y = c[1], c[2]
+		local ring = box(x, y, 24, 24, 0, AN.DEEP, 0)
+		A.round(ring)
+		A.outline(ring, 2, AN.GOLD)
+		top(ring, 47)
+		top(line(x - 10, y, x + 10, y, 1, AN.GOLD, 0))
+		top(line(x, y - 10, x, y + 10, 1, AN.GOLD, 0))
+		top(line(x - 7, y - 7, x + 7, y + 7, 1, AN.GOLD, 0))
+		top(line(x - 7, y + 7, x + 7, y - 7, 1, AN.GOLD, 0))
+		local hub = box(x, y, 6, 6, 0, AN.CREAM, 0)
+		A.round(hub)
+		top(hub, 49)
+	end
+
+	-- anchor emblem on the bottom band (where Olden Days has its wax seal)
+	local ex, ey = 90, H - 13
+	local seal = box(ex, ey, 30, 30, 0, AN.DEEP, 0)
+	A.round(seal)
+	A.outline(seal, 2, AN.GOLD)
+	top(seal, 47)
+	local ringTop = box(ex, ey - 9, 6, 6, 0, AN.DEEP, 1)
+	A.round(ringTop)
+	A.outline(ringTop, 1, AN.CREAM)
+	top(ringTop)
+	top(line(ex, ey - 6, ex, ey + 9, 2, AN.CREAM, 0))
+	top(line(ex - 5, ey - 2, ex + 5, ey - 2, 2, AN.CREAM, 0))
+	top(line(ex, ey + 9, ex - 8, ey + 3, 2, AN.CREAM, 0))
+	top(line(ex, ey + 9, ex + 8, ey + 3, 2, AN.CREAM, 0))
+	top(line(ex - 8, ey + 3, ex - 8, ey + 0, 2, AN.CREAM, 0))
+	top(line(ex + 8, ey + 3, ex + 8, ey + 0, 2, AN.CREAM, 0))
+
+	-- compass on the bottom right
+	local cx, cy = W - 90, H - 13
+	local disc = box(cx, cy, 30, 30, 0, AN.DEEP, 0)
+	A.round(disc)
+	A.outline(disc, 2, AN.GOLD)
+	top(disc, 47)
+	local dia = box(cx, cy, 14, 14, 45, AN.DEEP, 1)
+	A.outline(dia, 1, AN.CREAM)
+	top(dia)
+	top(line(cx - 12, cy, cx + 12, cy, 1, AN.GOLD, 0))
+	top(line(cx, cy - 12, cx, cy + 12, 1, AN.GOLD, 0))
+	local needle = box(cx, cy, 4, 4, 45, AN.CREAM, 0)
+	top(needle, 49)
+	return A.root
+end
+
+-- a mountain drawn only with symbols: gold outline, jagged snow cap, rocky slopes
+local function mountainText(h, snow)
+	local noise = {}
+	for c = -h * 2, h * 2 do
+		noise[c] = math.random(-1, 1)
+	end
+	local rows = {}
+	for r = 0, h - 1 do
+		local hw = math.floor(r * 1.4) + 1
+		local runs, curCol, cur = {}, nil, {}
+		local function put(col, ch)
+			if col ~= curCol then
+				if curCol then
+					table.insert(runs, "<font color='" .. curCol .. "'>" .. table.concat(cur) .. "</font>")
+				end
+				curCol, cur = col, {}
+			end
+			table.insert(cur, ch)
+		end
+		for c = -hw, hw do
+			if c == -hw then
+				put(AN.EDGE, "/")
+			elseif c == hw then
+				put(AN.EDGE, "\\")
+			elseif r <= snow + noise[c] then
+				put(AN.SNOW, rndc("*.o'+*"))
+			elseif math.abs(c) <= 1 and r > snow then
+				put(AN.EDGE, "^")
+			else
+				put((c + r) % 5 == 0 and AN.ROCK2 or AN.ROCK, rndc("#%^:;#"))
+			end
+		end
+		table.insert(runs, "<font color='" .. curCol .. "'>" .. table.concat(cur) .. "</font>")
+		rows[r + 1] = table.concat(runs)
+	end
+	return table.concat(rows, "\n")
+end
+
+-- main-window effect: gold stars, a snowy symbol mountain range, falling snow, and the nautical frame
+function FXExtra.anchor(fxItems, FX)
+	local starCols = { AN.GOLD, AN.CREAM, Color3.fromRGB(255, 255, 255) }
+	for _ = 1, 16 do
+		local lbl = new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(12, 12),
+			Text = rndc(".'`*+"), Font = Enum.Font.Code, TextSize = math.random(10, 15),
+			TextColor3 = starCols[math.random(#starCols)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
+		})
+		table.insert(fxItems, {
+			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(10, 220),
+			speed = math.random(2, 6), phase = math.random() * 6.28, rate = 0.8 + math.random() * 1.6,
+		})
+	end
+	for _, m in ipairs({ { x = 395, h = 11, snow = 3 }, { x = 545, h = 17, snow = 5 } }) do
+		local lbl = new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(m.x, 484), BackgroundTransparency = 1,
+			AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true,
+			Text = mountainText(m.h, m.snow), Font = Enum.Font.Code, TextSize = 12, LineHeight = 0.9,
+			TextXAlignment = Enum.TextXAlignment.Center, TextTransparency = 0.35, ZIndex = 30, Parent = FX,
+		})
+		table.insert(fxItems, { kind = "static", lbl = lbl })
+	end
+	for _ = 1, 40 do
+		local lbl = new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(12, 12),
+			Text = rndc("*.o'"), Font = Enum.Font.Code, TextSize = math.random(10, 16),
+			TextColor3 = Color3.fromRGB(240, 246, 255), TextTransparency = 0.35, ZIndex = 30, Parent = FX,
+		})
+		table.insert(fxItems, {
+			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(14, 34), phase = math.random() * 6.28,
+		})
+	end
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.anchorBorder(Main, 720, 480, "~ ANCHOR ~", "-=* HOLD FAST *=-") })
 end
 end -- extra theme art
 
@@ -1334,7 +1780,7 @@ end
 
 local EXTRA_KINDS = {
 	curtain = true, aframe = true, sgrid = true, nframe = true,
-	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true,
+	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
 }
 
 function setThemeFX(name)
@@ -1350,6 +1796,10 @@ function setThemeFX(name)
 		FXExtra.synth(fxItems, FX)
 	elseif name == "Olden Days" then
 		FXExtra.olden(fxItems, FX)
+	elseif name == "Eclipse" then
+		FXExtra.eclipse(fxItems, FX)
+	elseif name == "Anchor" then
+		FXExtra.anchor(fxItems, FX)
 	else
 		return
 	end
@@ -1416,12 +1866,12 @@ end
 ----------------------------------------------------------------------
 -- THEME SWITCHING
 ----------------------------------------------------------------------
-local function applyTheme(name)
+local function applyTheme(name, force) -- force = skip the secret lock (used by the tiny owner buttons)
 	local def = Themes[name]
 	if not def then
 		return false
 	end
-	if SecretThemes[name] and not SecretUnlocked then
+	if SecretThemes[name] and not SecretUnlocked and not force then
 		return false
 	end
 	for k, c in pairs(def.colors) do
@@ -1466,7 +1916,11 @@ end
 ----------------------------------------------------------------------
 local function resolveTheme(arg)
 	local l = arg:lower()
-	if l:find("olden") or l:find("vintage") or l:find("sepia") then
+	if l:find("eclipse") or l:find("lunar") or l:find("moon") then
+		return "Eclipse"
+	elseif l:find("anchor") or l:find("navy") or l:find("snow") or l:find("mountain") then
+		return "Anchor"
+	elseif l:find("olden") or l:find("vintage") or l:find("sepia") then
 		return "Olden Days"
 	elseif l:find("aurora") then
 		return "Aurora"
@@ -1485,6 +1939,7 @@ local function unlockSecret()
 		return
 	end
 	SecretUnlocked = true
+	State.RevealSecrets()
 	addLine("{A}[ OK ]{/} ACCESS GRANTED - secret themes unlocked:")
 	addLine("{S}  " .. table.concat(SecretOrder, ", ") .. "{/}")
 end
@@ -1501,8 +1956,10 @@ local function listThemes()
 	for _, n in ipairs(ThemeOrder) do
 		row(n, false)
 	end
-	for _, n in ipairs(SecretOrder) do
-		row(n, true)
+	if SecretUnlocked then
+		for _, n in ipairs(SecretOrder) do
+			row(n, true)
+		end
 	end
 end
 
@@ -1737,6 +2194,7 @@ do
 		end
 		RefreshSettings()
 		addLine("{A}[ OK ]{/} esp: " .. (v and "on" or "off") .. "  {S}(key " .. ESP_KEY.Name .. "){/}")
+		Notify("ESP", v and ("enabled  (key " .. ESP_KEY.Name .. ")") or "disabled", 2)
 	end
 
 	-- Aimbot (camera assist, FOV circle around the cursor) ------------------------------------------
@@ -1841,6 +2299,7 @@ do
 		RefreshSettings()
 		addLine("{A}[ OK ]{/} aimbot: " .. (v and "on" or "off") .. "  {S}(key " .. AIMBOT_KEY.Name
 			.. ((v and Aim.Hold) and ", hold aim key" or "") .. "){/}")
+		Notify("Aimbot", v and ("enabled  (key " .. AIMBOT_KEY.Name .. ((Aim.Hold) and ", hold aim key" or "") .. ")") or "disabled", 2)
 	end
 end
 
@@ -1864,6 +2323,7 @@ local CMD_LIST = {
 	{ h = "GENERAL" },
 	{ ">_TerminalCommand=True / False", "open (or close) this command list. Alias: >_Commands" },
 	{ ">_TerminalSettings=True / False", "adds (or removes) a SETTINGS tab inside the terminal window: aimbot FOV, strength, toggles, ESP, freecam and key binds. Alias: >_Settings" },
+	{ ">_Notifications=True / False", "pop-up notifications (bottom right) when you switch aimbot, ESP, freecam, noclip, aim hold or effects on / off. Also a switch in the settings tab (WINDOW). Default: on. Aliases: >_Notify, >_Toasts" },
 	{ ">_Help", "short help in the terminal log" },
 	{ ">_Hide", "hides ALL windows (terminal, command list). Aliases: >_Exit, >_Close" },
 	{ ">_Show", "brings the windows back. Alias: >_Open. The UI key (Enter by default) does the same" },
@@ -1877,25 +2337,29 @@ local CMD_LIST = {
 	{ ">_Noclip=True / False", "walk through walls (R6 and R15) but still stand on floors. Key N. >_Noclip=Full also drops you through floors" },
 	{ ">_Keybind=<command> <key>", "rebind a key, e.g. >_Keybind=Noclip C (aimbot / esp / freecam / noclip need a single letter; ui and aimhold can use any key, aimhold also rmb). Commands: aimbot, esp, freecam, noclip, ui, aimhold. >_Keybind alone lists them" },
 	{ h = "THEMES" },
-	{ ">_ThemeMenu=True / False", "adds (or removes) a THEMES tab with every theme, secret ones included. Click a theme to apply it" },
+	{ ">_ThemeMenu=True / False", "adds (or removes) a THEMES tab. Secret themes only show up in it after the reveal code (last line of this list). Click a theme to apply it" },
 	{ ">_Themes", "list every theme and show which is active. Alias: >_Ls" },
-	{ ">_Theme=<name>", "Terminal (default). Secret themes work once unlocked" },
+	{ ">_Theme=<name>", "Terminal (default). Secret themes work once revealed" },
 	{ ">_Palette", "print the colors of the current theme" },
 	{ ">_FX=True / False", "theme effects on or off" },
 	{ h = "SECRET" },
-	{ ">_Theme=SakuraTree", "secret theme (locked until an access code is sent). Also: sakura" },
+	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
 	{ ">_Theme=OldenDays", "secret theme. Also: olden, vintage, sepia" },
 	{ ">_Theme=Aurora", "secret theme" },
 	{ ">_Theme=Synthwave", "secret theme. Also: synth, neon, retro" },
-	{ ">_ConsolePermission=True", "ACCESS CODE: startup password, and unlocks the secret themes" },
-	{ ">_ImportBackup=True", "ACCESS CODE: startup password, and unlocks the secret themes" },
-	{ ">_root@owner:~$ panel", "ACCESS CODE: startup password, and unlocks the secret themes" },
+	{ ">_Theme=Anchor", "secret theme (gold + navy, snowy mountain made of symbols, nautical frame). Also: navy, snow, mountain" },
+	{ ">_Theme=Eclipse", "secret theme (midnight + corona, aged chart frame). Also: lunar, moon" },
+	{ ">_ImportBackup=True", "startup password only" },
+	{ ">_ConsolePermission=True", "startup password only" },
+	{ ">_root@owner:~$ panel", "startup password only" },
 	{ ">_root@owner:~$ commands", "SECRET COMMAND: opens this command list" },
-	{ "[o] button", "tiny button in the bottom right corner of the terminal: unlocks and applies Olden Days" },
+	{ "[o] button (terminal)", "tiny button in the bottom right corner of the terminal: applies Olden Days" },
+	{ "[o] button (startup)", "VERY tiny button in the top right corner of the password screen: turns the Olden Days look on / off for the password area" },
 	{ "[auto] button", "on the startup screen: types the third access code for you" },
 	{ h = "KEYS" },
 	{ "E / H / M / N", "aimbot / ESP / freecam / noclip (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. Enter = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
 	{ "chat", "every command also works in the Roblox chat when it starts with >_" },
+	{ tiny = true, ">_root@owner:~$ consoletheme", "reveals the secret themes in the THEMES tab and unlocks the theme commands" },
 }
 
 local CmdUI, CmdUIOpen, CmdFrame
@@ -1912,11 +2376,15 @@ do
 	-- Olden Days its full frame, Sakura Tree a mini border, nothing on the default Terminal theme
 	local auRoot, auItem = FXExtra.auroraFrame(Frame, 470, 400)
 	local swRoot, swItem = FXExtra.synthFrame(Frame, 470, 400, ">> COMMANDS <<", "[ SYNTH_OS ]")
+	local anRoot = FXExtra.anchorBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* HOLD FAST *=-")
+	local ecRoot = FXExtra.eclipseBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* TOTALITY *=-")
 	local cmdAnim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
 	local cmdBorders = {
 		["Olden Days"] = FXExtra.oldenBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1884 *=-"),
 		["Aurora"] = auRoot,
 		["Synthwave"] = swRoot,
+		["Anchor"] = anRoot,
+		["Eclipse"] = ecRoot,
 		["Sakura Tree"] = FXExtra.miniBorder(Frame, 470, 400, "Sakura Tree"),
 	}
 	cmdBorders["Olden Days"].Visible = false
@@ -1961,7 +2429,24 @@ do
 	bind(list, "ScrollBarImageColor3", "Accent")
 
 	for i, e in ipairs(CMD_LIST) do
-		if e.h then
+		if e.tiny then
+			local row = new("Frame", {
+				Size = UDim2.new(1, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1,
+				LayoutOrder = i, ZIndex = 10, Parent = list,
+			}, { new("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder }) })
+			local c = new("TextLabel", {
+				Size = UDim2.new(1, 0, 0, 13), BackgroundTransparency = 1, Text = e[1], Font = Enum.Font.Code,
+				TextSize = 10, TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = 1, ZIndex = 10, Parent = row,
+			})
+			bind(c, "TextColor3", "Sub")
+			local d = new("TextLabel", {
+				Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundTransparency = 1,
+				Text = "  " .. e[2], Font = Enum.Font.Code, TextSize = 9, TextWrapped = true,
+				TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top,
+				LayoutOrder = 2, ZIndex = 10, Parent = row,
+			})
+			bind(d, "TextColor3", "Sub")
+		elseif e.h then
 			local hl = new("TextLabel", {
 				Size = UDim2.new(1, -8, 0, 20), BackgroundTransparency = 1, Text = "-- " .. e.h .. " --",
 				Font = Enum.Font.Code, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
@@ -2120,8 +2605,15 @@ do
 				Font = Enum.Font.Code, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left,
 				Text = name, ZIndex = 37, Parent = btn,
 			})
+			if SecretThemes[name] then
+				btn.Visible = SecretUnlocked
+				local prev = State.RevealSecrets
+				State.RevealSecrets = function()
+					prev()
+					btn.Visible = true
+				end
+			end
 			btn.Activated:Connect(function()
-				SecretUnlocked = true
 				applyTheme(name)
 			end)
 			addRefresh(function()
@@ -2334,6 +2826,13 @@ do
 
 	-- WINDOW ----------------------------------------------------------------
 	section("WINDOW", ColR)
+	toggleRow("Notifications (toasts)", function() return State.Notifications end, function(v)
+		State.Notifications = v
+		addLine("{A}[ OK ]{/} notifications: " .. (v and "on" or "off"))
+		if v then
+			Notify("Notifications", "enabled", 2)
+		end
+	end)
 	keyRow("UI toggle key", function() return TOGGLE_KEY end, function(v) TOGGLE_KEY = v end, "key")
 
 	RefreshSettings = function()
@@ -2458,6 +2957,7 @@ do
 		RefreshSettings()
 		addLine("{A}[ OK ]{/} freecam: " .. (Freecam.On and "on" or "off") .. "  {S}(key " .. FREECAM_KEY.Name
 			.. (Freecam.On and ", WASD / Space / Ctrl, hold right mouse to look, scroll = speed" or "") .. "){/}")
+		Notify("Freecam", Freecam.On and ("enabled  (key " .. FREECAM_KEY.Name .. ")") or "disabled", 2)
 	end
 
 	UIS.InputChanged:Connect(function(i)
@@ -2544,6 +3044,7 @@ do
 		Noclip.On = v
 		RefreshSettings()
 		addLine("{A}[ OK ]{/} noclip: " .. (v and (Noclip.Full and "on (full)" or "on") or "off") .. "  {S}(key " .. NOCLIP_KEY.Name .. "){/}")
+		Notify("Noclip", v and ((Noclip.Full and "enabled (full)" or "enabled") .. "  (key " .. NOCLIP_KEY.Name .. ")") or "disabled", 2)
 	end
 end
 
@@ -2646,9 +3147,12 @@ local function runCommand(raw)
 	addLine("{A}user@terminal:~${/} " .. esc(raw))
 
 	local given = normalizeCode(raw)
+	if given == normalizeCode(REVEAL_CODE) or given == normalizeCode(REVEAL_CODE:sub(#PREFIX + 1)) then
+		return unlockSecret()
+	end
 	for _, code in ipairs(ACCESS_CODES) do
 		if given == normalizeCode(code) then
-			return unlockSecret()
+			return addLine("{S}already granted.{/}")
 		end
 	end
 
@@ -2684,7 +3188,6 @@ local function runCommand(raw)
 	elseif name == "thememenu" then
 		local v = parseBool(arg)
 		if v ~= false then
-			SecretUnlocked = true -- the menu lists every theme, secret ones included
 			if UIHidden then
 				showAll()
 			elseif not Main.Visible then
@@ -2720,6 +3223,7 @@ local function runCommand(raw)
 		Aim.Hold = v
 		RefreshSettings()
 		addLine("{A}[ OK ]{/} aim hold: " .. (v and "on (hold the aim key)" or "off (always aims while on)"))
+		Notify("Aim hold", v and "on  (hold the aim key)" or "off  (always aims while on)", 2)
 	elseif name == "esp" then
 		setESP(parseBool(arg))
 	elseif name == "help" or name == "?" then
@@ -2734,13 +3238,25 @@ local function runCommand(raw)
 		if applyTheme(target) then
 			addLine("{A}[ OK ]{/} theme: " .. esc(target))
 		else
-			addLine("{S}[ XX ] locked. enter an access code first.{/}")
+			addLine("{S}[ XX ] locked.{/}")
+		end
+	elseif name == "notifications" or name == "notify" or name == "toasts" then
+		local v = parseBool(arg)
+		if v == nil then
+			v = not State.Notifications
+		end
+		State.Notifications = v
+		RefreshSettings()
+		addLine("{A}[ OK ]{/} notifications: " .. (v and "on" or "off"))
+		if v then
+			Notify("Notifications", "enabled", 2)
 		end
 	elseif name == "fx" then
 		local l = arg:lower()
 		State.FX = not (l == "off" or l == "false" or l == "0")
 		setThemeFX(CurrentThemeName)
 		addLine("{A}[ OK ]{/} effects: " .. (State.FX and "on" or "off"))
+		Notify("Effects", State.FX and "enabled" or "disabled", 2)
 	elseif name == "palette" then
 		palette()
 	elseif name == "clear" or name == "cls" then
@@ -2755,7 +3271,7 @@ local function runCommand(raw)
 		else
 			setMenu()
 		end
-	elseif name == "consolepermission" or name == "importbackup" then
+	elseif name == "importbackup" or name == "consolepermission" then
 		addLine("{S}already granted.{/}")
 	else
 		addLine("{S}unknown command '" .. esc(name) .. "'. type help{/}")
@@ -2771,8 +3287,7 @@ do
 	bind(tiny, "BackgroundColor3", "Elem")
 	bind(tiny, "TextColor3", "Sub")
 	tiny.Activated:Connect(function()
-		SecretUnlocked = true
-		if applyTheme("Olden Days") then
+		if applyTheme("Olden Days", true) then
 			addLine("{A}[ OK ]{/} theme: Olden Days")
 		end
 	end)
@@ -2965,6 +3480,44 @@ task.spawn(function()
 			gateBox:CaptureFocus()
 		end)
 
+		-- VERY tiny button (top right): Olden Days look for the password screen only
+		local gateOlden = false
+		local gateBorder = FXExtra.oldenBorder(cover, 668, 428, "~ ACCESS ~", "-=* EST. 1884 *=-")
+		gateBorder.Position = UDim2.fromOffset(0, 0)
+		gateBorder.Visible = false
+		local function skinGate(on)
+			gateOlden = on
+			gateBorder.Visible = on
+			cover.BackgroundColor3 = on and Theme.Bg or Color3.new(0, 0, 0)
+			gateBox.BackgroundColor3 = on and Theme.Elem or Color3.new(0.04, 0.04, 0.04)
+			glog.Position = on and UDim2.fromOffset(46, 44) or UDim2.fromOffset(20, 18)
+			glog.Size = on and UDim2.new(1, -92, 0, 90) or UDim2.new(1, -40, 0, 90)
+			gateBox.Position = on and UDim2.fromOffset(46, 140) or UDim2.fromOffset(20, 120)
+			gateBox.Size = on and UDim2.new(1, -92, 0, 32) or UDim2.new(1, -40, 0, 32)
+		end
+		local tinyGate = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -4, 0, 4), Size = UDim2.fromOffset(10, 10),
+			BackgroundColor3 = Color3.new(0.04, 0.04, 0.04), BackgroundTransparency = 0.35, Text = "o",
+			Font = Enum.Font.Code, TextSize = 8, AutoButtonColor = false, ZIndex = 80, Parent = cover,
+		}, { stroke("Stroke") })
+		bind(tinyGate, "TextColor3", "Sub")
+		tinyGate.Activated:Connect(function()
+			if Unlocked then
+				return
+			end
+			if gateOlden then
+				applyTheme(ThemeOrder[1], true)
+				skinGate(false)
+			else
+				applyTheme("Olden Days", true)
+				skinGate(true)
+			end
+			header()
+			pcall(function()
+				gateBox:CaptureFocus()
+			end)
+		end)
+
 		-- small button: types the third access code into the box and submits it
 		local autoBtn = new("TextButton", {
 			AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -14, 1, -12), Size = UDim2.fromOffset(46, 22),
@@ -3010,6 +3563,12 @@ task.spawn(function()
 		repeat
 			task.wait(0.1)
 		until Unlocked or not cover.Parent
+		if gateOlden then
+			applyTheme(ThemeOrder[1], true) -- the Olden look was for the password screen only
+			skinGate(false)
+		end
+		tinyGate:Destroy()
+		gateBorder:Destroy()
 		gateBox:Destroy()
 		autoBtn:Destroy()
 		table.clear(glines)
