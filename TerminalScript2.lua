@@ -144,40 +144,6 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(60, 16, 50), Color3.fromRGB(255, 150, 190) },
 	},
-	["Aurora"] = {
-		colors = {
-			Bg = Color3.fromRGB(4, 14, 20), Panel = Color3.fromRGB(8, 26, 34), Elem = Color3.fromRGB(12, 38, 48),
-			Stroke = Color3.fromRGB(30, 110, 120), StrokeOn = Color3.fromRGB(110, 255, 210),
-			Text = Color3.fromRGB(226, 255, 246), Sub = Color3.fromRGB(150, 215, 200),
-			Accent = Color3.fromRGB(70, 235, 180), AccentText = Color3.fromRGB(2, 20, 18),
-			Off = Color3.fromRGB(16, 52, 60), KnobOff = Color3.fromRGB(70, 150, 145),
-		},
-		grad = {
-			Main = { Color3.fromRGB(6, 8, 30), Color3.fromRGB(14, 110, 104) },
-			Rail = { Color3.fromRGB(70, 34, 120), Color3.fromRGB(2, 10, 14) },
-			Card = { Color3.fromRGB(14, 74, 84), Color3.fromRGB(6, 18, 28) },
-			Toast = { Color3.fromRGB(26, 84, 104), Color3.fromRGB(4, 14, 22) },
-			Border = { Color3.fromRGB(110, 255, 210), Color3.fromRGB(130, 70, 220) },
-		},
-		preview = { Color3.fromRGB(40, 20, 90), Color3.fromRGB(70, 235, 180) },
-	},
-	["Synthwave"] = {
-		colors = {
-			Bg = Color3.fromRGB(10, 4, 24), Panel = Color3.fromRGB(20, 8, 44), Elem = Color3.fromRGB(32, 12, 64),
-			Stroke = Color3.fromRGB(120, 40, 160), StrokeOn = Color3.fromRGB(255, 70, 200),
-			Text = Color3.fromRGB(250, 235, 255), Sub = Color3.fromRGB(200, 160, 240),
-			Accent = Color3.fromRGB(255, 60, 190), AccentText = Color3.fromRGB(16, 2, 24),
-			Off = Color3.fromRGB(48, 18, 86), KnobOff = Color3.fromRGB(140, 90, 190),
-		},
-		grad = {
-			Main = { Color3.fromRGB(10, 2, 30), Color3.fromRGB(150, 28, 120) },
-			Rail = { Color3.fromRGB(130, 20, 110), Color3.fromRGB(6, 2, 16) },
-			Card = { Color3.fromRGB(72, 18, 112), Color3.fromRGB(16, 6, 34) },
-			Toast = { Color3.fromRGB(92, 20, 122), Color3.fromRGB(10, 4, 24) },
-			Border = { Color3.fromRGB(0, 240, 255), Color3.fromRGB(255, 60, 190) },
-		},
-		preview = { Color3.fromRGB(20, 6, 60), Color3.fromRGB(255, 60, 190) },
-	},
 	["Eclipse"] = {
 		colors = {
 			Bg = Color3.fromRGB(8, 8, 18), Panel = Color3.fromRGB(18, 16, 34), Elem = Color3.fromRGB(28, 24, 50),
@@ -246,11 +212,45 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(12, 42, 98), Color3.fromRGB(120, 220, 255) },
 	},
+	["Volcano"] = {
+		colors = {
+			Bg = Color3.fromRGB(18, 8, 8), Panel = Color3.fromRGB(34, 14, 12), Elem = Color3.fromRGB(50, 20, 16),
+			Stroke = Color3.fromRGB(120, 50, 30), StrokeOn = Color3.fromRGB(255, 120, 50),
+			Text = Color3.fromRGB(250, 232, 218), Sub = Color3.fromRGB(214, 160, 130),
+			Accent = Color3.fromRGB(255, 84, 30), AccentText = Color3.fromRGB(26, 6, 2),
+			Off = Color3.fromRGB(62, 26, 20), KnobOff = Color3.fromRGB(170, 100, 76),
+		},
+		grad = {
+			Main = { Color3.fromRGB(12, 6, 8), Color3.fromRGB(124, 38, 12) },
+			Rail = { Color3.fromRGB(96, 30, 10), Color3.fromRGB(14, 6, 6) },
+			Card = { Color3.fromRGB(66, 22, 12), Color3.fromRGB(18, 8, 8) },
+			Toast = { Color3.fromRGB(86, 28, 12), Color3.fromRGB(16, 6, 6) },
+			Border = { Color3.fromRGB(255, 160, 60), Color3.fromRGB(120, 30, 10) },
+		},
+		preview = { Color3.fromRGB(34, 14, 12), Color3.fromRGB(255, 84, 30) },
+	},
+	["Frostwood"] = {
+		colors = {
+			Bg = Color3.fromRGB(10, 20, 22), Panel = Color3.fromRGB(18, 34, 36), Elem = Color3.fromRGB(26, 48, 50),
+			Stroke = Color3.fromRGB(74, 120, 120), StrokeOn = Color3.fromRGB(210, 240, 246),
+			Text = Color3.fromRGB(236, 248, 250), Sub = Color3.fromRGB(156, 196, 198),
+			Accent = Color3.fromRGB(206, 238, 246), AccentText = Color3.fromRGB(8, 20, 22),
+			Off = Color3.fromRGB(22, 42, 44), KnobOff = Color3.fromRGB(110, 150, 152),
+		},
+		grad = {
+			Main = { Color3.fromRGB(8, 16, 20), Color3.fromRGB(34, 78, 78) },
+			Rail = { Color3.fromRGB(44, 92, 92), Color3.fromRGB(8, 16, 18) },
+			Card = { Color3.fromRGB(28, 62, 62), Color3.fromRGB(10, 22, 24) },
+			Toast = { Color3.fromRGB(36, 78, 78), Color3.fromRGB(8, 18, 20) },
+			Border = { Color3.fromRGB(210, 240, 246), Color3.fromRGB(56, 110, 108) },
+		},
+		preview = { Color3.fromRGB(18, 34, 36), Color3.fromRGB(206, 238, 246) },
+	},
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Aurora", "Synthwave", "Eclipse", "Steampunk", "Blueprint", "Pixel" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Aurora"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Steampunk"] = true, ["Blueprint"] = true, ["Pixel"] = true }
+local SecretOrder = { "Sakura Tree", "Eclipse", "Steampunk", "Blueprint", "Pixel", "Volcano", "Frostwood" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Eclipse"] = true, ["Steampunk"] = true, ["Blueprint"] = true, ["Pixel"] = true, ["Volcano"] = true, ["Frostwood"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -692,281 +692,7 @@ local function newArt(px, py, w, h, ink)
 	return A
 end
 
--- AURORA --------------------------------------------------------------------
-local AU_G = Color3.fromRGB(70, 235, 180)
-local AU_V = Color3.fromRGB(175, 120, 255)
-local AU_W = Color3.fromRGB(226, 255, 246)
-local CURTAIN_COLORS = {
-	Color3.fromRGB(70, 235, 180), Color3.fromRGB(110, 255, 210),
-	Color3.fromRGB(175, 120, 255), Color3.fromRGB(90, 200, 255),
-}
-local AU_STARS = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(190, 255, 235), Color3.fromRGB(215, 195, 255) }
-local AU_W_PX, AU_H_PX = 772, 532
-
-local function curtainText(n)
-	local t = table.create(n)
-	for i = 1, n do
-		t[i] = rndc("|!:;'")
-	end
-	return table.concat(t, "\n")
-end
-local function chamferPts(inset, c, w, h)
-	local W, H, i = w or AU_W_PX, h or AU_H_PX, inset
-	return {
-		{ i + c, i }, { W - i - c, i }, { W - i, i + c }, { W - i, H - i - c },
-		{ W - i - c, H - i }, { i + c, H - i }, { i, H - i - c }, { i, i + c },
-	}
-end
-local function polyAt(pts, cum, total, d)
-	d = d % total
-	for i = 1, #pts do
-		if d <= cum[i + 1] then
-			local a, b = pts[i], pts[i % #pts + 1]
-			local f = (d - cum[i]) / math.max(cum[i + 1] - cum[i], 1e-4)
-			return a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f
-		end
-	end
-	return pts[1][1], pts[1][2]
-end
-
-function FXExtra.aurora(fxItems, FX)
-	for i = 1, 17 do
-		local n = math.random(12, 22)
-		local lbl = new("TextLabel", {
-			BackgroundTransparency = 1, Size = UDim2.fromOffset(14, n * 13), Position = UDim2.fromOffset(i * 42 - 30, 0),
-			Font = Enum.Font.Code, TextSize = 13, TextColor3 = CURTAIN_COLORS[math.random(#CURTAIN_COLORS)],
-			TextTransparency = 0.55, Text = curtainText(n), ZIndex = 30, Parent = FX,
-		}, { new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0, 1) }) })
-		table.insert(fxItems, {
-			kind = "curtain", lbl = lbl, n = n, x = i * 42 - 30,
-			phase = math.random() * 6.28, rate = 0.5 + math.random() * 0.8,
-		})
-	end
-	for _ = 1, 24 do
-		local big = math.random() < 0.25
-		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(14, 14),
-			Text = rndc("*+.'`"), Font = Enum.Font.Code, TextSize = big and 18 or 12,
-			TextColor3 = AU_STARS[math.random(#AU_STARS)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
-		})
-		table.insert(fxItems, {
-			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
-			speed = big and math.random(14, 24) or math.random(4, 10),
-			phase = math.random() * 6.28, rate = 1 + math.random() * 2,
-		})
-	end
-
-	local _, aitem = FXExtra.auroraFrame(Main, 720, 480)
-	table.insert(fxItems, aitem)
-end
-
--- Aurora frame, reusable on any window (pw/ph = window size)
-function FXExtra.auroraFrame(parent, pw, ph)
-	local pad = 26
-	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, AU_G)
-	A.root.Parent = parent
-	local box, round, outline, line = A.box, A.round, A.outline, A.line
-	local cos, sin, rad = math.cos, math.sin, math.rad
-
-	local outer = chamferPts(12, 26, W, H)
-	local inner = chamferPts(22, 16, W, H)
-	local function poly(pts, th, color, tr)
-		for k = 1, #pts do
-			local a, b = pts[k], pts[k % #pts + 1]
-			line(a[1], a[2], b[1], b[2], th, color, tr)
-		end
-	end
-	poly(outer, 2, AU_G, 0)
-	poly(inner, 1, AU_V, 0.2)
-
-	local function diamond(x, y, s, color, tr)
-		local d = box(x, y, s, s, 45, color, tr)
-		outline(d, 1, color)
-		return d
-	end
-	local function rays(x, y, dirDeg, len, spread)
-		for _, off in ipairs({ -spread, 0, spread }) do
-			local r = rad(dirDeg + off)
-			line(x, y, x + cos(r) * len, y + sin(r) * len, 1, AU_G, 0.15)
-		end
-	end
-	local function edgeDetail(x1, y1, x2, y2, nx, ny)
-		local dx, dy = x2 - x1, y2 - y1
-		local len = math.sqrt(dx * dx + dy * dy)
-		local ux, uy = dx / len, dy / len
-		local k = 0
-		for d = 0, len, 13 do
-			local x, y = x1 + ux * d, y1 + uy * d
-			line(x, y, x - nx * 10, y - ny * 10, 1, AU_V, 0.5)
-			local sl = (k % 2 == 0) and 10 or 5
-			line(x, y, x + nx * sl, y + ny * sl, 1, AU_G, 0.2)
-			k += 1
-		end
-	end
-	edgeDetail(60, 12, W - 60, 12, 0, -1)
-	edgeDetail(60, H - 12, W - 60, H - 12, 0, 1)
-	edgeDetail(12, 60, 12, H - 60, -1, 0)
-	edgeDetail(W - 12, 60, W - 12, H - 60, 1, 0)
-
-	for _, c in ipairs({ { 25, 25, -135 }, { W - 25, 25, -45 }, { 25, H - 25, 135 }, { W - 25, H - 25, 45 } }) do
-		diamond(c[1], c[2], 13, AU_G, 0.55)
-		diamond(c[1], c[2], 5, AU_W, 0.05)
-		rays(c[1], c[2], c[3], 12, 28)
-	end
-	for _, m in ipairs({
-		{ W / 2, 12, -90, 1, 0 }, { W / 2, H - 12, 90, 1, 0 }, { 12, H / 2, 180, 0, 1 }, { W - 12, H / 2, 0, 0, 1 },
-	}) do
-		diamond(m[1], m[2], 16, AU_G, 0.5)
-		diamond(m[1], m[2], 6, AU_W, 0.05)
-		diamond(m[1] + m[4] * 36, m[2] + m[5] * 36, 8, AU_V, 0.4)
-		diamond(m[1] - m[4] * 36, m[2] - m[5] * 36, 8, AU_V, 0.4)
-		rays(m[1], m[2], m[3], 10, 26)
-	end
-
-	local cum, total = { 0 }, 0
-	for i = 1, #outer do
-		local a, b = outer[i], outer[i % #outer + 1]
-		total += math.sqrt((b[1] - a[1]) ^ 2 + (b[2] - a[2]) ^ 2)
-		cum[i + 1] = total
-	end
-	local dots = {}
-	for k = 0, 2 do
-		local d = box(0, 0, 7, 7, 0, AU_W, 0)
-		round(d)
-		outline(d, 2, AU_G)
-		dots[k + 1] = { f = d, off = total * k / 3 }
-	end
-	return A.root, { kind = "aframe", lbl = A.root, dots = dots, pts = outer, cum = cum, total = total }
-end
-
--- SYNTHWAVE -----------------------------------------------------------------
-local SW_PINK = Color3.fromRGB(255, 60, 190)
-local SW_CYAN = Color3.fromRGB(0, 240, 255)
-local SW_YEL = Color3.fromRGB(255, 220, 90)
-local SW_WHITE = Color3.fromRGB(255, 235, 255)
-local SW_BG = Color3.fromRGB(10, 4, 24)
-local SW_STARS = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(0, 240, 255), Color3.fromRGB(255, 120, 210) }
-local SW_HOR = 290
-
-function FXExtra.synth(fxItems, FX)
-	local function put(f)
-		table.insert(fxItems, { kind = "static", lbl = f })
-		return f
-	end
-	local cx, cyS, R = 360, SW_HOR - 10, 78
-	local y = cyS - R
-	while y < SW_HOR do
-		local mid = y + 2.5
-		local half = math.sqrt(math.max(R * R - (mid - cyS) ^ 2, 0))
-		if half > 2 then
-			local f = math.clamp((y - (cyS - R)) / R, 0, 1)
-			put(new("Frame", {
-				AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(cx, y), Size = UDim2.fromOffset(half * 2, 5),
-				BackgroundColor3 = SW_YEL:Lerp(SW_PINK, f), BackgroundTransparency = 0.55, BorderSizePixel = 0,
-				ZIndex = 30, Parent = FX,
-			}))
-		end
-		y += 5 + 1 + (y - (cyS - R)) / R * 5
-	end
-	put(new("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(360, SW_HOR), Size = UDim2.fromOffset(720, 2),
-		BackgroundColor3 = SW_CYAN, BackgroundTransparency = 0.3, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
-	}))
-	for i = -7, 7 do
-		local dx, dy = i * 110, 480 - SW_HOR
-		local len = math.sqrt(dx * dx + dy * dy)
-		put(new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(360 + dx / 2, SW_HOR + dy / 2),
-			Size = UDim2.fromOffset(len, 1), Rotation = math.deg(math.atan2(dy, dx)),
-			BackgroundColor3 = SW_PINK, BackgroundTransparency = 0.55, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
-		}))
-	end
-	for i = 0, 7 do
-		local f = new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(360, SW_HOR), Size = UDim2.fromOffset(720, 1),
-			BackgroundColor3 = SW_PINK, BackgroundTransparency = 0.7, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
-		})
-		table.insert(fxItems, { kind = "sgrid", lbl = f, f = i / 8 })
-	end
-	for _ = 1, 22 do
-		local big = math.random() < 0.25
-		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(14, 14),
-			Text = rndc("*+.'`"), Font = Enum.Font.Code, TextSize = big and 18 or 12,
-			TextColor3 = SW_STARS[math.random(#SW_STARS)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
-		})
-		table.insert(fxItems, {
-			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 230),
-			speed = big and math.random(10, 18) or math.random(3, 8),
-			phase = math.random() * 6.28, rate = 1 + math.random() * 2,
-		})
-	end
-
-	local _, sitem = FXExtra.synthFrame(Main, 720, 480)
-	table.insert(fxItems, sitem)
-end
-
--- Synthwave frame, reusable on any window (pw/ph = window size)
-function FXExtra.synthFrame(parent, pw, ph, topText, botText)
-	local pad = 26
-	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, SW_PINK)
-	A.root.Parent = parent
-	local box, round, outline, line = A.box, A.round, A.outline, A.line
-	local function neonPoly(pts, th, color)
-		for k = 1, #pts do
-			local a, b = pts[k], pts[k % #pts + 1]
-			line(a[1], a[2], b[1], b[2], th + 5, color, 0.8)
-		end
-		for k = 1, #pts do
-			local a, b = pts[k], pts[k % #pts + 1]
-			line(a[1], a[2], b[1], b[2], th, color, 0)
-		end
-		for k = 1, #pts do
-			local a, b = pts[k], pts[k % #pts + 1]
-			line(a[1], a[2], b[1], b[2], 1, SW_WHITE, 0.4)
-		end
-	end
-	local outer = chamferPts(14, 22, W, H)
-	neonPoly(outer, 2, SW_PINK)
-	neonPoly(chamferPts(24, 14, W, H), 1, SW_CYAN)
-	for _, p in ipairs(outer) do
-		box(p[1], p[2], 5, 5, 0, SW_WHITE, 0.1)
-	end
-	for _, f in ipairs({ 0.25, 0.5, 0.75 }) do
-		for _, d in ipairs({ -1, 0, 1 }) do
-			local ty = H * f + d * 5
-			line(24, ty, 17, ty, 1, SW_CYAN, 0.2)
-			line(W - 24, ty, W - 17, ty, 1, SW_CYAN, 0.2)
-		end
-	end
-	local function tab(tx, ty, text)
-		outline(box(tx, ty, 150, 18, 0, SW_BG, 0), 1, SW_CYAN)
-		new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(150, 18),
-			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = SW_CYAN,
-			ZIndex = 46, Parent = A.root,
-		})
-	end
-	tab(W / 2, 14, topText or ">> NEON GRID <<")
-	tab(W / 2, H - 14, botText or "[ SYNTH_OS ]")
-
-	local cum, total = { 0 }, 0
-	for i = 1, #outer do
-		local a, b = outer[i], outer[i % #outer + 1]
-		total += math.sqrt((b[1] - a[1]) ^ 2 + (b[2] - a[2]) ^ 2)
-		cum[i + 1] = total
-	end
-	local dots = {}
-	for k = 0, 3 do
-		local d = box(0, 0, 8, 8, 0, SW_WHITE, 0)
-		round(d)
-		outline(d, 2, (k % 2 == 0) and SW_PINK or SW_CYAN)
-		dots[k + 1] = { f = d, off = total * k / 4, dir = (k % 2 == 0) and 1 or -1 }
-	end
-	return A.root, { kind = "nframe", lbl = A.root, dots = dots, pts = outer, cum = cum, total = total }
-end
+local AU_W_PX, AU_H_PX = 772, 532 -- size of the Olden Days main frame
 
 -- OLDEN DAYS ------------------------------------------------------------------
 local OD_BROWN = Color3.fromRGB(74, 48, 28)
@@ -1221,60 +947,9 @@ function FXExtra.oldenBorder(parent, pw, ph, topText, botText)
 	return A.root
 end
 
--- MINI border for the command list (Sakura Tree)
 local SK_PINK = Color3.fromRGB(255, 170, 205)
 local SK_ROSE = Color3.fromRGB(235, 120, 160)
 local SK_WHITE = Color3.fromRGB(255, 240, 247)
-function FXExtra.miniBorder(parent, pw, ph, kind)
-	local pad = 8
-	local W, H = pw + pad * 2, ph + pad * 2
-	local c1, c2, c3
-	if kind == "Aurora" then
-		c1, c2, c3 = AU_G, AU_V, AU_W
-	elseif kind == "Synthwave" then
-		c1, c2, c3 = SW_PINK, SW_CYAN, SW_WHITE
-	else
-		c1, c2, c3 = SK_PINK, SK_ROSE, SK_WHITE
-	end
-	local A = newArt(-pad, -pad, W, H, c1)
-	A.root.Parent = parent
-	local box, line = A.box, A.line
-
-	local function rect(m, th, color, tr)
-		line(m, m, W - m, m, th, color, tr)
-		line(W - m, m, W - m, H - m, th, color, tr)
-		line(W - m, H - m, m, H - m, th, color, tr)
-		line(m, H - m, m, m, th, color, tr)
-	end
-	if kind == "Synthwave" then
-		rect(4, 5, c1, 0.8) -- neon glow
-	end
-	rect(4, 2, c1, 0)
-	rect(9, 1, c2, 0.45)
-
-	local function stud(x, y, s)
-		local d
-		if kind == "Synthwave" then
-			d = box(x, y, s, s, 0, c3, 0.05)
-			A.outline(d, 1, c1)
-		elseif kind == "Sakura Tree" then
-			d = box(x, y, s, s, 0, c3, 0.05)
-			A.round(d)
-			A.outline(d, 1, c1)
-		else
-			d = box(x, y, s, s, 45, c3, 0.05)
-			A.outline(d, 1, c1)
-		end
-	end
-	for _, c in ipairs({ { 4, 4 }, { W - 4, 4 }, { 4, H - 4 }, { W - 4, H - 4 } }) do
-		stud(c[1], c[2], 9)
-	end
-	for _, c in ipairs({ { W / 2, 4 }, { W / 2, H - 4 }, { 4, H / 2 }, { W - 4, H / 2 } }) do
-		stud(c[1], c[2], 6)
-	end
-	A.root.Visible = false
-	return A.root
-end
 
 -- SAKURA FRAME: a blossoming branch wreath (soft rounded look, its own design) ------------
 local SK_BARK = Color3.fromRGB(150, 90, 70)
@@ -1412,24 +1087,7 @@ end
 -- per-frame animation ---------------------------------------------------------
 function FXExtra.step(it, t, dt, reshape)
 	local k = it.kind
-	if k == "curtain" then
-		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * it.rate + it.phase) * 12, 0)
-		it.lbl.TextTransparency = 0.5 + 0.2 * math.sin(t * it.rate * 1.7 + it.phase)
-		if reshape and math.random() < 0.25 then
-			it.lbl.Text = curtainText(it.n)
-		end
-	elseif k == "sgrid" then
-		local f = (it.f + t * 0.18) % 1
-		it.lbl.Position = UDim2.fromOffset(360, SW_HOR + (480 - SW_HOR) * f ^ 2)
-		it.lbl.BackgroundTransparency = 0.85 - 0.5 * f
-	elseif k == "nframe" then
-		local flick = (math.sin(t * 23) * math.sin(t * 7.3) > 0.94) and 0.4 or 0
-		it.lbl.GroupTransparency = 0.03 + flick
-		for _, d in ipairs(it.dots) do
-			local x, y = polyAt(it.pts, it.cum, it.total, d.off + d.dir * t * 110)
-			d.f.Position = UDim2.fromOffset(x, y)
-		end
-	elseif k == "ember" then
+	if k == "ember" then	elseif k == "ember" then
 		it.y -= it.speed * dt
 		if it.y < -10 then
 			it.y = 490
@@ -1512,6 +1170,19 @@ function FXExtra.step(it, t, dt, reshape)
 		it.lbl.TextSize = math.floor(12 + f * 16)
 	elseif k == "sframe" then
 		it.lbl.GroupTransparency = 0.02 + 0.05 * math.sin(t * 1.1)
+	elseif k == "pixelcat" then
+		local seq = { 1, 2, 3, 2 }
+		local idx = seq[math.floor(t * 5) % 4 + 1]
+		for i, pose in ipairs(it.poses) do
+			pose.Visible = (i == idx)
+		end
+		it.blink.Visible = (math.floor(t * 2) % 9 == 0) and (t * 2 % 1 < 0.3)
+	elseif k == "pixelcloud" then
+		it.x += it.speed * dt
+		if it.x > 760 then
+			it.x = -it.w - 10
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x, it.y + math.sin(t * 0.6 + it.phase) * 3)
 	elseif k == "pixelstar" then
 		local st = math.floor(t * it.rate + it.phase) % 8
 		if it.arms then
@@ -1571,17 +1242,34 @@ function FXExtra.step(it, t, dt, reshape)
 			b.up.Visible = up
 			b.dn.Visible = not up
 		end
-	elseif k == "pixelcloud" then
-		it.x += it.speed * dt
-		if it.x > 760 then
-			it.x = -it.w - 10
+	elseif k == "pixelmarq" then
+		local on = math.floor(t * 2.5) % 2 == 0
+		it.a.Visible = on
+		it.b.Visible = not on
+	elseif k == "pine" then
+		it.lbl.Rotation = math.sin(t * 0.6 + it.phase) * 0.8
+	elseif k == "glow" then
+		it.lbl.TextTransparency = it.base + 0.08 * math.sin(t * 0.8 + it.phase)
+	elseif k == "vmount" then
+		it.lbl.TextTransparency = 0.12 + 0.06 * math.sin(t * 1.7 + it.phase)
+		if reshape and math.random() < 0.35 then
+			it.lbl.Text = FXExtra.volcanoText()
 		end
-		it.lbl.Position = UDim2.fromOffset(it.x, it.y + math.sin(t * 0.6 + it.phase) * 3)
-	elseif k == "aframe" then
-		it.lbl.GroupTransparency = 0.04 + 0.05 * math.sin(t * 1.3)
-		for _, d in ipairs(it.dots) do
-			local x, y = polyAt(it.pts, it.cum, it.total, d.off + t * 70)
-			d.f.Position = UDim2.fromOffset(x, y)
+	elseif k == "lava" then
+		local sh = math.floor(t * it.rate) * it.dir
+		if sh ~= it.last then
+			it.last = sh
+			it.lbl.Text = FXExtra.symRow(it.pat, sh, 110)
+		end
+		it.lbl.TextTransparency = 0.08 + 0.1 * math.sin(t * 2 + it.phase) ^ 2
+	elseif k == "spark" then
+		local age = (t % 7) - it.off
+		if age < 0 or age > it.life then
+			it.lbl.TextTransparency = 1
+		else
+			it.lbl.Position = UDim2.fromOffset(it.cx + it.vx * age, it.cy + it.vy * age + 110 * age * age)
+			it.lbl.Rotation = age * 220
+			it.lbl.TextTransparency = 0.1 + 0.85 * (age / it.life) ^ 2
 		end
 	end
 end
@@ -1710,16 +1398,23 @@ function FXExtra.eclipse(fxItems, FX)
 	table.insert(fxItems, { kind = "static", lbl = FXExtra.eclipseBorder(Main, 720, 480, "~ ECLIPSE ~", "-=* TOTALITY *=-") })
 end
 -- PIXEL (evening pixel sky: banded dusk sky, twinkling stars, shooting star, crescent moon, drifting clouds,
--- a utility pole with sagging power lines, a bird on the wire, a flickering lamp, a flock of birds, blocky frame) ----
+-- a utility pole with sagging power lines, a bird on the wire, a flickering lamp, a flock of birds, and a cat
+-- sitting in the grass swinging its tail; marquee-light frame) ----
 local PX = {
 	INK = Color3.fromRGB(16, 12, 32), WIRE = Color3.fromRGB(22, 16, 40),
 	BAND = Color3.fromRGB(20, 14, 44), RED = Color3.fromRGB(176, 72, 120), YEL = Color3.fromRGB(255, 200, 100),
+	ORG = Color3.fromRGB(255, 168, 80), LAV = Color3.fromRGB(150, 120, 200), HOT = Color3.fromRGB(255, 120, 170),
 	MOON = Color3.fromRGB(255, 240, 190), CLOUD = Color3.fromRGB(178, 98, 134), CLOUDSH = Color3.fromRGB(104, 58, 118),
 	LAMP = Color3.fromRGB(255, 214, 120), LAMPDIM = Color3.fromRGB(196, 140, 80),
 	CAN = Color3.fromRGB(38, 30, 62), CANHI = Color3.fromRGB(74, 58, 108),
 	HILL1 = Color3.fromRGB(78, 42, 104), HILL2 = Color3.fromRGB(46, 26, 78), GROUND = Color3.fromRGB(24, 18, 44),
+	FUR = Color3.fromRGB(240, 160, 80), STRIPE = Color3.fromRGB(200, 116, 44), WHITE = Color3.fromRGB(255, 244, 230),
+	EYE = Color3.fromRGB(24, 24, 36), PINK = Color3.fromRGB(255, 140, 160),
 }
-local PX_PAL = { o = PX.INK, y = PX.YEL, m = PX.MOON, x = PX.CLOUD, s = PX.CLOUDSH }
+local PX_PAL = {
+	o = PX.INK, y = PX.YEL, m = PX.MOON, x = PX.CLOUD, s = PX.CLOUDSH,
+	f = PX.FUR, d = PX.STRIPE, w = PX.WHITE, e = PX.EYE, p = PX.PINK,
+}
 local PX_SKY = { -- dusk, top of the window to the horizon
 	Color3.fromRGB(12, 12, 40), Color3.fromRGB(20, 16, 58), Color3.fromRGB(32, 22, 74), Color3.fromRGB(48, 28, 88),
 	Color3.fromRGB(68, 34, 98), Color3.fromRGB(92, 42, 106), Color3.fromRGB(120, 50, 108), Color3.fromRGB(150, 62, 104),
@@ -1775,6 +1470,27 @@ local PX_BIRD_A = { "yoo.....", ".oooo...", "..oooooo", "...o.o.." } -- perched,
 local PX_BIRD_B = { "yoo...oo", ".oooooo.", "..oooo..", "...o.o.." } -- perched, tail flicked up
 local PX_FLOCK_UP = { "o...o", "oo.oo", ".ooo." }
 local PX_FLOCK_DN = { ".ooo.", "oo.oo", "o...o" }
+local CAT_BODY = {
+	".....o....o.",
+	".....oo..oo.",
+	".....offffo.",
+	".....ofefeo.",
+	".....offpfo.",
+	"..oooooooo..",
+	".offfffffwo.",
+	".offdfdffwwo",
+	".offfffffwwo",
+	".oooooooooo.",
+	".oo.oo..oo.o",
+}
+local CAT_BLINK = { -- closes the eyes (drawn over row 4)
+	".....offffo.",
+}
+local CAT_TAIL = {
+	{ "oo...", "of...", ".f...", ".f...", ".ff..", "..fff", ".....", "....." },
+	{ ".....", ".....", "oo...", "off..", "..ff.", "...ff", ".....", "....." },
+	{ ".....", ".....", ".....", ".....", ".....", "..fff", ".ff..", "oo..." },
+}
 
 function FXExtra.pixel(fxItems, FX)
 	local function put(f)
@@ -1958,61 +1674,96 @@ function FXExtra.pixel(fxItems, FX)
 	birdB.Visible = false
 	table.insert(fxItems, { kind = "pixelbird", lbl = birdA, alt = birdB })
 
-	table.insert(fxItems, { kind = "static", lbl = (FXExtra.pixelFrame(Main, 720, 480, "> PIXEL <", "[ EVENING ]")) })
+	-- the cat: sits in the grass left of the pole, swings its tail (3 poses) and blinks now and then
+	local P = 5
+	local cat = pxSprite(FX, CAT_BODY, P, 110, 442 - #CAT_BODY * P, 35)
+	local poses = {}
+	for i, rows in ipairs(CAT_TAIL) do
+		local t = pxSprite(cat, rows, P, -4 * P, 3 * P, 35)
+		t.Visible = (i == 1)
+		poses[i] = t
+	end
+	local blink = pxSprite(cat, CAT_BLINK, P, 0, 3 * P, 36)
+	blink.Visible = false
+	table.insert(fxItems, { kind = "pixelcat", lbl = cat, poses = poses, blink = blink })
+
+	local _, fitem = FXExtra.pixelFrame(Main, 720, 480, "> PIXEL <", "[ EVENING ]")
+	table.insert(fxItems, fitem)
 end
 
--- blocky pixel frame, reusable on any window (pw/ph = window size)
+-- marquee-light pixel frame, reusable on any window (pw/ph = window size). Returns the root and an
+-- animation item (the lights chase each other).
 function FXExtra.pixelFrame(parent, pw, ph, topText, botText)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, PX.YEL)
+	local A = newArt(-pad, -pad, W, H, PX.ORG)
 	A.root.Parent = parent
-	local box, outline = A.box, A.outline
+	local box, line, outline = A.box, A.line, A.outline
 
 	box(W / 2, 13, W, 26, 0, PX.BAND, 0)
 	box(W / 2, H - 13, W, 26, 0, PX.BAND, 0)
 	box(13, H / 2, 26, H, 0, PX.BAND, 0)
 	box(W - 13, H / 2, 26, H, 0, PX.BAND, 0)
-	-- checker blocks, 13px squares, on top and bottom rows then on both sides
-	local S = 13
-	local cols, rowsN = math.floor(W / S), math.floor(H / S)
-	for i = 0, cols - 1 do
-		local colr = (i % 2 == 0) and PX.RED or PX.YEL
-		box(i * S + S / 2, S / 2, S, S, 0, colr, 0)
-		box(i * S + S / 2, H - S / 2, S, S, 0, (i % 2 == 0) and PX.YEL or PX.RED, 0)
+	local function rect(m, th, col)
+		line(m, m, W - m, m, th, col, 0)
+		line(W - m, m, W - m, H - m, th, col, 0)
+		line(W - m, H - m, m, H - m, th, col, 0)
+		line(m, H - m, m, m, th, col, 0)
 	end
-	for j = 1, rowsN - 2 do
-		local colr = (j % 2 == 0) and PX.RED or PX.YEL
-		box(S / 2, j * S + S / 2, S, S, 0, colr, 0)
-		box(W - S / 2, j * S + S / 2, S, S, 0, (j % 2 == 0) and PX.YEL or PX.RED, 0)
+	rect(3, 4, PX.ORG)
+	rect(23, 2, PX.LAV)
+
+	-- marquee lights: a dim bulb everywhere, plus a lit bulb in one of two groups that swap 2-3 times a second
+	local gA = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 47, Parent = A.root })
+	local gB = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 47, Parent = A.root })
+	local n = 0
+	local function bulb(x, y)
+		n += 1
+		local even = (n % 2 == 0)
+		local col = even and PX.YEL or PX.HOT
+		box(x, y, 4, 4, 0, col, 0.7)
+		new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(4, 4),
+			BackgroundColor3 = col, BorderSizePixel = 0, ZIndex = 47, Parent = even and gA or gB,
+		})
 	end
-	-- inner border (square, no rounding)
-	local m = 22
-	for _, ln in ipairs({
-		{ W / 2, m, W - m * 2, 3 }, { W / 2, H - m, W - m * 2, 3 }, { m, H / 2, 3, H - m * 2 }, { W - m, H / 2, 3, H - m * 2 },
-	}) do
-		box(ln[1], ln[2], ln[3], ln[4], 0, PX.BAND, 0)
+	for x = 36, W - 36, 12 do
+		if math.abs(x - W / 2) > 84 then
+			bulb(x, 13)
+			bulb(x, H - 13)
+		end
 	end
-	-- corner studs
+	for y = 36, H - 36, 12 do
+		bulb(13, y)
+		bulb(W - 13, y)
+	end
+
+	-- plus-shaped star in every corner
 	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
-		local b = box(c[1], c[2], 22, 22, 0, PX.YEL, 0)
-		outline(b, 3, PX.BAND)
-		b.ZIndex = 47
+		local x, y = c[1], c[2]
+		for _, a in ipairs({ { -7, 0, 6, 4 }, { 7, 0, 6, 4 }, { 0, -7, 4, 6 }, { 0, 7, 4, 6 } }) do
+			box(x + a[1], y + a[2], a[3], a[4], 0, PX.ORG, 0).ZIndex = 48
+		end
+		local core = box(x, y, 8, 8, 0, PX.YEL, 0)
+		outline(core, 2, PX.BAND)
+		core.ZIndex = 49
 	end
+
 	local function tab(tx, ty, text)
-		local t = box(tx, ty, 140, 18, 0, PX.BAND, 0)
-		outline(t, 2, PX.YEL)
-		t.ZIndex = 47
+		local t = box(tx, ty, 150, 18, 0, PX.BAND, 0)
+		outline(t, 2, PX.ORG)
+		t.ZIndex = 48
 		new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(140, 18),
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(150, 18),
 			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = PX.YEL,
-			ZIndex = 48, Parent = A.root,
+			ZIndex = 49, Parent = A.root,
 		})
 	end
 	tab(W / 2, 13, topText or "> PIXEL <")
-	tab(W / 2, H - 13, botText or "[ 8-BIT ]")
-	return A.root
+	tab(W / 2, H - 13, botText or "[ EVENING ]")
+	return A.root, { kind = "pixelmarq", lbl = A.root, a = gA, b = gB }
 end
+
 -- STEAMPUNK = OLDEN DAYS x STEAMPUNK (parchment manuscript frame with text rows, wax seal and candle,
 -- plus brass gears, a steam pipe loop, a pressure gauge and venting steam) ----------------------
 local SP = {
@@ -2456,6 +2207,432 @@ function FXExtra.blueprint(fxItems, FX)
 
 	table.insert(fxItems, { kind = "static", lbl = FXExtra.blueprintFrame(Main, 720, 480, "~ BLUEPRINT ~") })
 end
+
+-- VOLCANO (a whole erupting mountain built from symbols; basalt + lava frame) -------------
+do
+local VO_BASALT = Color3.fromRGB(34, 14, 12)
+local VO_LAVA = Color3.fromRGB(255, 106, 31)
+local VO_GLOW = Color3.fromRGB(255, 194, 71)
+local VO_TEXT = Color3.fromRGB(255, 150, 70)
+local VO_ASH = Color3.fromRGB(150, 130, 122)
+local VO_ROCK = { "#5a342c", "#47281f" }
+local VO_FIRE = { "#ff6a1f", "#ff8c2a", "#ffc247" }
+local VO_ROWS = 14
+local VO_CX, VO_BASE_Y = 520, 464
+local VO_TOP_Y = VO_BASE_Y - VO_ROWS * 14
+
+local function vfont(col, str)
+	return "<font color='" .. col .. "'>" .. str .. "</font>"
+end
+
+-- the mountain: crater with lava at the top, two lava streams running down the slopes.
+-- rich text, but never uses & < > (those break rich text)
+function FXExtra.volcanoText()
+	local maxw = 6 + (VO_ROWS - 1) * 3
+	local out = {}
+	for r = 0, VO_ROWS - 1 do
+		local w = 6 + r * 3
+		local cells = table.create(w)
+		for i = 1, w do
+			local ch, col
+			if i == 1 then
+				ch, col = "/", "#8a5440"
+			elseif i == w then
+				ch, col = "\\", "#8a5440"
+			elseif r <= 1 then
+				ch, col = rndc("~=*^"), VO_FIRE[math.random(#VO_FIRE)]
+			else
+				ch, col = rndc("#%@8^"), VO_ROCK[r % 2 + 1]
+				if r >= 3 then
+					for _, sgn in ipairs({ -1, 1 }) do
+						local c = w / 2 + sgn * (w / 2 - 2) * 0.45 + math.random(-1, 1) * 0.5
+						if math.abs(i - c) <= 1.2 then
+							ch, col = rndc("|:!;"), VO_FIRE[math.random(#VO_FIRE)]
+						end
+					end
+				end
+			end
+			cells[i] = { ch, col }
+		end
+		local parts, run, runCol = {}, {}, nil
+		for _, cell in ipairs(cells) do
+			if cell[2] ~= runCol and runCol then
+				parts[#parts + 1] = vfont(runCol, table.concat(run))
+				run = {}
+			end
+			runCol = cell[2]
+			run[#run + 1] = cell[1]
+		end
+		parts[#parts + 1] = vfont(runCol, table.concat(run))
+		out[#out + 1] = string.rep(" ", (maxw - w) // 2) .. table.concat(parts)
+	end
+	return table.concat(out, "\n")
+end
+
+-- a scrolling strip of lava made of symbols
+function FXExtra.symRow(pat, shift, n)
+	local k = #pat
+	local t = table.create(n)
+	for i = 1, n do
+		local j = (i + shift) % k + 1
+		t[i] = pat:sub(j, j)
+	end
+	return table.concat(t)
+end
+
+function FXExtra.volcano(fxItems, FX)
+	local function textLabel(props)
+		local base = {
+			BackgroundTransparency = 1, Font = Enum.Font.Code, ZIndex = 30, Parent = FX,
+		}
+		for k, v in pairs(props) do
+			base[k] = v
+		end
+		return new("TextLabel", base)
+	end
+
+	-- the mountain
+	local mount = textLabel({
+		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(VO_CX, VO_BASE_Y),
+		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true,
+		Text = FXExtra.volcanoText(), TextSize = 13, LineHeight = 0.9,
+		TextColor3 = Color3.new(1, 1, 1), TextTransparency = 0.12,
+	})
+	table.insert(fxItems, { kind = "vmount", lbl = mount, phase = math.random() * 6.28 })
+
+	-- lava sea along the bottom: three scrolling symbol rows
+	for _, row in ipairs({
+		{ y = 460, pat = ".:^:.'", col = Color3.fromRGB(120, 60, 44), dir = 1, rate = 2 },
+		{ y = 472, pat = "=~-~", col = VO_GLOW, dir = -1, rate = 4 },
+		{ y = 484, pat = "~-~=~~-", col = VO_LAVA, dir = 1, rate = 5 },
+	}) do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(360, row.y),
+			Size = UDim2.fromOffset(720, 14), Text = FXExtra.symRow(row.pat, 0, 110), TextSize = 13,
+			TextColor3 = row.col, TextTransparency = 0.1, TextXAlignment = Enum.TextXAlignment.Center,
+		})
+		table.insert(fxItems, { kind = "lava", lbl = lbl, pat = row.pat, dir = row.dir, rate = row.rate, last = 0, phase = math.random() * 6.28 })
+	end
+
+	-- smoke plume rising out of the crater
+	for _ = 1, 6 do
+		local travel = 190
+		local y0 = VO_TOP_Y - 6
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(30, 30), Text = rndc("Oo@%"),
+			TextSize = 14, TextColor3 = VO_ASH, TextTransparency = 0.5,
+		})
+		table.insert(fxItems, {
+			kind = "steam", lbl = lbl, x = VO_CX + math.random(-8, 8), y0 = y0, y = y0 - math.random() * travel,
+			rise = math.random(22, 38), travel = travel, phase = math.random() * 6.28,
+		})
+	end
+
+	-- sparks thrown out of the crater in bursts (position is a pure function of time)
+	for _ = 1, 20 do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("*+o."),
+			TextSize = math.random(12, 17), TextColor3 = (math.random() < 0.5) and VO_GLOW or VO_LAVA, TextTransparency = 1,
+		})
+		table.insert(fxItems, {
+			kind = "spark", lbl = lbl, cx = VO_CX, cy = VO_TOP_Y + 4, off = math.random() * 0.7,
+			vx = math.random(-95, 95), vy = -math.random(150, 260), life = 1.2 + math.random() * 0.8,
+		})
+	end
+
+	-- embers floating up from the lava
+	for _ = 1, 26 do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("*.`'^+"),
+			TextSize = math.random(11, 17), TextColor3 = (math.random() < 0.5) and VO_LAVA or VO_GLOW, TextTransparency = 0.4,
+		})
+		table.insert(fxItems, {
+			kind = "ember", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(18, 55), phase = math.random() * 6.28, rate = 0.8 + math.random() * 1.6,
+		})
+	end
+
+	-- ash falling slowly
+	for _ = 1, 22 do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc(".,'`-"),
+			TextSize = math.random(11, 15), TextColor3 = VO_ASH, TextTransparency = 0.45,
+		})
+		table.insert(fxItems, {
+			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(8, 22), phase = math.random() * 6.28,
+		})
+	end
+
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.volcanoBorder(Main, 720, 480, "~ VOLCANO ~", "-=* ERUPTION *=-") })
+end
+
+-- basalt + lava frame, reusable on any window (pw/ph = window size)
+function FXExtra.volcanoBorder(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, VO_LAVA)
+	A.root.Parent = parent
+	local box, line = A.box, A.line
+
+	box(W / 2, 13, W, 26, 0, VO_BASALT, 0.02)
+	box(W / 2, H - 13, W, 26, 0, VO_BASALT, 0.02)
+	box(13, H / 2, 26, H, 0, VO_BASALT, 0.02)
+	box(W - 13, H / 2, 26, H, 0, VO_BASALT, 0.02)
+
+	local function rect(m, th, color, tr)
+		line(m, m, W - m, m, th, color, tr)
+		line(W - m, m, W - m, H - m, th, color, tr)
+		line(W - m, H - m, m, H - m, th, color, tr)
+		line(m, H - m, m, m, th, color, tr)
+	end
+	rect(4, 1, VO_LAVA, 0.25)
+	rect(22, 2, VO_LAVA, 0.15)
+	rect(30, 1, VO_GLOW, 0.5)
+
+	local function row(text, x, y, rot, w)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 20),
+			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 13,
+			TextColor3 = VO_TEXT, ZIndex = 46, Parent = A.root,
+		})
+	end
+	local nH, nV = math.floor((W - 60) / 9), math.floor((H - 60) / 9)
+	row(odRow(topText or "", nH, "/\\^"), W / 2, 13, 0, W - 60)
+	row(odRow(botText or "", nH, "/\\^"), W / 2, H - 13, 0, W - 60)
+	row(odRow("", nV, "v:|:"), 13, H / 2, 90, H - 60)
+	row(odRow("", nV, "v:|:"), W - 13, H / 2, -90, H - 60)
+
+	-- diamond vents in the corners
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local d = box(c[1], c[2], 17, 17, 45, VO_LAVA, 0.05)
+		A.outline(d, 1, VO_BASALT)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(c[1], c[2]), Size = UDim2.fromOffset(22, 22),
+			BackgroundTransparency = 1, Text = "^", Font = Enum.Font.Code, TextSize = 16,
+			TextColor3 = VO_BASALT, ZIndex = 47, Parent = A.root,
+		})
+	end
+
+	-- molten seal (where Olden Days has its wax seal)
+	local seal = box(90, H - 14, 24, 24, 45, VO_GLOW, 0)
+	A.outline(seal, 2, VO_LAVA)
+	new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(90, H - 14), Size = UDim2.fromOffset(30, 30),
+		BackgroundTransparency = 1, Text = "*", Font = Enum.Font.Code, TextSize = 18,
+		TextColor3 = VO_BASALT, ZIndex = 47, Parent = A.root,
+	})
+	return A.root
+end
+end -- volcano
+
+-- FROSTWOOD (a snowy pine forest built from symbols: moon, twinkling stars, falling snow, a snowman,
+-- drifts along the bottom; frost frame with icicle rows) -------------------------------------------
+do
+local FW_ICE = Color3.fromRGB(206, 238, 246)
+local FW_BAND = Color3.fromRGB(12, 26, 28)
+local FW_TEAL = Color3.fromRGB(74, 120, 120)
+local FW_SNOW = Color3.fromRGB(242, 251, 255)
+local FW_MOON = Color3.fromRGB(255, 248, 214)
+local FW_STARS = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(190, 230, 255), Color3.fromRGB(255, 244, 200) }
+local FW_FLAKES = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(206, 238, 246), Color3.fromRGB(170, 214, 236) }
+local FW_PINES = { "#2e7d6a", "#3c9a80", "#245f52" }
+
+local function ffont(col, str)
+	return "<font color='" .. col .. "'>" .. str .. "</font>"
+end
+
+-- a snow-capped pine: n tiers, each tier a triangle of symbols with a white snow row on top, plus a trunk.
+-- rich text, never uses & < >
+function FXExtra.pineText(n)
+	local base = 1 + 2 * (n - 1)
+	local maxw = base + 2 * (n + 1)
+	local out = {}
+	local function pad(w)
+		return string.rep(" ", (maxw - w) // 2)
+	end
+	for tier = 1, n do
+		local w0 = 1 + 2 * (tier - 1)
+		for r = 0, tier + 1 do
+			local w = w0 + 2 * r
+			local row
+			if w == 1 then
+				row = ffont("#f2fbff", "^")
+			else
+				local inner = table.create(w - 2)
+				for i = 1, w - 2 do
+					inner[i] = (r == 0) and rndc("^*~") or rndc("#%8@")
+				end
+				local col = (r == 0) and "#f2fbff" or FW_PINES[(tier + r) % 3 + 1]
+				row = ffont("#1e4a40", "/") .. ffont(col, table.concat(inner)) .. ffont("#1e4a40", "\\")
+			end
+			out[#out + 1] = pad(w) .. row
+		end
+	end
+	out[#out + 1] = pad(3) .. ffont("#6b4a30", "|#|")
+	out[#out + 1] = pad(3) .. ffont("#6b4a30", "|#|")
+	return table.concat(out, "\n")
+end
+
+-- a crescent moon out of o / O symbols
+function FXExtra.moonText(R)
+	local rows = {}
+	for r = -R, R do
+		local cols = {}
+		for c = -2 * R, 2 * R do
+			local x, y = c / 2, r
+			local inBig = x * x + y * y <= R * R
+			local cut = (x - 0.5 * R) ^ 2 + (y + 0.15 * R) ^ 2 <= (0.85 * R) ^ 2
+			cols[#cols + 1] = (inBig and not cut) and rndc("Oo0") or " "
+		end
+		rows[#rows + 1] = table.concat(cols)
+	end
+	return table.concat(rows, "\n")
+end
+
+local SNOWMAN = table.concat({
+	ffont("#34495a", "  ___  "),
+	ffont("#34495a", " [___] "),
+	ffont("#f2fbff", " (") .. ffont("#1a1a22", "o") .. ffont("#ff8a3c", ">") .. ffont("#1a1a22", "o") .. ffont("#f2fbff", ") "),
+	ffont("#8a6a48", "-") .. ffont("#f2fbff", "(") .. ffont("#1a1a22", " : ") .. ffont("#f2fbff", ")") .. ffont("#8a6a48", "-"),
+	ffont("#f2fbff", "(") .. ffont("#1a1a22", "  :  ") .. ffont("#f2fbff", ")"),
+	ffont("#f2fbff", " (___) "),
+}, "\n")
+
+function FXExtra.frostwood(fxItems, FX)
+	local function textLabel(props)
+		local base = { BackgroundTransparency = 1, Font = Enum.Font.Code, ZIndex = 30, Parent = FX }
+		for k, v in pairs(props) do
+			base[k] = v
+		end
+		return new("TextLabel", base)
+	end
+
+	-- stars
+	for _ = 1, 34 do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(12, 12), Text = rndc(".*+'"),
+			TextSize = math.random(10, 15), TextColor3 = FW_STARS[math.random(#FW_STARS)], TextTransparency = 0.5,
+		})
+		table.insert(fxItems, {
+			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 230),
+			speed = math.random(2, 6), phase = math.random() * 6.28, rate = 1 + math.random() * 2,
+		})
+	end
+
+	-- moon
+	local moon = textLabel({
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(120, 100),
+		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), Text = FXExtra.moonText(5),
+		TextSize = 14, LineHeight = 0.9, TextColor3 = FW_MOON, TextTransparency = 0.15,
+	})
+	table.insert(fxItems, { kind = "glow", lbl = moon, base = 0.15, phase = 0 })
+
+	-- pines, back to front
+	for _, p in ipairs({
+		{ x = 395, n = 2, size = 12 }, { x = 470, n = 3, size = 13 }, { x = 640, n = 3, size = 13 }, { x = 556, n = 4, size = 14 },
+	}) do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(p.x, 470),
+			AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true,
+			Text = FXExtra.pineText(p.n), TextSize = p.size, LineHeight = 0.9,
+			TextColor3 = Color3.new(1, 1, 1), TextTransparency = 0.08,
+		})
+		table.insert(fxItems, { kind = "pine", lbl = lbl, phase = math.random() * 6.28 })
+	end
+
+	-- snowman
+	table.insert(fxItems, { kind = "static", lbl = textLabel({
+		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(110, 474),
+		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true, Text = SNOWMAN,
+		TextSize = 15, LineHeight = 0.9, TextColor3 = Color3.new(1, 1, 1), TextTransparency = 0.05,
+	}) })
+
+	-- snow drifts along the bottom (cover the tree trunks)
+	for _, row in ipairs({
+		{ y = 472, pat = "_.-~'-.~_", col = Color3.fromRGB(190, 226, 240) },
+		{ y = 484, pat = ".:'.:*.'", col = FW_SNOW },
+	}) do
+		table.insert(fxItems, { kind = "static", lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(360, row.y), Size = UDim2.fromOffset(720, 14),
+			Text = FXExtra.symRow(row.pat, 0, 110), TextSize = 13, TextColor3 = row.col, TextTransparency = 0.05,
+		}) })
+	end
+
+	-- falling snow
+	for _ = 1, 55 do
+		local lbl = textLabel({
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("*.+'"),
+			TextSize = math.random(11, 17), TextColor3 = FW_FLAKES[math.random(#FW_FLAKES)], TextTransparency = 0.3,
+		})
+		table.insert(fxItems, {
+			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(15, 45), phase = math.random() * 6.28,
+		})
+	end
+
+	local root = FXExtra.frostBorder(Main, 720, 480, "~ FROSTWOOD ~", "-=* MIDWINTER *=-")
+	table.insert(fxItems, { kind = "static", lbl = root })
+end
+
+-- icy frame, reusable on any window (pw/ph = window size)
+function FXExtra.frostBorder(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, FW_ICE)
+	A.root.Parent = parent
+	local box, line = A.box, A.line
+
+	box(W / 2, 13, W, 26, 0, FW_BAND, 0.02)
+	box(W / 2, H - 13, W, 26, 0, FW_BAND, 0.02)
+	box(13, H / 2, 26, H, 0, FW_BAND, 0.02)
+	box(W - 13, H / 2, 26, H, 0, FW_BAND, 0.02)
+
+	local function rect(m, th, color, tr)
+		line(m, m, W - m, m, th, color, tr)
+		line(W - m, m, W - m, H - m, th, color, tr)
+		line(W - m, H - m, m, H - m, th, color, tr)
+		line(m, H - m, m, m, th, color, tr)
+	end
+	rect(4, 1, FW_ICE, 0.2)
+	rect(22, 1, FW_ICE, 0.1)
+	rect(30, 1, FW_TEAL, 0.35)
+
+	local function row(text, x, y, rot, w)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 20),
+			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 13,
+			TextColor3 = FW_ICE, ZIndex = 46, Parent = A.root,
+		})
+	end
+	local nH, nV = math.floor((W - 60) / 9), math.floor((H - 60) / 9)
+	row(odRow(topText or "", nH, "*vVv.'"), W / 2, 13, 0, W - 60) -- icicles and frost
+	row(odRow(botText or "", nH, "'.^.*"), W / 2, H - 13, 0, W - 60) -- snow peaks
+	row(odRow("", nV, ".:'"), 13, H / 2, 90, H - 60)
+	row(odRow("", nV, ".:'"), W - 13, H / 2, -90, H - 60)
+
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local d = box(c[1], c[2], 18, 18, 45, FW_ICE, 0.05)
+		A.outline(d, 1, FW_BAND)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(c[1], c[2]), Size = UDim2.fromOffset(22, 22),
+			BackgroundTransparency = 1, Text = "*", Font = Enum.Font.Code, TextSize = 18,
+			TextColor3 = FW_BAND, ZIndex = 47, Parent = A.root,
+		})
+	end
+
+	-- frost seal (where Olden Days has its wax seal)
+	local seal = box(90, H - 14, 26, 26, 0, FW_ICE, 0)
+	A.round(seal)
+	A.outline(seal, 2, FW_TEAL)
+	new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(90, H - 14), Size = UDim2.fromOffset(26, 26),
+		BackgroundTransparency = 1, Text = "*", Font = Enum.Font.Code, TextSize = 18,
+		TextColor3 = FW_BAND, ZIndex = 47, Parent = A.root,
+	})
+	return A.root
+end
+end -- frostwood
 end -- extra theme art
 
 ----------------------------------------------------------------------
@@ -2562,7 +2739,9 @@ local function buildSakura()
 end
 
 local EXTRA_KINDS = {
-	curtain = true, aframe = true, sframe = true, gear = true, steam = true, scan = true, wire = true, dim = true, pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelcloud = true, sgrid = true, nframe = true,
+	sframe = true, gear = true, steam = true, scan = true, wire = true, dim = true, pixelcat = true, pixelcloud = true,
+	pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelmarq = true,
+	pine = true, glow = true, vmount = true, lava = true, spark = true,
 	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
 }
 
@@ -2573,10 +2752,6 @@ function setThemeFX(name)
 	end
 	if name == "Sakura Tree" then
 		buildSakura()
-	elseif name == "Aurora" then
-		FXExtra.aurora(fxItems, FX)
-	elseif name == "Synthwave" then
-		FXExtra.synth(fxItems, FX)
 	elseif name == "Olden Days" then
 		FXExtra.olden(fxItems, FX)
 	elseif name == "Eclipse" then
@@ -2587,6 +2762,10 @@ function setThemeFX(name)
 		FXExtra.blueprint(fxItems, FX)
 	elseif name == "Pixel" then
 		FXExtra.pixel(fxItems, FX)
+	elseif name == "Volcano" then
+		FXExtra.volcano(fxItems, FX)
+	elseif name == "Frostwood" then
+		FXExtra.frostwood(fxItems, FX)
 	else
 		return
 	end
@@ -2704,18 +2883,18 @@ end
 ----------------------------------------------------------------------
 local function resolveTheme(arg)
 	local l = arg:lower()
-	if l:find("eclipse") or l:find("lunar") or l:find("moon") then
+	if l:find("volcano") or l:find("lava") or l:find("magma") or l:find("eruption") then
+		return "Volcano"
+	elseif l:find("frost") or l:find("winter") or l:find("snow") or l:find("pine") then
+		return "Frostwood"
+	elseif l:find("eclipse") or l:find("lunar") or l:find("moon") then
 		return "Eclipse"
 	elseif l:find("steam") or l:find("brass") or l:find("gear") or l:find("cog") then
 		return "Steampunk"
 	elseif l:find("blue") or l:find("draft") or l:find("technical") or l:find("schematic") then
 		return "Blueprint"
-	elseif l:find("pixel") then
+	elseif l:find("pixel") or l:find("cat") then
 		return "Pixel"
-	elseif l:find("aurora") then
-		return "Aurora"
-	elseif l:find("synth") or l:find("neon") or l:find("retro") then
-		return "Synthwave"
 	elseif l:find("terminal") or l:find("default") or l:find("black") or l:find("cmd") then
 		return "Terminal"
 	elseif l:find("sakura") then
@@ -3141,9 +3320,9 @@ local CMD_LIST = {
 	{ ">_FX=True / False", "theme effects on or off" },
 	{ h = "SECRET" },
 	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
-	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, crescent moon, utility pole with power lines, a bird on the wire, flickering lamp, pixel frame). Also: pixel" },
-	{ ">_Theme=Aurora", "secret theme" },
-	{ ">_Theme=Synthwave", "secret theme. Also: synth, neon, retro" },
+	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, moon, utility pole with power lines, a bird on the wire, flickering lamp, a cat swinging its tail, marquee-light frame). Also: pixel, cat" },
+	{ ">_Theme=Volcano", "secret theme (an erupting mountain built from symbols: lava streams, smoke plume, spark bursts, lava sea, falling ash, basalt + lava frame). Also: lava, magma" },
+	{ ">_Theme=Frostwood", "secret theme (a snowy pine forest built from symbols: crescent moon, stars, falling snow, a snowman, snow drifts, icicle frame). Also: frost, winter, snow, pine" },
 	{ ">_Theme=Blueprint", "secret theme (engineering drawing: ruler-tick frame with registration marks and a title block, a rotating wireframe cube, a compass drawing a circle, live dimension numbers). Also: blue, draft, technical" },
 	{ ">_Theme=Steampunk", "secret theme (Olden Days parchment manuscript frame + brass gears, steam pipes and a candle). Also: steam, brass, gear, cog" },
 	{ ">_Theme=Eclipse", "secret theme (midnight + corona, aged chart frame). Also: lunar, moon" },
@@ -3170,23 +3349,22 @@ do
 	}, { fs })
 	fade(Frame, "Card", 90, 0)
 	CmdFrame = Frame
-	-- per-theme border: Aurora / Synthwave use the SAME full frames as the main window,
+	-- per-theme border: Pixel and the symbol themes use the SAME full frames as the main window,
 	-- Olden Days its full frame, Sakura Tree a mini border, nothing on the default Terminal theme
-	local auRoot, auItem = FXExtra.auroraFrame(Frame, 470, 400)
-	local swRoot, swItem = FXExtra.synthFrame(Frame, 470, 400, ">> COMMANDS <<", "[ SYNTH_OS ]")
+	local pxRoot, pxItem = FXExtra.pixelFrame(Frame, 470, 400, "> COMMANDS <", "[ PIXEL ]")
 	local spRoot = FXExtra.steampunkFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1851 *=-")
 	local ecRoot = FXExtra.eclipseBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* TOTALITY *=-")
 	local bpRoot = FXExtra.blueprintFrame(Frame, 470, 400, "~ COMMANDS ~")
-	local cmdAnim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
+	local cmdAnim = { ["Pixel"] = pxItem }
 	local cmdBorders = {
 		["Olden Days"] = FXExtra.oldenBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1884 *=-"),
-		["Aurora"] = auRoot,
-		["Synthwave"] = swRoot,
 		["Steampunk"] = spRoot,
 		["Blueprint"] = bpRoot,
 		["Eclipse"] = ecRoot,
 		["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* HANAMI *=-")),
-		["Pixel"] = FXExtra.pixelFrame(Frame, 470, 400, "> COMMANDS <", "[ PIXEL ]"),
+		["Pixel"] = pxRoot,
+		["Volcano"] = FXExtra.volcanoBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* ERUPTION *=-"),
+		["Frostwood"] = FXExtra.frostBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* MIDWINTER *=-"),
 	}
 	cmdBorders["Olden Days"].Visible = false
 	CmdBorderHook = function(name)
@@ -4255,19 +4433,18 @@ do
 	-- per-theme borders, built the first time the panel opens
 	local borders, anim
 	local function buildBorders()
-		local auRoot, auItem = FXExtra.auroraFrame(Frame, PW, PH)
-		local swRoot, swItem = FXExtra.synthFrame(Frame, PW, PH, ">> COMBAT <<", "[ SYNTH_OS ]")
+		local pxRoot, pxItem = FXExtra.pixelFrame(Frame, PW, PH, "> COMBAT <", "[ PIXEL ]")
 		borders = {
 			["Olden Days"] = FXExtra.oldenBorder(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1884 *=-"),
-			["Aurora"] = auRoot,
-			["Synthwave"] = swRoot,
 			["Steampunk"] = FXExtra.steampunkFrame(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1851 *=-"),
 			["Eclipse"] = FXExtra.eclipseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* TOTALITY *=-"),
 			["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, PW, PH, "~ COMBAT ~", "-=* HANAMI *=-")),
-			["Pixel"] = FXExtra.pixelFrame(Frame, PW, PH, "> COMBAT <", "[ PIXEL ]"),
+			["Pixel"] = pxRoot,
+			["Volcano"] = FXExtra.volcanoBorder(Frame, PW, PH, "~ COMBAT ~", "-=* ERUPTION *=-"),
+			["Frostwood"] = FXExtra.frostBorder(Frame, PW, PH, "~ COMBAT ~", "-=* MIDWINTER *=-"),
 			["Blueprint"] = FXExtra.blueprintFrame(Frame, PW, PH, "~ COMBAT ~"),
 		}
-		anim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
+		anim = { ["Pixel"] = pxItem }
 	end
 	CombatBorderHook = function(name)
 		if borders then
