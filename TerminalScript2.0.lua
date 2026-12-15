@@ -6,7 +6,7 @@ local ACCESS_CODES = {
 }
 ----------------------------------------------------------------------
 -- KEYBINDS: change these to whatever you like.
---   Aimbot / ESP / Freecam / Noclip are single letters (A-Z, not W A S D).
+--   Aimbot / ESP / Freecam / Noclip / Hijack are single letters (A-Z, not W A S D).
 --   UI can be any keyboard key. Roblox has no separate "RightEnter": Return is the Enter key and
 --   KeypadEnter is the numpad Enter. Leave UI on Return and BOTH Enter keys open / close the window.
 --   AimHold can be any keyboard key or MouseButton1 / MouseButton2 / MouseButton3.
@@ -17,15 +17,16 @@ local KEYBINDS = {
 	ESP     = Enum.KeyCode.H,
 	Freecam = Enum.KeyCode.M,
 	Noclip  = Enum.KeyCode.N,
+	Hijack  = Enum.KeyCode.J, -- WeaponHijack (owner / admin)
 	AimHold = Enum.UserInputType.MouseButton2,
 }
 
 local KeyUtil = {
 	defaults = {
 		UI = Enum.KeyCode.Return, Aimbot = Enum.KeyCode.E, ESP = Enum.KeyCode.H, Freecam = Enum.KeyCode.M,
-		Noclip = Enum.KeyCode.N, AimHold = Enum.UserInputType.MouseButton2,
+		Noclip = Enum.KeyCode.N, Hijack = Enum.KeyCode.J, AimHold = Enum.UserInputType.MouseButton2,
 	},
-	letterOnly = { Aimbot = true, ESP = true, Freecam = true, Noclip = true },
+	letterOnly = { Aimbot = true, ESP = true, Freecam = true, Noclip = true, Hijack = true },
 	reserved = { W = true, A = true, S = true, D = true },
 }
 function KeyUtil.isMouseAim(v)
@@ -194,28 +195,62 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(18, 16, 34), Color3.fromRGB(255, 140, 50) },
 	},
-	["Anchor"] = {
+	["Pixel_TestTheme"] = {
 		colors = {
-			Bg = Color3.fromRGB(6, 14, 34), Panel = Color3.fromRGB(12, 26, 56), Elem = Color3.fromRGB(18, 38, 78),
-			Stroke = Color3.fromRGB(128, 104, 48), StrokeOn = Color3.fromRGB(255, 208, 96),
-			Text = Color3.fromRGB(246, 240, 222), Sub = Color3.fromRGB(170, 184, 216),
-			Accent = Color3.fromRGB(240, 190, 70), AccentText = Color3.fromRGB(6, 12, 28),
-			Off = Color3.fromRGB(14, 30, 62), KnobOff = Color3.fromRGB(100, 118, 166),
+			Bg = Color3.fromRGB(150, 205, 250), Panel = Color3.fromRGB(120, 175, 235), Elem = Color3.fromRGB(100, 155, 220),
+			Stroke = Color3.fromRGB(40, 60, 120), StrokeOn = Color3.fromRGB(20, 30, 80),
+			Text = Color3.fromRGB(16, 24, 64), Sub = Color3.fromRGB(44, 64, 124),
+			Accent = Color3.fromRGB(226, 84, 56), AccentText = Color3.fromRGB(255, 255, 255),
+			Off = Color3.fromRGB(90, 130, 190), KnobOff = Color3.fromRGB(30, 50, 110),
 		},
 		grad = {
-			Main = { Color3.fromRGB(4, 10, 26), Color3.fromRGB(24, 58, 112) },
-			Rail = { Color3.fromRGB(32, 72, 132), Color3.fromRGB(6, 12, 30) },
-			Card = { Color3.fromRGB(16, 38, 80), Color3.fromRGB(6, 14, 34) },
-			Toast = { Color3.fromRGB(26, 58, 110), Color3.fromRGB(6, 14, 34) },
-			Border = { Color3.fromRGB(240, 190, 70), Color3.fromRGB(40, 80, 150) },
+			Main = { Color3.fromRGB(96, 176, 250), Color3.fromRGB(196, 232, 255) },
+			Rail = { Color3.fromRGB(120, 175, 235), Color3.fromRGB(120, 175, 235) },
+			Card = { Color3.fromRGB(150, 205, 250), Color3.fromRGB(120, 180, 240) },
+			Toast = { Color3.fromRGB(150, 205, 250), Color3.fromRGB(110, 170, 235) },
+			Border = { Color3.fromRGB(26, 36, 84), Color3.fromRGB(226, 84, 56) },
 		},
-		preview = { Color3.fromRGB(12, 26, 56), Color3.fromRGB(240, 190, 70) },
+		preview = { Color3.fromRGB(96, 176, 250), Color3.fromRGB(240, 160, 80) },
+	},
+	["Steampunk"] = { -- Olden Days parchment + brass / copper steampunk
+		colors = {
+			Bg = Color3.fromRGB(206, 176, 128), Panel = Color3.fromRGB(188, 154, 106), Elem = Color3.fromRGB(172, 138, 92),
+			Stroke = Color3.fromRGB(104, 66, 32), StrokeOn = Color3.fromRGB(150, 86, 36),
+			Text = Color3.fromRGB(40, 24, 12), Sub = Color3.fromRGB(92, 62, 34),
+			Accent = Color3.fromRGB(150, 84, 40), AccentText = Color3.fromRGB(246, 232, 200),
+			Off = Color3.fromRGB(160, 128, 86), KnobOff = Color3.fromRGB(104, 74, 44),
+		},
+		grad = {
+			Main = { Color3.fromRGB(120, 80, 46), Color3.fromRGB(226, 204, 160) },
+			Rail = { Color3.fromRGB(96, 62, 34), Color3.fromRGB(196, 166, 118) },
+			Card = { Color3.fromRGB(224, 202, 158), Color3.fromRGB(176, 142, 96) },
+			Toast = { Color3.fromRGB(190, 150, 96), Color3.fromRGB(232, 214, 176) },
+			Border = { Color3.fromRGB(74, 48, 28), Color3.fromRGB(196, 150, 70) },
+		},
+		preview = { Color3.fromRGB(196, 166, 118), Color3.fromRGB(150, 84, 40) },
+	},
+	["Blueprint"] = {
+		colors = {
+			Bg = Color3.fromRGB(8, 30, 76), Panel = Color3.fromRGB(12, 42, 98), Elem = Color3.fromRGB(18, 56, 124),
+			Stroke = Color3.fromRGB(86, 150, 225), StrokeOn = Color3.fromRGB(190, 232, 255),
+			Text = Color3.fromRGB(220, 242, 255), Sub = Color3.fromRGB(126, 178, 232),
+			Accent = Color3.fromRGB(120, 220, 255), AccentText = Color3.fromRGB(4, 22, 60),
+			Off = Color3.fromRGB(10, 36, 86), KnobOff = Color3.fromRGB(70, 120, 190),
+		},
+		grad = {
+			Main = { Color3.fromRGB(6, 24, 64), Color3.fromRGB(18, 64, 140) },
+			Rail = { Color3.fromRGB(24, 80, 160), Color3.fromRGB(6, 22, 60) },
+			Card = { Color3.fromRGB(14, 50, 112), Color3.fromRGB(6, 24, 64) },
+			Toast = { Color3.fromRGB(22, 70, 140), Color3.fromRGB(6, 24, 64) },
+			Border = { Color3.fromRGB(160, 215, 255), Color3.fromRGB(40, 90, 170) },
+		},
+		preview = { Color3.fromRGB(12, 42, 98), Color3.fromRGB(120, 220, 255) },
 	},
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Olden Days", "Aurora", "Synthwave", "Eclipse", "Anchor" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Olden Days"] = true, ["Aurora"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Anchor"] = true }
+local SecretOrder = { "Sakura Tree", "Aurora", "Synthwave", "Eclipse", "Steampunk", "Blueprint", "Pixel_TestTheme" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Aurora"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Steampunk"] = true, ["Blueprint"] = true, ["Pixel_TestTheme"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -230,6 +265,7 @@ end
 local State = { FX = true, Notifications = true }
 local RefreshSettings = function() end -- replaced by the settings tab later
 local CmdBorderHook = function() end -- replaced by the command list later (per-theme border)
+local CombatBorderHook = function() end -- replaced by the combat panel later
 State.RevealSecrets = function() end -- replaced by the themes tab later (shows the secret theme rows)
 
 ----------------------------------------------------------------------
@@ -1240,6 +1276,76 @@ function FXExtra.miniBorder(parent, pw, ph, kind)
 	return A.root
 end
 
+-- SAKURA FRAME: a blossoming branch wreath (soft rounded look, its own design) ------------
+local SK_BARK = Color3.fromRGB(150, 90, 70)
+local SK_GOLD = Color3.fromRGB(255, 225, 120)
+function FXExtra.sakuraFrame(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, SK_PINK)
+	A.root.Parent = parent
+	local box, round, outline, line = A.box, A.round, A.outline, A.line
+
+	local function blossom(x, y, s)
+		for k = 0, 4 do
+			local a = math.rad(k * 72 - 90)
+			local p = box(x + math.cos(a) * s * 0.9, y + math.sin(a) * s * 0.9, s * 1.1, s * 1.1, 0,
+				(k % 2 == 0) and SK_PINK or SK_WHITE, 0.05)
+			round(p)
+			outline(p, 1, SK_ROSE)
+		end
+		local c = box(x, y, s * 0.6, s * 0.6, 0, SK_GOLD, 0)
+		round(c)
+	end
+	local function branch(x1, y1, x2, y2, nx, ny)
+		local len = math.sqrt((x2 - x1) ^ 2 + (y2 - y1) ^ 2)
+		local n = math.max(math.floor(len / 22), 2)
+		local px, py = x1, y1
+		for i = 1, n do
+			local f = i / n
+			local w = math.sin(f * math.pi * 5) * 3
+			local qx, qy = x1 + (x2 - x1) * f + nx * w, y1 + (y2 - y1) * f + ny * w
+			line(px, py, qx, qy, 2, SK_BARK, 0.05)
+			if i % 3 == 1 then
+				line(qx, qy, qx + nx * 6 + (x2 - x1) / len * 5, qy + ny * 6 + (y2 - y1) / len * 5, 1, SK_BARK, 0.2)
+			end
+			if i % 3 == 2 then
+				blossom(qx, qy, 4 + (i % 2))
+			end
+			px, py = qx, qy
+		end
+	end
+	-- two thin inset lines (rounded feel), the branch wreath sits between them and the edge
+	local function rect(m, th, color, tr)
+		line(m, m, W - m, m, th, color, tr)
+		line(W - m, m, W - m, H - m, th, color, tr)
+		line(W - m, H - m, m, H - m, th, color, tr)
+		line(m, H - m, m, m, th, color, tr)
+	end
+	rect(22, 1, SK_ROSE, 0.35)
+	rect(25, 1, SK_PINK, 0.6)
+	branch(46, 12, W - 46, 12, 0, 1)
+	branch(46, H - 12, W - 46, H - 12, 0, -1)
+	branch(12, 46, 12, H - 46, 1, 0)
+	branch(W - 12, 46, W - 12, H - 46, -1, 0)
+	for _, c in ipairs({ { 20, 20 }, { W - 20, 20 }, { 20, H - 20 }, { W - 20, H - 20 } }) do
+		blossom(c[1], c[2], 8)
+	end
+	local function tab(tx, ty, text)
+		local t = box(tx, ty, 130, 16, 0, Color3.fromRGB(40, 12, 32), 0.05)
+		round(t)
+		outline(t, 1, SK_PINK)
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(130, 16),
+			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = SK_PINK,
+			ZIndex = 47, Parent = A.root,
+		})
+	end
+	tab(W / 2, 12, topText or "~ SAKURA ~")
+	tab(W / 2, H - 12, botText or "-=* HANAMI *=-")
+	return A.root, { kind = "sframe", lbl = A.root }
+end
+
 -- JAPAN (Sakura Tree) -----------------------------------------------------------
 local JP_BEAM, JP_POST, JP_GOLD, JP_RED, JP_CREAM = "#ff6a4d", "#d6402a", "#ffc85a", "#f0463c", "#fff0dc"
 local function jpc(col, s)
@@ -1299,6 +1405,8 @@ function FXExtra.japan(fxItems, FX)
 		label(c, jpLantern(sp[2]), 30, hh, Vector2.new(0.5, 0), 13, 0.1)
 		table.insert(fxItems, { kind = "lantern", lbl = c, phase = i * 1.3 })
 	end
+	local _, sk = FXExtra.sakuraFrame(Main, 720, 480)
+	table.insert(fxItems, sk)
 end
 
 -- per-frame animation ---------------------------------------------------------
@@ -1363,6 +1471,60 @@ function FXExtra.step(it, t, dt, reshape)
 		it.lbl.Rotation = (t * 30 + it.phase * 40) % 360
 	elseif k == "corona" then
 		it.st.Transparency = math.clamp(it.base + 0.18 * math.sin(t * 0.9 + it.phase), 0, 1)
+	elseif k == "gear" then
+		it.lbl.Rotation = it.phase + t * it.speed * it.dir
+	elseif k == "scan" then
+		it.lbl.Position = UDim2.fromOffset(0, (t * it.speed) % 480)
+	elseif k == "dim" then
+		it.acc += dt
+		if it.acc > 0.35 then
+			it.acc = 0
+			it.lbl.Text = string.format(it.fmt, it.base + math.random(-8, 8) / 100)
+		end
+	elseif k == "wire" then
+		local a, b = t * 0.8, t * 0.5
+		local ca, sa, cb, sb = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
+		local pts = {}
+		for i, v in ipairs(it.verts) do
+			local x = v[1] * ca + v[3] * sa
+			local z = -v[1] * sa + v[3] * ca
+			local y = v[2] * cb - z * sb
+			z = v[2] * sb + z * cb
+			local pk = 1 / (1 - z * 0.12)
+			pts[i] = { it.cx + x * it.s * pk, it.cy + y * it.s * pk }
+		end
+		for i, e in ipairs(it.edges) do
+			local p1, p2 = pts[e[1]], pts[e[2]]
+			local dx, dy = p2[1] - p1[1], p2[2] - p1[2]
+			local f = it.lines[i]
+			f.Position = UDim2.fromOffset((p1[1] + p2[1]) / 2, (p1[2] + p2[2]) / 2)
+			f.Size = UDim2.fromOffset(math.sqrt(dx * dx + dy * dy), 2)
+			f.Rotation = math.deg(math.atan2(dy, dx))
+		end
+	elseif k == "steam" then
+		it.y -= it.rise * dt
+		local f = (it.y0 - it.y) / it.travel
+		if f >= 1 then
+			it.y, f = it.y0, 0
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * 1.5 + it.phase) * 8 * f + f * 12, it.y)
+		it.lbl.TextTransparency = 0.35 + 0.65 * f
+		it.lbl.TextSize = math.floor(12 + f * 16)
+	elseif k == "sframe" then
+		it.lbl.GroupTransparency = 0.02 + 0.05 * math.sin(t * 1.1)
+	elseif k == "pixelcat" then
+		local seq = { 1, 2, 3, 2 }
+		local idx = seq[math.floor(t * 5) % 4 + 1]
+		for i, pose in ipairs(it.poses) do
+			pose.Visible = (i == idx)
+		end
+		it.blink.Visible = (math.floor(t * 2) % 9 == 0) and (t * 2 % 1 < 0.3)
+	elseif k == "pixelcloud" then
+		it.x += it.speed * dt
+		if it.x > 760 then
+			it.x = -it.w - 10
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x, it.y + math.sin(t * 0.6 + it.phase) * 3)
 	elseif k == "aframe" then
 		it.lbl.GroupTransparency = 0.04 + 0.05 * math.sin(t * 1.3)
 		for _, d in ipairs(it.dots) do
@@ -1495,23 +1657,229 @@ function FXExtra.eclipse(fxItems, FX)
 	table.insert(fxItems, { kind = "static", lbl = disc })
 	table.insert(fxItems, { kind = "static", lbl = FXExtra.eclipseBorder(Main, 720, 480, "~ ECLIPSE ~", "-=* TOTALITY *=-") })
 end
--- ANCHOR (gold + navy: nautical banded frame, snowy mountain made of symbols) ---------
-local AN = {
-	BAND = Color3.fromRGB(10, 24, 52), GOLD = Color3.fromRGB(240, 190, 70), CREAM = Color3.fromRGB(255, 232, 170),
-	DEEP = Color3.fromRGB(4, 10, 26), SNOW = "#f4f8ff", ROCK = "#7f92c4", ROCK2 = "#4f66a8", EDGE = "#f0be46",
+-- PIXEL_TESTTHEME (pixel cat swinging its tail, floating pixel clouds, blocky frame) -------
+local PX = {
+	INK = Color3.fromRGB(34, 30, 52), FUR = Color3.fromRGB(240, 160, 80), STRIPE = Color3.fromRGB(200, 116, 44),
+	WHITE = Color3.fromRGB(255, 244, 230), EYE = Color3.fromRGB(24, 24, 36), PINK = Color3.fromRGB(255, 140, 160),
+	CLOUD = Color3.fromRGB(255, 255, 255), CLOUDSH = Color3.fromRGB(205, 225, 250),
+	GRASS = Color3.fromRGB(88, 184, 72), GRASS2 = Color3.fromRGB(64, 148, 56), DIRT = Color3.fromRGB(150, 100, 60),
+	BAND = Color3.fromRGB(26, 36, 84), RED = Color3.fromRGB(226, 84, 56), YEL = Color3.fromRGB(255, 214, 90),
+}
+local PX_PAL = {
+	o = PX.INK, f = PX.FUR, d = PX.STRIPE, w = PX.WHITE, e = PX.EYE, p = PX.PINK,
+	x = PX.CLOUD, s = PX.CLOUDSH,
 }
 
-function FXExtra.anchorBorder(parent, pw, ph, topText, botText)
+-- builds a sprite from rows of characters; horizontal runs of one colour are merged into one frame
+local function pxSprite(parent, rows, px, x, y, z)
+	local root = new("Frame", {
+		BackgroundTransparency = 1, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(0, 0),
+		ZIndex = z or 30, Parent = parent,
+	})
+	for r, row in ipairs(rows) do
+		local c = 1
+		while c <= #row do
+			local ch = row:sub(c, c)
+			local e = c
+			while e < #row and row:sub(e + 1, e + 1) == ch do
+				e += 1
+			end
+			if PX_PAL[ch] then
+				new("Frame", {
+					Position = UDim2.fromOffset((c - 1) * px, (r - 1) * px), Size = UDim2.fromOffset((e - c + 1) * px, px),
+					BackgroundColor3 = PX_PAL[ch], BorderSizePixel = 0, ZIndex = z or 30, Parent = root,
+				})
+			end
+			c = e + 1
+		end
+	end
+	return root
+end
+
+local CAT_BODY = {
+	".....o....o.",
+	".....oo..oo.",
+	".....offffo.",
+	".....ofefeo.",
+	".....offpfo.",
+	"..oooooooo..",
+	".offfffffwo.",
+	".offdfdffwwo",
+	".offfffffwwo",
+	".oooooooooo.",
+	".oo.oo..oo.o",
+}
+local CAT_BLINK = { -- closes the eyes (drawn over row 4)
+	".....offffo.",
+}
+local CAT_TAIL = {
+	{ "oo...", "of...", ".f...", ".f...", ".ff..", "..fff", ".....", "....." },
+	{ ".....", ".....", "oo...", "off..", "..ff.", "...ff", ".....", "....." },
+	{ ".....", ".....", ".....", ".....", ".....", "..fff", ".ff..", "oo..." },
+}
+local CLOUDS = {
+	{ "....xxxx....", "..xxxxxxxx..", "xxxxxxxxxxxx", "ssssssssssss" },
+	{ "...xxx......", ".xxxxxxx.xx.", "xxxxxxxxxxxx", "ssssssssssss" },
+	{ "..xxxxx.....", "xxxxxxxxxx..", "xxxxxxxxxxxx", ".ssssssssss." },
+}
+
+function FXExtra.pixel(fxItems, FX)
+	-- ground strip
+	local function put(f)
+		table.insert(fxItems, { kind = "static", lbl = f })
+		return f
+	end
+	put(new("Frame", {
+		Position = UDim2.fromOffset(0, 440), Size = UDim2.fromOffset(720, 10), BackgroundColor3 = PX.GRASS,
+		BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+	}))
+	put(new("Frame", {
+		Position = UDim2.fromOffset(0, 450), Size = UDim2.fromOffset(720, 30), BackgroundColor3 = PX.DIRT,
+		BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+	}))
+	for x = 0, 720, 24 do
+		put(new("Frame", {
+			Position = UDim2.fromOffset(x, 436), Size = UDim2.fromOffset(6, 6), BackgroundColor3 = PX.GRASS2,
+			BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}))
+		put(new("Frame", {
+			Position = UDim2.fromOffset(x + 12, 456), Size = UDim2.fromOffset(6, 6), BackgroundColor3 = Color3.fromRGB(120, 80, 46),
+			BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}))
+	end
+
+	-- clouds
+	for i, def in ipairs({ { 1, 70, 40 }, { 2, 270, 110 }, { 3, 480, 60 }, { 1, 600, 170 } }) do
+		local px = (i % 2 == 0) and 6 or 8
+		local rows = CLOUDS[def[1]]
+		local c = pxSprite(FX, rows, px, def[2], def[3], 30)
+		table.insert(fxItems, {
+			kind = "pixelcloud", lbl = c, x = def[2], y = def[3], w = #rows[1] * px,
+			speed = 6 + i * 4, phase = i * 1.7,
+		})
+	end
+
+	-- the cat (right side, sitting on the grass); tail poses swap to swing it
+	local P = 8
+	local cx, cy = 560, 440 - #CAT_BODY * P
+	local cat = pxSprite(FX, CAT_BODY, P, cx, cy, 31)
+	local poses = {}
+	for i, rows in ipairs(CAT_TAIL) do
+		local t = pxSprite(cat, rows, P, -4 * P, 3 * P, 31)
+		t.Visible = (i == 1)
+		poses[i] = t
+	end
+	local blink = pxSprite(cat, CAT_BLINK, P, 0, 3 * P, 32)
+	blink.Visible = false
+	table.insert(fxItems, { kind = "pixelcat", lbl = cat, poses = poses, blink = blink })
+
+	table.insert(fxItems, { kind = "static", lbl = (FXExtra.pixelFrame(Main, 720, 480, "> PIXEL CAT <", "[ 8-BIT ]")) })
+end
+
+-- blocky pixel frame, reusable on any window (pw/ph = window size)
+function FXExtra.pixelFrame(parent, pw, ph, topText, botText)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, AN.GOLD)
+	local A = newArt(-pad, -pad, W, H, PX.YEL)
+	A.root.Parent = parent
+	local box, outline = A.box, A.outline
+
+	box(W / 2, 13, W, 26, 0, PX.BAND, 0)
+	box(W / 2, H - 13, W, 26, 0, PX.BAND, 0)
+	box(13, H / 2, 26, H, 0, PX.BAND, 0)
+	box(W - 13, H / 2, 26, H, 0, PX.BAND, 0)
+	-- checker blocks, 13px squares, on top and bottom rows then on both sides
+	local S = 13
+	local cols, rowsN = math.floor(W / S), math.floor(H / S)
+	for i = 0, cols - 1 do
+		local colr = (i % 2 == 0) and PX.RED or PX.YEL
+		box(i * S + S / 2, S / 2, S, S, 0, colr, 0)
+		box(i * S + S / 2, H - S / 2, S, S, 0, (i % 2 == 0) and PX.YEL or PX.RED, 0)
+	end
+	for j = 1, rowsN - 2 do
+		local colr = (j % 2 == 0) and PX.RED or PX.YEL
+		box(S / 2, j * S + S / 2, S, S, 0, colr, 0)
+		box(W - S / 2, j * S + S / 2, S, S, 0, (j % 2 == 0) and PX.YEL or PX.RED, 0)
+	end
+	-- inner border (square, no rounding)
+	local m = 22
+	for _, ln in ipairs({
+		{ W / 2, m, W - m * 2, 3 }, { W / 2, H - m, W - m * 2, 3 }, { m, H / 2, 3, H - m * 2 }, { W - m, H / 2, 3, H - m * 2 },
+	}) do
+		box(ln[1], ln[2], ln[3], ln[4], 0, PX.BAND, 0)
+	end
+	-- corner studs
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local b = box(c[1], c[2], 22, 22, 0, PX.YEL, 0)
+		outline(b, 3, PX.BAND)
+		b.ZIndex = 47
+	end
+	local function tab(tx, ty, text)
+		local t = box(tx, ty, 140, 18, 0, PX.BAND, 0)
+		outline(t, 2, PX.YEL)
+		t.ZIndex = 47
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(140, 18),
+			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = PX.YEL,
+			ZIndex = 48, Parent = A.root,
+		})
+	end
+	tab(W / 2, 13, topText or "> PIXEL <")
+	tab(W / 2, H - 13, botText or "[ 8-BIT ]")
+	return A.root
+end
+-- STEAMPUNK = OLDEN DAYS x STEAMPUNK (parchment manuscript frame with text rows, wax seal and candle,
+-- plus brass gears, a steam pipe loop, a pressure gauge and venting steam) ----------------------
+local SP = {
+	BAND = OD_BROWN, BRASS = OD_BRASS, COPPER = Color3.fromRGB(160, 92, 52), DARK = Color3.fromRGB(38, 24, 14),
+	CREAM = Color3.fromRGB(240, 224, 186), STEAM = Color3.fromRGB(96, 72, 48),
+}
+
+-- a gear made of frames (circle body, teeth, spokes, hub). Rotate the returned Frame to spin it.
+local function spGear(parent, cx, cy, r, teeth, color, z, tr)
+	local tl = math.max(math.floor(r * 0.22), 3)
+	local R = r + tl
+	local root = new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(R * 2, R * 2),
+		BackgroundTransparency = 1, ZIndex = z, Parent = parent,
+	})
+	local function part(x, y, w, h, rot, col, t, round)
+		local f = new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h),
+			Rotation = rot, BackgroundColor3 = col, BackgroundTransparency = t, BorderSizePixel = 0, ZIndex = z, Parent = root,
+		})
+		if round then
+			new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = f })
+		end
+		return f
+	end
+	local tw = math.max(2 * math.pi * r / teeth * 0.55, 3)
+	for k = 0, teeth - 1 do
+		local a = k / teeth * math.pi * 2
+		part(R + math.cos(a) * (r + tl * 0.4), R + math.sin(a) * (r + tl * 0.4), tw, tl * 1.4, math.deg(a) + 90, color, tr)
+	end
+	part(R, R, r * 2, r * 2, 0, color, tr, true)
+	part(R, R, r * 1.25, r * 1.25, 0, SP.DARK, math.min(tr + 0.2, 0.9), true)
+	for k = 0, 2 do
+		part(R, R, r * 1.4, math.max(r * 0.14, 2), k * 60, color, tr)
+	end
+	part(R, R, r * 0.4, r * 0.4, 0, color, tr, true)
+	part(R, R, math.max(r * 0.16, 2), math.max(r * 0.16, 2), 0, SP.DARK, tr, true)
+	return root
+end
+
+-- frame, reusable on any window (pw/ph = window size)
+function FXExtra.steampunkFrame(parent, pw, ph, topText, botText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, SP.BRASS)
 	A.root.Parent = parent
 	local box, line = A.box, A.line
 
-	box(W / 2, 13, W, 26, 0, AN.BAND, 0.02)
-	box(W / 2, H - 13, W, 26, 0, AN.BAND, 0.02)
-	box(13, H / 2, 26, H, 0, AN.BAND, 0.02)
-	box(W - 13, H / 2, 26, H, 0, AN.BAND, 0.02)
+	box(W / 2, 13, W, 26, 0, SP.BAND, 0.02)
+	box(W / 2, H - 13, W, 26, 0, SP.BAND, 0.02)
+	box(13, H / 2, 26, H, 0, SP.BAND, 0.02)
+	box(W - 13, H / 2, 26, H, 0, SP.BAND, 0.02)
 
 	local function rect(m, th, color, tr)
 		line(m, m, W - m, m, th, color, tr)
@@ -1519,159 +1887,389 @@ function FXExtra.anchorBorder(parent, pw, ph, topText, botText)
 		line(W - m, H - m, m, H - m, th, color, tr)
 		line(m, H - m, m, m, th, color, tr)
 	end
-	rect(4, 1, AN.GOLD, 0.3)
-	rect(22, 2, AN.GOLD, 0.2)
-	rect(30, 1, AN.GOLD, 0.5)
-
-	-- rope: slanted strands between the two inner lines
-	for x = 46, W - 46, 14 do
-		line(x, 24, x + 5, 28, 1, AN.CREAM, 0.5)
-		line(x, H - 24, x + 5, H - 28, 1, AN.CREAM, 0.5)
+	rect(4, 1, SP.BRASS, 0.3)
+	rect(22, 1, SP.BRASS, 0.2)
+	-- steam pipe loop around the window, with flanges
+	rect(29, 4, SP.COPPER, 0)
+	rect(28, 1, SP.CREAM, 0.55)
+	local function flange(x, y, vertical)
+		local f = box(x, y, vertical and 8 or 5, vertical and 5 or 8, 0, SP.BRASS, 0)
+		A.outline(f, 1, SP.DARK)
 	end
-	for y = 46, H - 46, 14 do
-		line(24, y, 28, y + 5, 1, AN.CREAM, 0.5)
-		line(W - 24, y, W - 28, y + 5, 1, AN.CREAM, 0.5)
+	for x = 80, W - 80, 110 do
+		flange(x, 29, false)
+		flange(x, H - 29, false)
+	end
+	for y = 80, H - 80, 110 do
+		flange(29, y, true)
+		flange(W - 29, y, true)
 	end
 
+	-- manuscript text rows in the bands (the Olden Days part)
 	local function row(text, x, y, rot, w)
 		new("TextLabel", {
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 20),
-			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 12,
-			TextColor3 = AN.GOLD, TextTransparency = 0.12, ZIndex = 46, Parent = A.root,
+			Rotation = rot, BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 13,
+			TextColor3 = SP.BRASS, ZIndex = 46, Parent = A.root,
 		})
 	end
 	local nH, nV = math.floor((W - 60) / 9), math.floor((H - 60) / 9)
-	row(odRow(topText or "", nH, "^ ~ "), W / 2, 13, 0, W - 60)
-	row(odRow(botText or "", nH, "~ - "), W / 2, H - 13, 0, W - 60)
-	row(odRow("", nV, ". ~ "), 13, H / 2, 90, H - 60)
-	row(odRow("", nV, ". ~ "), W - 13, H / 2, -90, H - 60)
+	row(odRow(topText or "~ OLDEN STEAMWORKS ~", nH, "*-=-"), W / 2, 13, 0, W - 60)
+	row(odRow(botText or "-=* EST. 1851 *=-", nH, "*-=-"), W / 2, H - 13, 0, W - 60)
+	row(odRow("", nV, ".:o:"), 13, H / 2, 90, H - 60)
+	row(odRow("", nV, ".:o:"), W - 13, H / 2, -90, H - 60)
 
 	local function top(f, z)
 		f.ZIndex = z or 48
 		return f
 	end
-	-- ship's wheels in the corners
+	-- corner gears instead of the plain brass bosses
 	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
-		local x, y = c[1], c[2]
-		local ring = box(x, y, 24, 24, 0, AN.DEEP, 0)
-		A.round(ring)
-		A.outline(ring, 2, AN.GOLD)
-		top(ring, 47)
-		top(line(x - 10, y, x + 10, y, 1, AN.GOLD, 0))
-		top(line(x, y - 10, x, y + 10, 1, AN.GOLD, 0))
-		top(line(x - 7, y - 7, x + 7, y + 7, 1, AN.GOLD, 0))
-		top(line(x - 7, y + 7, x + 7, y - 7, 1, AN.GOLD, 0))
-		local hub = box(x, y, 6, 6, 0, AN.CREAM, 0)
-		A.round(hub)
-		top(hub, 49)
+		local boss = box(c[1], c[2], 22, 22, 0, SP.DARK, 0.05)
+		A.round(boss)
+		top(boss, 47)
+		spGear(A.root, c[1], c[2], 8, 8, SP.BRASS, 48, 0)
 	end
 
-	-- anchor emblem on the bottom band (where Olden Days has its wax seal)
-	local ex, ey = 90, H - 13
-	local seal = box(ex, ey, 30, 30, 0, AN.DEEP, 0)
+	-- wax seal bottom left, with a gear pressed into it
+	line(86, H - 14, 78, H - 2, 3, OD_WAX, 0.1)
+	line(94, H - 14, 102, H - 2, 3, OD_WAX, 0.1)
+	local seal = box(90, H - 14, 30, 30, 0, OD_WAX, 0)
 	A.round(seal)
-	A.outline(seal, 2, AN.GOLD)
+	A.outline(seal, 2, Color3.fromRGB(96, 18, 18))
 	top(seal, 47)
-	local ringTop = box(ex, ey - 9, 6, 6, 0, AN.DEEP, 1)
-	A.round(ringTop)
-	A.outline(ringTop, 1, AN.CREAM)
-	top(ringTop)
-	top(line(ex, ey - 6, ex, ey + 9, 2, AN.CREAM, 0))
-	top(line(ex - 5, ey - 2, ex + 5, ey - 2, 2, AN.CREAM, 0))
-	top(line(ex, ey + 9, ex - 8, ey + 3, 2, AN.CREAM, 0))
-	top(line(ex, ey + 9, ex + 8, ey + 3, 2, AN.CREAM, 0))
-	top(line(ex - 8, ey + 3, ex - 8, ey + 0, 2, AN.CREAM, 0))
-	top(line(ex + 8, ey + 3, ex + 8, ey + 0, 2, AN.CREAM, 0))
+	spGear(A.root, 90, H - 14, 8, 8, Color3.fromRGB(230, 120, 110), 49, 0)
 
-	-- compass on the bottom right
-	local cx, cy = W - 90, H - 13
-	local disc = box(cx, cy, 30, 30, 0, AN.DEEP, 0)
+	-- pressure gauge bottom right
+	local gx, gy = W - 90, H - 13
+	local disc = box(gx, gy, 30, 30, 0, SP.DARK, 0)
 	A.round(disc)
-	A.outline(disc, 2, AN.GOLD)
+	A.outline(disc, 2, SP.BRASS)
 	top(disc, 47)
-	local dia = box(cx, cy, 14, 14, 45, AN.DEEP, 1)
-	A.outline(dia, 1, AN.CREAM)
-	top(dia)
-	top(line(cx - 12, cy, cx + 12, cy, 1, AN.GOLD, 0))
-	top(line(cx, cy - 12, cx, cy + 12, 1, AN.GOLD, 0))
-	local needle = box(cx, cy, 4, 4, 45, AN.CREAM, 0)
-	top(needle, 49)
+	for a = -150, -30, 30 do
+		local ra = math.rad(a)
+		top(line(gx + math.cos(ra) * 9, gy + math.sin(ra) * 9, gx + math.cos(ra) * 12, gy + math.sin(ra) * 12, 1, SP.CREAM, 0))
+	end
+	local na = math.rad(-62)
+	top(line(gx, gy, gx + math.cos(na) * 10, gy + math.sin(na) * 10, 2, SP.COPPER, 0), 49)
+	local hub = box(gx, gy, 5, 5, 0, SP.BRASS, 0)
+	A.round(hub)
+	top(hub, 50)
 	return A.root
 end
 
--- a mountain drawn only with symbols: gold outline, jagged snow cap, rocky slopes
-local function mountainText(h, snow)
-	local noise = {}
-	for c = -h * 2, h * 2 do
-		noise[c] = math.random(-1, 1)
+-- main-window effect: aged paper (stains, fold lines, drifting specks), slowly turning gears, a brass pipe along
+-- the bottom venting steam with a candle burning on it, and the frame
+function FXExtra.steampunk(fxItems, FX)
+	local function put(f)
+		table.insert(fxItems, { kind = "static", lbl = f })
+		return f
 	end
-	local rows = {}
-	for r = 0, h - 1 do
-		local hw = math.floor(r * 1.4) + 1
-		local runs, curCol, cur = {}, nil, {}
-		local function put(col, ch)
-			if col ~= curCol then
-				if curCol then
-					table.insert(runs, "<font color='" .. curCol .. "'>" .. table.concat(cur) .. "</font>")
-				end
-				curCol, cur = col, {}
-			end
-			table.insert(cur, ch)
-		end
-		for c = -hw, hw do
-			if c == -hw then
-				put(AN.EDGE, "/")
-			elseif c == hw then
-				put(AN.EDGE, "\\")
-			elseif r <= snow + noise[c] then
-				put(AN.SNOW, rndc("*.o'+*"))
-			elseif math.abs(c) <= 1 and r > snow then
-				put(AN.EDGE, "^")
-			else
-				put((c + r) % 5 == 0 and AN.ROCK2 or AN.ROCK, rndc("#%^:;#"))
-			end
-		end
-		table.insert(runs, "<font color='" .. curCol .. "'>" .. table.concat(cur) .. "</font>")
-		rows[r + 1] = table.concat(runs)
+	for _ = 1, 6 do
+		local sz = math.random(50, 130)
+		local f = put(new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(math.random(60, 660), math.random(80, 440)),
+			Size = UDim2.fromOffset(sz, sz), BackgroundColor3 = OD_STAIN, BackgroundTransparency = 0.9,
+			BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}))
+		new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = f })
+		new("UIStroke", { Color = OD_STAIN, Thickness = 2, Transparency = 0.82, Parent = f })
 	end
-	return table.concat(rows, "\n")
+	put(new("Frame", { Position = UDim2.fromOffset(360, 0), Size = UDim2.fromOffset(1, 480), BackgroundColor3 = OD_INK, BackgroundTransparency = 0.9, BorderSizePixel = 0, ZIndex = 30, Parent = FX }))
+	put(new("Frame", { Position = UDim2.fromOffset(0, 240), Size = UDim2.fromOffset(720, 1), BackgroundColor3 = OD_INK, BackgroundTransparency = 0.9, BorderSizePixel = 0, ZIndex = 30, Parent = FX }))
+	for _ = 1, 18 do
+		local lbl = new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(14, 14),
+			Text = rndc("'.`,"), Font = Enum.Font.Code, TextSize = math.random(12, 18),
+			TextColor3 = OD_SPECKS[math.random(#OD_SPECKS)], TextTransparency = 0.45, ZIndex = 30, Parent = FX,
+		})
+		table.insert(fxItems, {
+			kind = "ember", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(5, 16), phase = math.random() * 6.28, rate = 0.6 + math.random() * 1.4,
+		})
+	end
+
+	for i, g in ipairs({
+		{ 70, 410, 62, 14, 1, 14 }, { 172, 462, 34, 9, -1, 25 }, { 650, 62, 52, 12, -1, 12 },
+		{ 590, 114, 30, 8, 1, 22 }, { 692, 300, 24, 8, 1, 28 }, { 330, 40, 26, 8, -1, 24 },
+	}) do
+		local gear = spGear(FX, g[1], g[2], g[3], g[4], (i % 2 == 0) and SP.COPPER or SP.BRASS, 30, 0.5)
+		table.insert(fxItems, { kind = "gear", lbl = gear, dir = g[5], speed = g[6], phase = i * 11 })
+	end
+
+	put(new("Frame", {
+		Position = UDim2.fromOffset(0, 448), Size = UDim2.fromOffset(720, 14), BackgroundColor3 = SP.BRASS,
+		BackgroundTransparency = 0.25, BorderSizePixel = 0, ZIndex = 31, Parent = FX,
+	}))
+	put(new("Frame", {
+		Position = UDim2.fromOffset(0, 451), Size = UDim2.fromOffset(720, 2), BackgroundColor3 = SP.CREAM,
+		BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 31, Parent = FX,
+	}))
+	for x = 60, 700, 120 do
+		put(new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(x, 444), Size = UDim2.fromOffset(10, 22),
+			BackgroundColor3 = SP.COPPER, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 31, Parent = FX,
+		}))
+	end
+	for _, vx in ipairs({ 250, 420, 560 }) do
+		put(new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(vx, 448), Size = UDim2.fromOffset(16, 10),
+			BackgroundColor3 = SP.COPPER, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 31, Parent = FX,
+		}))
+		for _ = 1, 4 do
+			local travel = math.random(110, 170)
+			local lbl = new("TextLabel", {
+				AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(20, 20),
+				Text = rndc("oO0"), Font = Enum.Font.Code, TextSize = 14, TextColor3 = SP.STEAM, TextTransparency = 0.5,
+				ZIndex = 32, Parent = FX,
+			})
+			table.insert(fxItems, {
+				kind = "steam", lbl = lbl, x = vx, y0 = 438, y = 438 - math.random() * travel, travel = travel,
+				rise = math.random(22, 34), phase = math.random() * 6.28,
+			})
+		end
+	end
+
+	-- candle standing on the pipe
+	local candle = new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(660, 449), BackgroundTransparency = 1,
+		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true,
+		Text = candleText(OD_FLAMES[1]), Font = Enum.Font.Code, TextSize = 14, LineHeight = 0.9,
+		TextColor3 = OD_INK, TextTransparency = 0.1, ZIndex = 33, Parent = FX,
+	})
+	table.insert(fxItems, { kind = "flame", lbl = candle, acc = 0 })
+
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.steampunkFrame(Main, 720, 480, "~ OLDEN STEAMWORKS ~", "-=* EST. 1851 *=-") })
+end
+-- BLUEPRINT (engineering drawing sheet: ruler-tick frame, registration marks, title block, wireframe cube) ----
+local BP = {
+	INK = Color3.fromRGB(160, 215, 255), DIM = Color3.fromRGB(86, 150, 225), BAND = Color3.fromRGB(8, 30, 76),
+	DARK = Color3.fromRGB(4, 18, 50), WHITE = Color3.fromRGB(232, 246, 255),
+}
+
+function FXExtra.blueprintFrame(parent, pw, ph, topText)
+	local pad = 26
+	local W, H = pw + pad * 2, ph + pad * 2
+	local A = newArt(-pad, -pad, W, H, BP.INK)
+	A.root.Parent = parent
+	local box, line = A.box, A.line
+
+	box(W / 2, 13, W, 26, 0, BP.BAND, 0.08)
+	box(W / 2, H - 13, W, 26, 0, BP.BAND, 0.08)
+	box(13, H / 2, 26, H, 0, BP.BAND, 0.08)
+	box(W - 13, H / 2, 26, H, 0, BP.BAND, 0.08)
+	local function rect(m, color, tr)
+		line(m, m, W - m, m, 1, color, tr)
+		line(W - m, m, W - m, H - m, 1, color, tr)
+		line(W - m, H - m, m, H - m, 1, color, tr)
+		line(m, H - m, m, m, 1, color, tr)
+	end
+	rect(1, BP.INK, 0.25)
+	rect(25, BP.INK, 0.05)
+
+	-- ruler ticks along the inner edge of every band (long tick every 50 px)
+	for x = 30, W - 30, 10 do
+		local len = (((x - 30) / 10) % 5 == 0) and 9 or 5
+		line(x, 25 - len, x, 25, 1, BP.INK, 0.25)
+		line(x, H - 25, x, H - 25 + len, 1, BP.INK, 0.25)
+	end
+	for y = 30, H - 30, 10 do
+		local len = (((y - 30) / 10) % 5 == 0) and 9 or 5
+		line(25 - len, y, 25, y, 1, BP.INK, 0.25)
+		line(W - 25, y, W - 25 + len, y, 1, BP.INK, 0.25)
+	end
+	-- ruler numbers on the top band
+	for x = 80, W - 80, 50 do
+		if math.abs(x - W / 2) > 90 then
+			new("TextLabel", {
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, 7), Size = UDim2.fromOffset(30, 10),
+				BackgroundTransparency = 1, Text = tostring(x - 30), Font = Enum.Font.Code, TextSize = 8,
+				TextColor3 = BP.DIM, ZIndex = 46, Parent = A.root,
+			})
+		end
+	end
+
+	local function top(f, z)
+		f.ZIndex = z or 48
+		return f
+	end
+	-- registration marks in the corners: ring + cross hair
+	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
+		local x, y = c[1], c[2]
+		local ring = box(x, y, 14, 14, 0, BP.DARK, 1)
+		A.round(ring)
+		A.outline(ring, 1, BP.INK)
+		top(ring, 47)
+		top(line(x - 12, y, x + 12, y, 1, BP.INK, 0.1))
+		top(line(x, y - 12, x, y + 12, 1, BP.INK, 0.1))
+		local dot = box(x, y, 3, 3, 0, BP.WHITE, 0)
+		A.round(dot)
+		top(dot, 49)
+	end
+
+	-- drawing title on the top band
+	local tb = box(W / 2, 13, 150, 16, 0, BP.DARK, 0)
+	A.outline(tb, 1, BP.INK)
+	top(tb, 47)
+	new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, 13), Size = UDim2.fromOffset(150, 16),
+		BackgroundTransparency = 1, Text = topText or "~ BLUEPRINT ~", Font = Enum.Font.Code, TextSize = 11,
+		TextColor3 = BP.INK, ZIndex = 48, Parent = A.root,
+	})
+
+	-- title block on the bottom right (two cells)
+	local bx = W - 110
+	local blk = box(bx, H - 13, 190, 20, 0, BP.DARK, 0)
+	A.outline(blk, 1, BP.INK)
+	top(blk, 47)
+	top(line(bx, H - 22, bx, H - 4, 1, BP.INK, 0.1))
+	for i, txt in ipairs({ "SCALE 1:1", "SHEET 1/1" }) do
+		new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(bx + (i == 1 and -47 or 47), H - 13),
+			Size = UDim2.fromOffset(90, 16), BackgroundTransparency = 1, Text = txt, Font = Enum.Font.Code,
+			TextSize = 10, TextColor3 = BP.INK, ZIndex = 48, Parent = A.root,
+		})
+	end
+
+	-- revision marker (triangle with a letter) on the bottom left
+	local rx, ry = 90, H - 13
+	local back = box(rx, ry, 30, 22, 0, BP.DARK, 0)
+	A.outline(back, 1, BP.INK)
+	top(back, 47)
+	top(line(rx, ry - 8, rx - 8, ry + 6, 1, BP.INK, 0))
+	top(line(rx, ry - 8, rx + 8, ry + 6, 1, BP.INK, 0))
+	top(line(rx - 8, ry + 6, rx + 8, ry + 6, 1, BP.INK, 0))
+	new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(rx, ry + 1), Size = UDim2.fromOffset(12, 12),
+		BackgroundTransparency = 1, Text = "A", Font = Enum.Font.Code, TextSize = 9, TextColor3 = BP.WHITE,
+		ZIndex = 50, Parent = A.root,
+	})
+	return A.root
 end
 
--- main-window effect: gold stars, a snowy symbol mountain range, falling snow, and the nautical frame
-function FXExtra.anchor(fxItems, FX)
-	local starCols = { AN.GOLD, AN.CREAM, Color3.fromRGB(255, 255, 255) }
-	for _ = 1, 16 do
+local CUBE_VERTS, CUBE_EDGES = {}, {}
+for i = 0, 7 do
+	CUBE_VERTS[i + 1] = { (i % 2 == 0) and -1 or 1, (math.floor(i / 2) % 2 == 0) and -1 or 1, (math.floor(i / 4) % 2 == 0) and -1 or 1 }
+end
+for i = 0, 7 do
+	for _, bit in ipairs({ 1, 2, 4 }) do
+		if math.floor(i / bit) % 2 == 0 then
+			table.insert(CUBE_EDGES, { i + 1, i + bit + 1 })
+		end
+	end
+end
+
+-- main-window effect: grid paper, a compass drawing a circle, a rotating wireframe cube, live dimension numbers,
+-- plotted points, a scan line and the drawing-sheet frame
+function FXExtra.blueprint(fxItems, FX)
+	local function put(f)
+		table.insert(fxItems, { kind = "static", lbl = f })
+		return f
+	end
+	local function bar(x, y, w, h, color, tr)
+		return put(new("Frame", {
+			Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = color,
+			BackgroundTransparency = tr, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}))
+	end
+	for x = 0, 720, 36 do
+		bar(x, 0, 1, 480, BP.DIM, (x % 144 == 0) and 0.78 or 0.9)
+	end
+	for y = 0, 480, 36 do
+		bar(0, y, 720, 1, BP.DIM, (y % 144 == 0) and 0.78 or 0.9)
+	end
+
+	-- circle + cross hair + compass arm
+	local ccx, ccy, R = 560, 170, 78
+	local circ = put(new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(ccx, ccy), Size = UDim2.fromOffset(R * 2, R * 2),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+	}))
+	new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = circ })
+	new("UIStroke", { Color = BP.INK, Thickness = 1, Transparency = 0.3, Parent = circ })
+	local inner = put(new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(ccx, ccy), Size = UDim2.fromOffset(R, R),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+	}))
+	new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = inner })
+	new("UIStroke", { Color = BP.DIM, Thickness = 1, Transparency = 0.5, Parent = inner })
+	bar(ccx - R - 14, ccy, R * 2 + 28, 1, BP.INK, 0.6)
+	bar(ccx, ccy - R - 14, 1, R * 2 + 28, BP.INK, 0.6)
+	local arm = new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(ccx, ccy), Size = UDim2.fromOffset(R * 2, R * 2),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 31, Parent = FX,
+	})
+	new("Frame", {
+		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(R, R), Size = UDim2.fromOffset(R, 1),
+		BackgroundColor3 = BP.WHITE, BackgroundTransparency = 0.15, BorderSizePixel = 0, ZIndex = 31, Parent = arm,
+	})
+	new("Frame", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(R * 2, R), Size = UDim2.fromOffset(6, 6),
+		BackgroundColor3 = BP.WHITE, BorderSizePixel = 0, ZIndex = 32, Parent = arm,
+	}, { new("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+	table.insert(fxItems, { kind = "gear", lbl = arm, dir = 1, speed = 45, phase = 0 })
+
+	local function caption(x, y, text, size)
+		return put(new("TextLabel", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(240, 14),
+			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = size or 11, TextColor3 = BP.DIM,
+			TextTransparency = 0.1, ZIndex = 31, Parent = FX,
+		}))
+	end
+	caption(ccx, ccy + R + 28, "FIG. 2   SECTION A-A")
+	local rl = caption(ccx + R - 6, ccy - R - 12, "R78.00", 11)
+	rl.TextColor3 = BP.INK
+	rl.Size = UDim2.fromOffset(70, 14)
+	table.insert(fxItems, { kind = "dim", lbl = rl, acc = 0, fmt = "R%.2f", base = 78 })
+
+	-- wireframe cube
+	local cube = new("Frame", {
+		Size = UDim2.fromOffset(0, 0), BackgroundTransparency = 1, ZIndex = 31, Parent = FX,
+	})
+	local lines = {}
+	for i = 1, #CUBE_EDGES do
+		lines[i] = new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(10, 2), BackgroundColor3 = BP.INK,
+			BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 31, Parent = cube,
+		})
+	end
+	table.insert(fxItems, { kind = "wire", lbl = cube, lines = lines, verts = CUBE_VERTS, edges = CUBE_EDGES, cx = 140, cy = 160, s = 44 })
+	caption(140, 250, "FIG. 1   ISOMETRIC VIEW")
+
+	-- dimension line with live number
+	put(new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(250, 340), Size = UDim2.fromOffset(420, 14),
+		BackgroundTransparency = 1, Text = "|<-------------------------------------->|", Font = Enum.Font.Code,
+		TextSize = 12, TextColor3 = BP.INK, TextTransparency = 0.25, ZIndex = 31, Parent = FX,
+	}))
+	local dl = put(new("TextLabel", {
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(250, 326), Size = UDim2.fromOffset(120, 14),
+		BackgroundTransparency = 1, Text = "280.00", Font = Enum.Font.Code, TextSize = 11, TextColor3 = BP.WHITE,
+		ZIndex = 31, Parent = FX,
+	}))
+	table.insert(fxItems, { kind = "dim", lbl = dl, acc = 0, fmt = "%.2f mm", base = 280 })
+
+	-- plotted points drifting about
+	for _ = 1, 20 do
 		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(12, 12),
-			Text = rndc(".'`*+"), Font = Enum.Font.Code, TextSize = math.random(10, 15),
-			TextColor3 = starCols[math.random(#starCols)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(14, 14),
+			Text = rndc("+x.:'"), Font = Enum.Font.Code, TextSize = math.random(11, 16),
+			TextColor3 = (math.random() < 0.5) and BP.INK or BP.DIM, TextTransparency = 0.4, ZIndex = 30, Parent = FX,
 		})
 		table.insert(fxItems, {
-			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(10, 220),
-			speed = math.random(2, 6), phase = math.random() * 6.28, rate = 0.8 + math.random() * 1.6,
+			kind = "ember", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(4, 12), phase = math.random() * 6.28, rate = 0.6 + math.random() * 1.4,
 		})
 	end
-	for _, m in ipairs({ { x = 395, h = 11, snow = 3 }, { x = 545, h = 17, snow = 5 } }) do
-		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(m.x, 484), BackgroundTransparency = 1,
-			AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true,
-			Text = mountainText(m.h, m.snow), Font = Enum.Font.Code, TextSize = 12, LineHeight = 0.9,
-			TextXAlignment = Enum.TextXAlignment.Center, TextTransparency = 0.35, ZIndex = 30, Parent = FX,
-		})
-		table.insert(fxItems, { kind = "static", lbl = lbl })
-	end
-	for _ = 1, 40 do
-		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(12, 12),
-			Text = rndc("*.o'"), Font = Enum.Font.Code, TextSize = math.random(10, 16),
-			TextColor3 = Color3.fromRGB(240, 246, 255), TextTransparency = 0.35, ZIndex = 30, Parent = FX,
-		})
-		table.insert(fxItems, {
-			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
-			speed = math.random(14, 34), phase = math.random() * 6.28,
-		})
-	end
-	table.insert(fxItems, { kind = "static", lbl = FXExtra.anchorBorder(Main, 720, 480, "~ ANCHOR ~", "-=* HOLD FAST *=-") })
+
+	-- scan line
+	local sl = new("Frame", {
+		Size = UDim2.fromOffset(720, 2), BackgroundColor3 = BP.INK, BackgroundTransparency = 0.6, BorderSizePixel = 0,
+		ZIndex = 31, Parent = FX,
+	})
+	table.insert(fxItems, { kind = "scan", lbl = sl, speed = 70 })
+
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.blueprintFrame(Main, 720, 480, "~ BLUEPRINT ~") })
 end
 end -- extra theme art
 
@@ -1779,7 +2377,7 @@ local function buildSakura()
 end
 
 local EXTRA_KINDS = {
-	curtain = true, aframe = true, sgrid = true, nframe = true,
+	curtain = true, aframe = true, sframe = true, gear = true, steam = true, scan = true, wire = true, dim = true, pixelcat = true, pixelcloud = true, sgrid = true, nframe = true,
 	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
 }
 
@@ -1798,8 +2396,12 @@ function setThemeFX(name)
 		FXExtra.olden(fxItems, FX)
 	elseif name == "Eclipse" then
 		FXExtra.eclipse(fxItems, FX)
-	elseif name == "Anchor" then
-		FXExtra.anchor(fxItems, FX)
+	elseif name == "Steampunk" then
+		FXExtra.steampunk(fxItems, FX)
+	elseif name == "Blueprint" then
+		FXExtra.blueprint(fxItems, FX)
+	elseif name == "Pixel_TestTheme" then
+		FXExtra.pixel(fxItems, FX)
 	else
 		return
 	end
@@ -1906,6 +2508,7 @@ local function applyTheme(name, force) -- force = skip the secret lock (used by 
 		scan.Visible = (name ~= "Terminal")
 	end
 	CmdBorderHook(name)
+	CombatBorderHook(name)
 	RefreshSettings()
 	setThemeFX(name)
 	return true
@@ -1918,10 +2521,12 @@ local function resolveTheme(arg)
 	local l = arg:lower()
 	if l:find("eclipse") or l:find("lunar") or l:find("moon") then
 		return "Eclipse"
-	elseif l:find("anchor") or l:find("navy") or l:find("snow") or l:find("mountain") then
-		return "Anchor"
-	elseif l:find("olden") or l:find("vintage") or l:find("sepia") then
-		return "Olden Days"
+	elseif l:find("steam") or l:find("brass") or l:find("gear") or l:find("cog") then
+		return "Steampunk"
+	elseif l:find("blue") or l:find("draft") or l:find("technical") or l:find("schematic") then
+		return "Blueprint"
+	elseif l:find("pixel") or l:find("cat") then
+		return "Pixel_TestTheme"
 	elseif l:find("aurora") then
 		return "Aurora"
 	elseif l:find("synth") or l:find("neon") or l:find("retro") then
@@ -1983,6 +2588,9 @@ local setFreecam
 local NOCLIP_KEY = KeyUtil.make("Noclip")
 local Noclip = { On = false, Full = false }
 local setNoclip
+local HIJACK_KEY = KeyUtil.make("Hijack")
+local Hijack = { On = false, AutoFire = true, AutoReload = true, NoRecoil = true, Rate = 0.03 }
+local setHijack
 
 local function parseBool(arg)
 	local l = tostring(arg):lower()
@@ -2311,6 +2919,8 @@ local function help()
 		"{A}>_Theme=<name>{/}  {A}>_Themes{/}  {A}>_Palette{/}",
 		"{A}>_Aimbot=True{/} (key E)  {A}>_ESP=True{/} (key H)  {A}>_AimHold=True/False{/}",
 		"{A}>_Freecam=True{/} (key M)  {A}>_Noclip=True{/} (key N)  {A}>_Keybind=<command> <key>{/}",
+		"{A}>_CombatPanel=True{/}  hack buttons + TP list (close it with its X)",
+		"{A}>_WeaponHijack=True{/} (key J)  auto reload, auto fire (hold LMB), zero recoil, fast fire (owner / admin)",
 		"{A}>_FX=True/False{/}  {A}>_Clear{/}  {A}>_Hide{/}  {A}>_Show{/}",
 	}) do
 		addLine(s)
@@ -2335,7 +2945,9 @@ local CMD_LIST = {
 	{ ">_ESP=True / False", "player ESP in each player's TEAM COLOR with the team name. Key H toggles it" },
 	{ ">_Freecam=True / False", "free camera. Key M. WASD + Space/Ctrl to fly, Shift = fast, hold right mouse to look, scroll = speed" },
 	{ ">_Noclip=True / False", "walk through walls (R6 and R15) but still stand on floors. Key N. >_Noclip=Full also drops you through floors" },
-	{ ">_Keybind=<command> <key>", "rebind a key, e.g. >_Keybind=Noclip C (aimbot / esp / freecam / noclip need a single letter; ui and aimhold can use any key, aimhold also rmb). Commands: aimbot, esp, freecam, noclip, ui, aimhold. >_Keybind alone lists them" },
+	{ ">_WeaponHijack=True / False", "owner / admin gun mod: keeps ammo full (auto reload), fires automatically while LMB is held even on semi-auto guns, zero recoil / spread, much faster fire rate. Key J toggles it (rebind with >_Keybind=Hijack <key>). >_WeaponHijack=Scan lists the values it found on your equipped gun. Tune it in the settings tab (WEAPON HIJACK)" },
+	{ ">_CombatPanel=True", "opens the combat panel: an ON / OFF button for every hack (aimbot, ESP, freecam, noclip, weapon hijack; nothing adjustable) plus a TP button for every player and a name box (type a name, press ENTER to teleport). Its border follows your theme. It only closes with its X button" },
+	{ ">_Keybind=<command> <key>", "rebind a key, e.g. >_Keybind=Noclip C (aimbot / esp / freecam / noclip / hijack need a single letter; ui and aimhold can use any key, aimhold also rmb). Commands: aimbot, esp, freecam, noclip, hijack, ui, aimhold. >_Keybind alone lists them" },
 	{ h = "THEMES" },
 	{ ">_ThemeMenu=True / False", "adds (or removes) a THEMES tab. Secret themes only show up in it after the reveal code (last line of this list). Click a theme to apply it" },
 	{ ">_Themes", "list every theme and show which is active. Alias: >_Ls" },
@@ -2344,20 +2956,21 @@ local CMD_LIST = {
 	{ ">_FX=True / False", "theme effects on or off" },
 	{ h = "SECRET" },
 	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
-	{ ">_Theme=OldenDays", "secret theme. Also: olden, vintage, sepia" },
+	{ ">_Theme=Pixel_TestTheme", "secret theme (pixel cat swinging its tail, floating pixel clouds, pixel frame). Also: pixel, cat" },
 	{ ">_Theme=Aurora", "secret theme" },
 	{ ">_Theme=Synthwave", "secret theme. Also: synth, neon, retro" },
-	{ ">_Theme=Anchor", "secret theme (gold + navy, snowy mountain made of symbols, nautical frame). Also: navy, snow, mountain" },
+	{ ">_Theme=Blueprint", "secret theme (engineering drawing: ruler-tick frame with registration marks and a title block, a rotating wireframe cube, a compass drawing a circle, live dimension numbers). Also: blue, draft, technical" },
+	{ ">_Theme=Steampunk", "secret theme (Olden Days parchment manuscript frame + brass gears, steam pipes and a candle). Also: steam, brass, gear, cog" },
 	{ ">_Theme=Eclipse", "secret theme (midnight + corona, aged chart frame). Also: lunar, moon" },
 	{ ">_ImportBackup=True", "startup password only" },
 	{ ">_ConsolePermission=True", "startup password only" },
 	{ ">_root@owner:~$ panel", "startup password only" },
 	{ ">_root@owner:~$ commands", "SECRET COMMAND: opens this command list" },
-	{ "[o] button (terminal)", "tiny button in the bottom right corner of the terminal: applies Olden Days" },
+	{ "[o] button (terminal)", "tiny button in the bottom right corner of the terminal: applies Olden Days (not a listed theme) AND runs the consoletheme command (unlocks the secret themes)" },
 	{ "[o] button (startup)", "VERY tiny button in the top right corner of the password screen: turns the Olden Days look on / off for the password area" },
 	{ "[auto] button", "on the startup screen: types the third access code for you" },
 	{ h = "KEYS" },
-	{ "E / H / M / N", "aimbot / ESP / freecam / noclip (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. Enter = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
+	{ "E / H / M / N / J", "aimbot / ESP / freecam / noclip / weapon hijack (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. Enter = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
 	{ "chat", "every command also works in the Roblox chat when it starts with >_" },
 	{ tiny = true, ">_root@owner:~$ consoletheme", "reveals the secret themes in the THEMES tab and unlocks the theme commands" },
 }
@@ -2376,16 +2989,19 @@ do
 	-- Olden Days its full frame, Sakura Tree a mini border, nothing on the default Terminal theme
 	local auRoot, auItem = FXExtra.auroraFrame(Frame, 470, 400)
 	local swRoot, swItem = FXExtra.synthFrame(Frame, 470, 400, ">> COMMANDS <<", "[ SYNTH_OS ]")
-	local anRoot = FXExtra.anchorBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* HOLD FAST *=-")
+	local spRoot = FXExtra.steampunkFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1851 *=-")
 	local ecRoot = FXExtra.eclipseBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* TOTALITY *=-")
+	local bpRoot = FXExtra.blueprintFrame(Frame, 470, 400, "~ COMMANDS ~")
 	local cmdAnim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
 	local cmdBorders = {
 		["Olden Days"] = FXExtra.oldenBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1884 *=-"),
 		["Aurora"] = auRoot,
 		["Synthwave"] = swRoot,
-		["Anchor"] = anRoot,
+		["Steampunk"] = spRoot,
+		["Blueprint"] = bpRoot,
 		["Eclipse"] = ecRoot,
-		["Sakura Tree"] = FXExtra.miniBorder(Frame, 470, 400, "Sakura Tree"),
+		["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* HANAMI *=-")),
+		["Pixel_TestTheme"] = FXExtra.pixelFrame(Frame, 470, 400, "> COMMANDS <", "[ PIXEL ]"),
 	}
 	cmdBorders["Olden Days"].Visible = false
 	CmdBorderHook = function(name)
@@ -2824,6 +3440,16 @@ do
 	toggleRow("Full noclip (floors too)", function() return Noclip.Full end, function(v) Noclip.Full = v end)
 	keyRow("Noclip key", function() return NOCLIP_KEY end, function(v) NOCLIP_KEY = v end)
 
+	-- WEAPON HIJACK ---------------------------------------------------------
+	section("WEAPON HIJACK", ColR)
+	toggleRow("Weapon hijack", function() return Hijack.On end, function(v) setHijack(v) end)
+	keyRow("Weapon hijack key", function() return HIJACK_KEY end, function(v) HIJACK_KEY = v end)
+	toggleRow("Auto fire (hold LMB)", function() return Hijack.AutoFire end, function(v) Hijack.AutoFire = v end)
+	toggleRow("Auto reload (ammo full)", function() return Hijack.AutoReload end, function(v) Hijack.AutoReload = v end)
+	toggleRow("Zero recoil / spread", function() return Hijack.NoRecoil end, function(v) Hijack.NoRecoil = v end)
+	sliderRow("Shot delay", 0.01, 0.3, 0.01, function() return Hijack.Rate end, function(v) Hijack.Rate = v end,
+		function(v) return string.format("%.2f s", v) end)
+
 	-- WINDOW ----------------------------------------------------------------
 	section("WINDOW", ColR)
 	toggleRow("Notifications (toasts)", function() return State.Notifications end, function(v)
@@ -3049,6 +3675,314 @@ do
 end
 
 ----------------------------------------------------------------------
+-- WEAPON HIJACK (>_WeaponHijack=True) - OWNER / ADMIN tool for your own game.
+-- Client-side: patches the equipped gun's settings (attributes + any settings ModuleScript inside the tool),
+-- keeps the ammo full, forces full-auto while LMB is held and fires faster than the gun's own delay.
+-- If your game checks ammo / fire rate on the SERVER, whitelist admins there too (client edits can't override that).
+----------------------------------------------------------------------
+-- put your owner / admin check in here (returns true when this player may use it)
+local function canUseWeaponHijack()
+	return true
+end
+
+do
+	-- Every frame the equipped gun's values are re-applied, so a gun script that resets them can't win.
+	-- A "slot" is one value found on the tool: an attribute, a key of a settings ModuleScript, or a Number/Int/BoolValue.
+	local slots, slotTool, lastScan = {}, nil, 0
+	local saved = {}   -- [container] = { [key] = { original value, kind } }  (to restore when switched off)
+	local peaks = {}   -- [container] = { [key] = highest ammo seen }
+	local lastFire, lastReload, lastRemoteScan, reloadRemotes = 0, 0, 0, {}
+
+	local function has(list, k)
+		for _, n in ipairs(list) do
+			if k == n then
+				return true
+			end
+		end
+		return false
+	end
+	local MAX_KEYS = { "maxammo", "magsize", "magazinesize", "clipsize", "maxclip", "ammocapacity", "magcapacity", "maxmag", "maxbullets", "capacity", "maxcurrentammo" }
+	local AMMO_KEYS = { "currentammo", "ammo", "bullets", "magammo", "ammoinclip", "clipammo", "loadedammo", "currentclip", "currentmag", "mag", "clip", "magazine", "ammocount" }
+	local RESERVE_KEYS = { "storedammo", "reserveammo", "totalammo", "extraammo", "spareammo", "reserve", "stored", "maxstoredammo" }
+	local RELOADING_KEYS = { "reloading", "isreloading" }
+	local RELOADTIME_KEYS = { "reloadtime", "reloaddelay", "reloadduration", "reloadspeed" }
+	local RATE_KEYS = { "firerate", "firedelay", "cooldown", "shotdelay", "shootdelay", "firecooldown", "timebetweenshots", "rateoffire" }
+	local AUTO_KEYS = { "autofire", "auto", "automatic", "isautomatic", "isauto", "fullauto" }
+
+	-- what a key is for (nil = leave it alone)
+	local function classify(key, value)
+		if type(key) ~= "string" then
+			return nil
+		end
+		local k = key:lower()
+		local tv = type(value)
+		if tv == "number" then
+			if k:find("recoil") or k:find("spread") or k:find("kick") or k:find("bloom") then
+				return "zero"
+			elseif has(RATE_KEYS, k) then
+				return "rate"
+			elseif has(MAX_KEYS, k) then
+				return "max"
+			elseif has(AMMO_KEYS, k) then
+				return "cur"
+			elseif has(RESERVE_KEYS, k) then
+				return "reserve"
+			elseif has(RELOADTIME_KEYS, k) then
+				return "rtime"
+			end
+		elseif tv == "boolean" then
+			if has(AUTO_KEYS, k) then
+				return "auto"
+			elseif has(RELOADING_KEYS, k) then
+				return "reloading"
+			end
+		end
+		return nil
+	end
+
+	local function sget(sl)
+		if sl.kind == "attr" then
+			return sl.c:GetAttribute(sl.key)
+		elseif sl.kind == "val" then
+			return sl.c.Value
+		end
+		return sl.c[sl.key]
+	end
+	local function sraw(sl, v)
+		if sl.kind == "attr" then
+			sl.c:SetAttribute(sl.key, v)
+		elseif sl.kind == "val" then
+			sl.c.Value = v
+		else
+			sl.c[sl.key] = v
+		end
+	end
+	local function sset(sl, v)
+		local cur = sget(sl)
+		if cur == v then
+			return
+		end
+		saved[sl.c] = saved[sl.c] or {}
+		if saved[sl.c][sl.key] == nil then
+			saved[sl.c][sl.key] = { cur, sl.kind }
+		end
+		sraw(sl, v)
+	end
+
+	local function scanTool(tool)
+		slots = {}
+		local function add(c, key, value, kind)
+			local role = classify(key, value)
+			if role then
+				table.insert(slots, { c = c, key = key, kind = kind, role = role })
+			end
+		end
+		for key, value in pairs(tool:GetAttributes()) do
+			add(tool, key, value, "attr")
+		end
+		for _, d in ipairs(tool:GetDescendants()) do
+			if d:IsA("ModuleScript") then
+				local ok, t = pcall(require, d)
+				if ok and type(t) == "table" then
+					for key, value in pairs(t) do
+						add(t, key, value, "tbl")
+					end
+				end
+			elseif d:IsA("NumberValue") or d:IsA("IntValue") or d:IsA("BoolValue") then
+				add(d, d.Name, d.Value, "val")
+			end
+			for key, value in pairs(d:GetAttributes()) do
+				add(d, key, value, "attr")
+			end
+		end
+	end
+
+	-- RemoteEvents / RemoteFunctions with "reload" in the name (used when the gun is empty and can't be refilled directly)
+	local function findReloadRemotes(tool)
+		table.clear(reloadRemotes)
+		local function look(root)
+			for _, d in ipairs(root:GetDescendants()) do
+				if (d:IsA("RemoteEvent") or d:IsA("RemoteFunction")) and d.Name:lower():find("reload") then
+					table.insert(reloadRemotes, d)
+				end
+			end
+		end
+		pcall(look, game:GetService("ReplicatedStorage"))
+		pcall(look, tool)
+	end
+
+	local function fireReload(tool)
+		for _, r in ipairs(reloadRemotes) do
+			task.spawn(function()
+				pcall(function()
+					if r:IsA("RemoteEvent") then
+						r:FireServer(tool)
+					else
+						r:InvokeServer(tool)
+					end
+				end)
+			end)
+		end
+	end
+
+	local function applyAll(tool, now)
+		local mx
+		for _, sl in ipairs(slots) do
+			if sl.role == "max" and not sl.dead then
+				local ok, v = pcall(sget, sl)
+				if ok and type(v) == "number" and v > 0 then
+					mx = math.max(mx or 0, v)
+				end
+			end
+		end
+		local empty = false
+		for _, sl in ipairs(slots) do
+			if not sl.dead then
+				local ok = pcall(function()
+					local v, r = sget(sl), sl.role
+					if r == "zero" then
+						if Hijack.NoRecoil then
+							sset(sl, 0)
+						end
+					elseif r == "auto" then
+						if Hijack.AutoFire then
+							sset(sl, true)
+						end
+					elseif r == "rate" then
+						sset(sl, Hijack.Rate)
+					elseif r == "cur" and Hijack.AutoReload and type(v) == "number" then
+						peaks[sl.c] = peaks[sl.c] or {}
+						local pk = math.max(peaks[sl.c][sl.key] or 0, v)
+						peaks[sl.c][sl.key] = pk
+						local target = mx or pk
+						if v < target then
+							if v <= 0 then
+								empty = true
+							end
+							sset(sl, target)
+						end
+					elseif r == "reserve" and Hijack.AutoReload and type(v) == "number" and v < 999 then
+						sset(sl, 999)
+					elseif r == "reloading" and Hijack.AutoReload and v == true then
+						sset(sl, false)
+					elseif r == "rtime" and Hijack.AutoReload then
+						sset(sl, 0)
+					end
+				end)
+				if not ok then
+					sl.dead = true -- read-only / gone: stop touching it
+					if sl.role == "cur" then
+						empty = true
+					end
+				end
+			end
+		end
+		-- couldn't refill it ourselves: ask the game to reload (throttled)
+		if empty and Hijack.AutoReload and now - lastReload > 0.5 then
+			lastReload = now
+			fireReload(tool)
+		end
+	end
+
+	local function restoreAll()
+		for c, keys in pairs(saved) do
+			for key, pair in pairs(keys) do
+				pcall(sraw, { c = c, key = key, kind = pair[2] }, pair[1])
+			end
+		end
+		table.clear(saved)
+		table.clear(peaks)
+		slots, slotTool = {}, nil
+	end
+
+	-- is the mouse over one of our own windows? (so clicking their buttons doesn't auto fire)
+	local function mouseOverUI()
+		local m = UIS:GetMouseLocation() - Vector2.new(0, 36) -- GetMouseLocation includes the top bar inset
+		for _, o in ipairs(PlayerGui:GetGuiObjectsAtPosition(m.X, m.Y)) do
+			local top = o
+			while top.Parent and top.Parent ~= Gui do
+				top = top.Parent
+			end
+			if top.Parent == Gui and (top.Name == "Main" or top.Name == "CommandList" or top.Name == "CombatPanel") then
+				return true
+			end
+		end
+		return false
+	end
+
+	-- >_WeaponHijack=Scan : lists what was found on the equipped gun (to tune the key names for your game)
+	function Hijack.scan()
+		local tool = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Tool")
+		if not tool then
+			return addLine("{S}[ XX ] equip a gun first.{/}")
+		end
+		scanTool(tool)
+		addLine("{A}weapon scan{/}  tool: " .. esc(tool.Name) .. "  {S}(" .. #slots .. " values){/}")
+		for _, sl in ipairs(slots) do
+			local ok, v = pcall(sget, sl)
+			addLine(("  %-9s %s = %s"):format(sl.role, esc(sl.key), ok and esc(tostring(v)) or "?"))
+		end
+		findReloadRemotes(tool)
+		addLine("{S}reload remotes: " .. #reloadRemotes .. "{/}")
+		for _, r in ipairs(reloadRemotes) do
+			addLine("  " .. esc(r:GetFullName()))
+		end
+		if #slots == 0 then
+			addLine("{S}nothing recognised. the gun keeps its values somewhere else (a local variable?).{/}")
+		end
+	end
+
+	RunService.Heartbeat:Connect(function()
+		if not Hijack.On then
+			return
+		end
+		local char = LocalPlayer.Character
+		local tool = char and char:FindFirstChildOfClass("Tool")
+		if not tool then
+			slotTool = nil
+			return
+		end
+		local now = os.clock()
+		if tool ~= slotTool or now - lastScan > 1 then
+			if tool ~= slotTool then
+				lastRemoteScan = 0
+			end
+			slotTool, lastScan = tool, now
+			pcall(scanTool, tool)
+		end
+		if now - lastRemoteScan > 5 then
+			lastRemoteScan = now
+			pcall(findReloadRemotes, tool)
+		end
+		applyAll(tool, now)
+		if Hijack.AutoFire and UIS:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+			and not UIS:GetFocusedTextBox() and not mouseOverUI() and now - lastFire >= Hijack.Rate then
+			lastFire = now
+			pcall(function()
+				tool:Activate()
+			end)
+		end
+	end)
+
+	function setHijack(v)
+		if v == nil then
+			v = not Hijack.On
+		end
+		if v and not canUseWeaponHijack() then
+			return addLine("{S}[ XX ] weapon hijack: owner / admin only.{/}")
+		end
+		Hijack.On = v
+		if not v then
+			restoreAll()
+		end
+		RefreshSettings()
+		addLine("{A}[ OK ]{/} weapon hijack: " .. (v and "on" or "off")
+			.. (v and "  {S}(auto reload, auto fire on LMB hold, zero recoil, fast fire){/}" or ""))
+		Notify("Weapon hijack", v and "enabled" or "disabled", 2)
+	end
+end
+
+----------------------------------------------------------------------
 -- KEYBIND COMMAND (>_Keybind=<command> <key>)
 ----------------------------------------------------------------------
 local Binds = {
@@ -3056,11 +3990,12 @@ local Binds = {
 	esp = { kind = "letter", get = function() return ESP_KEY end, set = function(k) ESP_KEY = k end },
 	freecam = { kind = "letter", get = function() return FREECAM_KEY end, set = function(k) FREECAM_KEY = k end },
 	noclip = { kind = "letter", get = function() return NOCLIP_KEY end, set = function(k) NOCLIP_KEY = k end },
+	hijack = { kind = "letter", get = function() return HIJACK_KEY end, set = function(k) HIJACK_KEY = k end },
 	ui = { kind = "key", get = function() return TOGGLE_KEY end, set = function(k) TOGGLE_KEY = k end },
 	aimhold = { kind = "aim", get = function() return AIM_HOLD end, set = function(k) AIM_HOLD = k end },
 }
-local BindOrder = { "aimbot", "esp", "freecam", "noclip", "ui", "aimhold" }
-local BindAlias = { menu = "ui", toggle = "ui", hold = "aimhold", aimkey = "aimhold", fc = "freecam", nc = "noclip" }
+local BindOrder = { "aimbot", "esp", "freecam", "noclip", "hijack", "ui", "aimhold" }
+local BindAlias = { menu = "ui", toggle = "ui", hold = "aimhold", aimkey = "aimhold", fc = "freecam", nc = "noclip", weaponhijack = "hijack", wh = "hijack", gun = "hijack" }
 local KeyAlias = {
 	rmb = Enum.UserInputType.MouseButton2, rightmouse = Enum.UserInputType.MouseButton2, mouse2 = Enum.UserInputType.MouseButton2,
 	lmb = Enum.UserInputType.MouseButton1, leftmouse = Enum.UserInputType.MouseButton1, mouse1 = Enum.UserInputType.MouseButton1,
@@ -3086,7 +4021,7 @@ local function resolveKey(s)
 end
 
 local function listBinds()
-	addLine("{A}keybinds{/}  {S}usage: >_Keybind=<command> <key>   e.g. >_Keybind=Freecam P  (aimbot / esp / freecam / noclip = one letter){/}")
+	addLine("{A}keybinds{/}  {S}usage: >_Keybind=<command> <key>   e.g. >_Keybind=Freecam P  (aimbot / esp / freecam / noclip / hijack = one letter){/}")
 	for _, n in ipairs(BindOrder) do
 		addLine(("  %-8s %s"):format(n, Binds[n].get().Name))
 	end
@@ -3097,7 +4032,7 @@ local function setBind(c, k)
 	c = BindAlias[c] or c
 	local b = Binds[c]
 	if not b then
-		return addLine("{S}unknown command '" .. esc(c) .. "'. bindable: aimbot, esp, freecam, noclip, ui, aimhold{/}")
+		return addLine("{S}unknown command '" .. esc(c) .. "'. bindable: aimbot, esp, freecam, noclip, hijack, ui, aimhold{/}")
 	end
 	local key = resolveKey(k)
 	if not key then
@@ -3114,6 +4049,322 @@ local function setBind(c, k)
 	b.set(key)
 	RefreshSettings()
 	addLine("{A}[ OK ]{/} keybind: " .. c .. " = " .. key.Name)
+end
+
+----------------------------------------------------------------------
+-- COMBAT PANEL (>_CombatPanel=True)
+-- ON / OFF buttons for every hack (nothing adjustable here) and a teleport list. The teleport only exists in this panel.
+-- Its border follows the current theme. It is NOT closed by hide / the UI key / commands, only by its own X button.
+----------------------------------------------------------------------
+local CombatUI, CombatUIOpen
+do
+	local PW, PH = 340, 440
+	local Frame = new("Frame", {
+		Name = "CombatPanel", Size = UDim2.fromOffset(PW, PH), AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0, 215, 0.5, 0), BorderSizePixel = 0, Active = true, Visible = false,
+		ZIndex = 10, Parent = Gui,
+	}, { stroke("Stroke", 1) })
+	fade(Frame, "Card", 90, 0)
+	local sc = new("UIScale", { Scale = baseScale, Parent = Frame })
+
+	-- per-theme borders, built the first time the panel opens
+	local borders, anim
+	local function buildBorders()
+		local auRoot, auItem = FXExtra.auroraFrame(Frame, PW, PH)
+		local swRoot, swItem = FXExtra.synthFrame(Frame, PW, PH, ">> COMBAT <<", "[ SYNTH_OS ]")
+		borders = {
+			["Olden Days"] = FXExtra.oldenBorder(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1884 *=-"),
+			["Aurora"] = auRoot,
+			["Synthwave"] = swRoot,
+			["Steampunk"] = FXExtra.steampunkFrame(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1851 *=-"),
+			["Eclipse"] = FXExtra.eclipseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* TOTALITY *=-"),
+			["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, PW, PH, "~ COMBAT ~", "-=* HANAMI *=-")),
+			["Pixel_TestTheme"] = FXExtra.pixelFrame(Frame, PW, PH, "> COMBAT <", "[ PIXEL ]"),
+			["Blueprint"] = FXExtra.blueprintFrame(Frame, PW, PH, "~ COMBAT ~"),
+		}
+		anim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
+	end
+	CombatBorderHook = function(name)
+		if borders then
+			for n, root in pairs(borders) do
+				root.Visible = (n == name)
+			end
+		end
+	end
+	local animT = 0
+	RunService.RenderStepped:Connect(function(dt)
+		if not Frame.Visible or not anim then
+			return
+		end
+		local it = anim[CurrentThemeName]
+		if it then
+			animT += dt
+			FXExtra.step(it, animT, dt, false)
+		end
+	end)
+
+	-- header ------------------------------------------------------------
+	local header = new("Frame", { Size = UDim2.new(1, 0, 0, 34), BackgroundTransparency = 1, ZIndex = 10, Parent = Frame })
+	local title = new("TextLabel", {
+		Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -90, 1, 0), BackgroundTransparency = 1,
+		Text = "> COMBAT PANEL", Font = Enum.Font.Code, TextSize = 14, TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 10, Parent = header,
+	})
+	bind(title, "TextColor3", "Text")
+	local close = new("TextButton", {
+		AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -8, 0.5, 0), Size = UDim2.fromOffset(24, 24),
+		Text = "X", Font = Enum.Font.Code, TextSize = 13, AutoButtonColor = false, ZIndex = 11, Parent = header,
+	}, { stroke("Stroke") })
+	bind(close, "BackgroundColor3", "Elem")
+	bind(close, "TextColor3", "Sub")
+	close.Activated:Connect(function()
+		Frame.Visible = false
+	end)
+	dragHandle(Frame, header, UDim2.new(1, -40, 0.5, 0), 12)
+
+	local function sectionLabel(text, y)
+		local l = new("TextLabel", {
+			Position = UDim2.fromOffset(12, y), Size = UDim2.new(1, -24, 0, 18), BackgroundTransparency = 1,
+			Text = "-- " .. text .. " --", Font = Enum.Font.Code, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
+			ZIndex = 10, Parent = Frame,
+		})
+		bind(l, "TextColor3", "Sub")
+	end
+
+	-- hacks: on / off only ---------------------------------------------
+	sectionLabel("HACKS (on / off)", 38)
+	local HACKS = {
+		{ "Aimbot", function() return Aim.On end, function(v) setAimbot(v) end },
+		{ "ESP", function() return ESPOpt.On end, function(v) setESP(v) end },
+		{ "Freecam", function() return Freecam.On end, function(v) setFreecam(v) end },
+		{ "Noclip", function() return Noclip.On end, function(v) setNoclip(v) end },
+		{ "Weapon Hijack", function() return Hijack.On end, function(v) setHijack(v) end },
+	}
+	local hackBtns = {}
+	for i, h in ipairs(HACKS) do
+		local row = new("Frame", {
+			Position = UDim2.fromOffset(10, 58 + (i - 1) * 32), Size = UDim2.new(1, -20, 0, 28), BorderSizePixel = 0,
+			ZIndex = 10, Parent = Frame,
+		}, { stroke("Stroke") })
+		bind(row, "BackgroundColor3", "Elem")
+		local nameLbl = new("TextLabel", {
+			Position = UDim2.fromOffset(10, 0), Size = UDim2.new(1, -90, 1, 0), BackgroundTransparency = 1, Text = h[1],
+			Font = Enum.Font.Code, TextSize = 13, TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 11, Parent = row,
+		})
+		bind(nameLbl, "TextColor3", "Text")
+		local btn = new("TextButton", {
+			AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -4, 0.5, 0), Size = UDim2.fromOffset(60, 20),
+			Text = "OFF", Font = Enum.Font.Code, TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0,
+			ZIndex = 11, Parent = row,
+		}, { stroke("StrokeOn") })
+		btn.Activated:Connect(function()
+			h[3](not h[2]())
+		end)
+		hackBtns[i] = { btn = btn, get = h[2] }
+	end
+	local function refreshHacks()
+		for _, hb in ipairs(hackBtns) do
+			local on = hb.get() and true or false
+			hb.btn.Text = on and "ON" or "OFF"
+			hb.btn.BackgroundColor3 = on and Theme.Accent or Theme.Off
+			hb.btn.TextColor3 = on and Theme.AccentText or Theme.Sub
+		end
+	end
+
+	-- teleport list ----------------------------------------------------
+	sectionLabel("TELEPORT  (type a name, press ENTER)", 226)
+	local tpBox = new("TextBox", {
+		Position = UDim2.fromOffset(10, 246), Size = UDim2.new(1, -66, 0, 24), Text = "",
+		PlaceholderText = "player name, ENTER to teleport", ClearTextOnFocus = false, Font = Enum.Font.Code,
+		TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
+	}, { stroke("StrokeOn"), new("UIPadding", { PaddingLeft = UDim.new(0, 6) }) })
+	bind(tpBox, "BackgroundColor3", "Elem")
+	bind(tpBox, "TextColor3", "Text")
+	bind(tpBox, "PlaceholderColor3", "Sub")
+	local goBtn = new("TextButton", {
+		Position = UDim2.new(1, -52, 0, 246), Size = UDim2.fromOffset(42, 24), Text = "GO", Font = Enum.Font.Code,
+		TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
+	}, { stroke("StrokeOn") })
+	bind(goBtn, "BackgroundColor3", "Accent")
+	bind(goBtn, "TextColor3", "AccentText")
+	local list = new("ScrollingFrame", {
+		Position = UDim2.fromOffset(10, 278), Size = UDim2.new(1, -20, 1, -288), BackgroundTransparency = 1,
+		BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = UDim2.new(),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 10, Parent = Frame,
+	}, { new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }) })
+	bind(list, "ScrollBarImageColor3", "Accent")
+
+	local function teleportTo(plr)
+		local mine = LocalPlayer.Character
+		local hrp = mine and mine:FindFirstChild("HumanoidRootPart")
+		local theirs = plr.Character
+		local thrp = theirs and theirs:FindFirstChild("HumanoidRootPart")
+		if hrp and thrp then
+			hrp.CFrame = thrp.CFrame * CFrame.new(0, 0, 3)
+			addLine("{A}[ OK ]{/} teleport: " .. esc(plr.Name))
+			Notify("Teleport", plr.Name, 2)
+		else
+			Notify("Teleport", plr.Name .. " has no character right now", 2)
+		end
+	end
+
+	-- names: partial / display names work, several can be separated with commas (the first one found is used)
+	local function tokens(text)
+		local out = {}
+		for tok in text:gmatch("[^,]+") do
+			tok = trim(tok):lower()
+			if tok ~= "" then
+				table.insert(out, tok)
+			end
+		end
+		return out
+	end
+	local function nameMatch(plr, tok, mode)
+		local n, d = plr.Name:lower(), plr.DisplayName:lower()
+		if mode == 1 then
+			return n == tok or d == tok
+		elseif mode == 2 then
+			return n:sub(1, #tok) == tok or d:sub(1, #tok) == tok
+		end
+		return n:find(tok, 1, true) ~= nil or d:find(tok, 1, true) ~= nil
+	end
+	local function passesFilter(plr)
+		local toks = tokens(tpBox.Text)
+		if #toks == 0 then
+			return true
+		end
+		for _, tok in ipairs(toks) do
+			if nameMatch(plr, tok, 3) then
+				return true
+			end
+		end
+		return false
+	end
+	local function findTarget(text)
+		for _, tok in ipairs(tokens(text)) do
+			for mode = 1, 3 do -- exact, then starts-with, then contains
+				for _, plr in ipairs(Players:GetPlayers()) do
+					if plr ~= LocalPlayer and nameMatch(plr, tok, mode) then
+						return plr
+					end
+				end
+			end
+		end
+	end
+	local function goTP()
+		local text = tpBox.Text
+		if trim(text) == "" then
+			return Notify("Teleport", "type a player name first", 2)
+		end
+		local plr = findTarget(text)
+		if plr then
+			teleportTo(plr)
+		else
+			addLine("{S}[ XX ] teleport: no player matching '" .. esc(trim(text)) .. "'{/}")
+			Notify("Teleport", "no player matching '" .. trim(text) .. "'", 2)
+		end
+	end
+
+	local function refreshPlayers()
+		for _, c in ipairs(list:GetChildren()) do
+			if not c:IsA("UIListLayout") then
+				c:Destroy()
+			end
+		end
+		local n = 0
+		for _, plr in ipairs(Players:GetPlayers()) do
+			if plr ~= LocalPlayer and passesFilter(plr) then
+				n += 1
+				local row = new("Frame", {
+					Size = UDim2.new(1, -8, 0, 26), BorderSizePixel = 0, LayoutOrder = n, ZIndex = 10, Parent = list,
+				}, { stroke("Stroke") })
+				bind(row, "BackgroundColor3", "Elem")
+				local nm = new("TextLabel", {
+					Position = UDim2.fromOffset(8, 0), Size = UDim2.new(1, -62, 1, 0), BackgroundTransparency = 1,
+					Text = plr.Name, Font = Enum.Font.Code, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left,
+					TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 11, Parent = row,
+				})
+				bind(nm, "TextColor3", "Text")
+				local tp = new("TextButton", {
+					AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -4, 0.5, 0), Size = UDim2.fromOffset(44, 18),
+					Text = "TP", Font = Enum.Font.Code, TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0,
+					ZIndex = 11, Parent = row,
+				}, { stroke("StrokeOn") })
+				bind(tp, "BackgroundColor3", "Accent")
+				bind(tp, "TextColor3", "AccentText")
+				tp.Activated:Connect(function()
+					teleportTo(plr)
+				end)
+			end
+		end
+		if n == 0 then
+			local e = new("TextLabel", {
+				Size = UDim2.new(1, -8, 0, 20), BackgroundTransparency = 1, Text = (tpBox.Text ~= "") and "no player matches" or "no other players", Font = Enum.Font.Code,
+				TextSize = 12, ZIndex = 10, Parent = list,
+			})
+			bind(e, "TextColor3", "Sub")
+		end
+	end
+	tpBox.FocusLost:Connect(function(enterPressed)
+		if enterPressed then
+			goTP()
+		end
+	end)
+	goBtn.Activated:Connect(goTP)
+	tpBox:GetPropertyChangedSignal("Text"):Connect(function()
+		if Frame.Visible then
+			refreshPlayers()
+		end
+	end)
+	Players.PlayerAdded:Connect(function()
+		if Frame.Visible then
+			refreshPlayers()
+		end
+	end)
+	Players.PlayerRemoving:Connect(function()
+		task.defer(function()
+			if Frame.Visible then
+				refreshPlayers()
+			end
+		end)
+	end)
+
+	-- keep the ON / OFF buttons in sync with commands and keybinds
+	local acc = 0
+	RunService.Heartbeat:Connect(function(dt)
+		if not Frame.Visible then
+			return
+		end
+		acc += dt
+		if acc > 0.15 then
+			acc = 0
+			refreshHacks()
+		end
+	end)
+
+	function CombatUI(v)
+		if v == nil then
+			v = not Frame.Visible
+		end
+		if v then
+			if not borders then
+				buildBorders()
+			end
+			CombatBorderHook(CurrentThemeName)
+			refreshHacks()
+			refreshPlayers()
+			if not Frame.Visible then
+				Frame.Visible = true
+				sc.Scale = baseScale * 0.92
+				tween(sc, { Scale = baseScale }, 0.18)
+			end
+		else
+			Frame.Visible = false
+		end
+	end
+	function CombatUIOpen()
+		return Frame.Visible
+	end
 end
 
 -- hide / show ALL windows (terminal + command list)
@@ -3196,8 +4447,21 @@ local function runCommand(raw)
 		end
 		ThemeUI(v)
 		addLine("{A}[ OK ]{/} theme menu: " .. (ThemeUIOpen() and "open" or "closed"))
+	elseif name == "combatpanel" or name == "combat" then
+		if parseBool(arg) == false then
+			addLine("{S}the combat panel only closes with its X button.{/}")
+		else
+			CombatUI(true)
+			addLine("{A}[ OK ]{/} combat panel: open  {S}(close it with the X){/}")
+		end
 	elseif name == "freecam" then
 		setFreecam(parseBool(arg))
+	elseif name == "weaponhijack" then
+		if arg:lower() == "scan" then
+			Hijack.scan()
+		else
+			setHijack(parseBool(arg))
+		end
 	elseif name == "noclip" then
 		if arg:lower() == "full" then
 			Noclip.Full = true
@@ -3290,6 +4554,9 @@ do
 		if applyTheme("Olden Days", true) then
 			addLine("{A}[ OK ]{/} theme: Olden Days")
 		end
+		-- the same button also runs  >_root@owner:~$ consoletheme
+		addLine("{A}user@terminal:~${/} " .. esc(REVEAL_CODE:sub(#PREFIX + 1)))
+		unlockSecret()
 	end)
 end
 
@@ -3423,6 +4690,8 @@ UIS.InputBegan:Connect(function(input, gpe)
 		setFreecam()
 	elseif input.KeyCode == NOCLIP_KEY then
 		setNoclip()
+	elseif input.KeyCode == HIJACK_KEY then
+		setHijack()
 	end
 end)
 
@@ -3582,7 +4851,7 @@ task.spawn(function()
 	add("{A}[ OK ]{/} user: " .. esc(LocalPlayer.Name:lower()))
 	add("{A}[ OK ]{/} theme loaded: " .. esc(CurrentThemeName))
 	add("{A}[ OK ]{/} effects engine ready")
-	add("{A}[ OK ]{/} keybinds: E = aimbot, H = esp, M = freecam, N = noclip")
+	add("{A}[ OK ]{/} keybinds: E = aimbot, H = esp, M = freecam, N = noclip, J = weapon hijack")
 	add("{A}[ OK ]{/} secret themes: locked")
 	add("")
 	add("send {A}>_TerminalCommand=True{/} in chat for the full command list, {A}>_TerminalSettings=True{/} for the settings tab.", 0.1)
