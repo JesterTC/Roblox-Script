@@ -144,22 +144,22 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(60, 16, 50), Color3.fromRGB(255, 150, 190) },
 	},
-	["Abyss"] = { -- deep ocean: navy water, cyan glow, coral accents
+	["Aurora"] = {
 		colors = {
-			Bg = Color3.fromRGB(3, 16, 32), Panel = Color3.fromRGB(6, 30, 54), Elem = Color3.fromRGB(10, 44, 74),
-			Stroke = Color3.fromRGB(30, 100, 140), StrokeOn = Color3.fromRGB(120, 230, 255),
-			Text = Color3.fromRGB(222, 246, 255), Sub = Color3.fromRGB(140, 190, 215),
-			Accent = Color3.fromRGB(255, 120, 150), AccentText = Color3.fromRGB(28, 6, 14),
-			Off = Color3.fromRGB(8, 34, 58), KnobOff = Color3.fromRGB(70, 130, 170),
+			Bg = Color3.fromRGB(4, 14, 20), Panel = Color3.fromRGB(8, 26, 34), Elem = Color3.fromRGB(12, 38, 48),
+			Stroke = Color3.fromRGB(30, 110, 120), StrokeOn = Color3.fromRGB(110, 255, 210),
+			Text = Color3.fromRGB(226, 255, 246), Sub = Color3.fromRGB(150, 215, 200),
+			Accent = Color3.fromRGB(70, 235, 180), AccentText = Color3.fromRGB(2, 20, 18),
+			Off = Color3.fromRGB(16, 52, 60), KnobOff = Color3.fromRGB(70, 150, 145),
 		},
 		grad = {
-			Main = { Color3.fromRGB(12, 92, 132), Color3.fromRGB(2, 10, 26) },
-			Rail = { Color3.fromRGB(14, 60, 96), Color3.fromRGB(3, 14, 30) },
-			Card = { Color3.fromRGB(10, 52, 86), Color3.fromRGB(4, 20, 40) },
-			Toast = { Color3.fromRGB(16, 70, 108), Color3.fromRGB(4, 20, 40) },
-			Border = { Color3.fromRGB(120, 230, 255), Color3.fromRGB(255, 120, 150) },
+			Main = { Color3.fromRGB(6, 8, 30), Color3.fromRGB(14, 110, 104) },
+			Rail = { Color3.fromRGB(70, 34, 120), Color3.fromRGB(2, 10, 14) },
+			Card = { Color3.fromRGB(14, 74, 84), Color3.fromRGB(6, 18, 28) },
+			Toast = { Color3.fromRGB(26, 84, 104), Color3.fromRGB(4, 14, 22) },
+			Border = { Color3.fromRGB(110, 255, 210), Color3.fromRGB(130, 70, 220) },
 		},
-		preview = { Color3.fromRGB(8, 50, 84), Color3.fromRGB(255, 120, 150) },
+		preview = { Color3.fromRGB(40, 20, 90), Color3.fromRGB(70, 235, 180) },
 	},
 	["Synthwave"] = {
 		colors = {
@@ -249,8 +249,8 @@ local Themes = {
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Abyss", "Synthwave", "Eclipse", "Steampunk", "Blueprint", "Pixel" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Abyss"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Steampunk"] = true, ["Blueprint"] = true, ["Pixel"] = true }
+local SecretOrder = { "Sakura Tree", "Aurora", "Synthwave", "Eclipse", "Steampunk", "Blueprint", "Pixel" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Aurora"] = true, ["Synthwave"] = true, ["Eclipse"] = true, ["Steampunk"] = true, ["Blueprint"] = true, ["Pixel"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -661,7 +661,7 @@ end)
 ClearDot.Activated:Connect(clearLog)
 
 ----------------------------------------------------------------------
--- THEME ART (frames, abyss, synthwave, olden days, japan)
+-- THEME ART (frames, aurora, synthwave, olden days, japan)
 ----------------------------------------------------------------------
 local FXExtra = {}
 do
@@ -692,15 +692,24 @@ local function newArt(px, py, w, h, ink)
 	return A
 end
 
--- ABYSS (deep ocean: sunlight rays, rising bubbles, pulsing jellyfish, fish, swaying kelp, submarine hull frame) ----
-local AB = {
-	DEEP = Color3.fromRGB(4, 18, 40), CYAN = Color3.fromRGB(110, 232, 255), CORAL = Color3.fromRGB(255, 120, 150),
-	PEARL = Color3.fromRGB(232, 250, 255), KELP = Color3.fromRGB(46, 176, 126), SAND = Color3.fromRGB(26, 52, 72),
-	STEEL = Color3.fromRGB(24, 54, 80), STEELHI = Color3.fromRGB(78, 130, 170), RIVET = Color3.fromRGB(170, 214, 236),
-	RAY = Color3.fromRGB(160, 232, 255), ROCK = Color3.fromRGB(16, 38, 56), CORAL2 = Color3.fromRGB(255, 176, 120),
+-- AURORA --------------------------------------------------------------------
+local AU_G = Color3.fromRGB(70, 235, 180)
+local AU_V = Color3.fromRGB(175, 120, 255)
+local AU_W = Color3.fromRGB(226, 255, 246)
+local CURTAIN_COLORS = {
+	Color3.fromRGB(70, 235, 180), Color3.fromRGB(110, 255, 210),
+	Color3.fromRGB(175, 120, 255), Color3.fromRGB(90, 200, 255),
 }
+local AU_STARS = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(190, 255, 235), Color3.fromRGB(215, 195, 255) }
 local AU_W_PX, AU_H_PX = 772, 532
 
+local function curtainText(n)
+	local t = table.create(n)
+	for i = 1, n do
+		t[i] = rndc("|!:;'")
+	end
+	return table.concat(t, "\n")
+end
 local function chamferPts(inset, c, w, h)
 	local W, H, i = w or AU_W_PX, h or AU_H_PX, inset
 	return {
@@ -720,198 +729,101 @@ local function polyAt(pts, cum, total, d)
 	return pts[1][1], pts[1][2]
 end
 
-function FXExtra.abyss(fxItems, FX)
-	local function put(f)
-		table.insert(fxItems, { kind = "static", lbl = f })
-		return f
-	end
-	local function disc(x, y, size, col, tr, z)
-		local f = new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(size, size),
-			BackgroundColor3 = col, BackgroundTransparency = tr, BorderSizePixel = 0, ZIndex = z, Parent = FX,
-		})
-		new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = f })
-		return f
-	end
-
-	-- sunlight rays slanting down from the surface
-	for i = 1, 5 do
-		local x = i * 130 - 40
-		local ray = new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(x, -30), Size = UDim2.fromOffset(math.random(40, 80), 620),
-			Rotation = 12, BackgroundColor3 = AB.RAY, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
-		}, {
-			new("UIGradient", {
-				Rotation = 90,
-				Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.82), NumberSequenceKeypoint.new(1, 1) }),
-			}),
-		})
-		table.insert(fxItems, { kind = "abray", lbl = ray, x = x, phase = i * 1.3 })
-	end
-
-	-- sea floor: sand, rocks, coral
-	put(new("Frame", {
-		Position = UDim2.fromOffset(0, 456), Size = UDim2.fromOffset(720, 24), BackgroundColor3 = AB.SAND,
-		BorderSizePixel = 0, ZIndex = 32, Parent = FX,
-	}))
-	for _, rk in ipairs({ { 150, 26, 20 }, { 290, 18, 14 }, { 450, 30, 22 }, { 610, 22, 16 } }) do
-		local r = put(new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(rk[1], 462), Size = UDim2.fromOffset(rk[2], rk[3]),
-			BackgroundColor3 = AB.ROCK, BorderSizePixel = 0, ZIndex = 32, Parent = FX,
-		}))
-		new("UICorner", { CornerRadius = UDim.new(0.45, 0), Parent = r })
-	end
-	for _, cx in ipairs({ 100, 520 }) do
-		put(disc(cx, 452, 16, AB.CORAL, 0.15, 32))
-		put(disc(cx + 10, 446, 11, AB.CORAL2, 0.15, 32))
-		put(disc(cx - 9, 448, 10, AB.CORAL2, 0.2, 32))
-		put(disc(cx + 2, 440, 8, AB.CORAL, 0.1, 32))
-	end
-
-	-- swaying kelp
-	for i, x in ipairs({ 24, 50, 330, 372, 668, 696 }) do
-		local n = math.random(8, 12)
-		local rows = {}
-		for r = 1, n do
-			rows[r] = (r % 2 == 0) and "(" or ")"
-		end
+function FXExtra.aurora(fxItems, FX)
+	for i = 1, 17 do
+		local n = math.random(12, 22)
 		local lbl = new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 1), BackgroundTransparency = 1, Position = UDim2.fromOffset(x, 466),
-			Size = UDim2.fromOffset(14, n * 13), Text = table.concat(rows, "\n"), Font = Enum.Font.Code, TextSize = 13,
-			TextColor3 = AB.KELP, TextTransparency = 0.2, ZIndex = 32, Parent = FX,
+			BackgroundTransparency = 1, Size = UDim2.fromOffset(14, n * 13), Position = UDim2.fromOffset(i * 42 - 30, 0),
+			Font = Enum.Font.Code, TextSize = 13, TextColor3 = CURTAIN_COLORS[math.random(#CURTAIN_COLORS)],
+			TextTransparency = 0.55, Text = curtainText(n), ZIndex = 30, Parent = FX,
+		}, { new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0, 1) }) })
+		table.insert(fxItems, {
+			kind = "curtain", lbl = lbl, n = n, x = i * 42 - 30,
+			phase = math.random() * 6.28, rate = 0.5 + math.random() * 0.8,
 		})
-		table.insert(fxItems, { kind = "abkelp", lbl = lbl, phase = i * 1.1, rate = 0.8 + math.random() * 0.5 })
 	end
-
-	-- fish, swimming both ways
-	for i = 1, 6 do
-		local dir = (i % 2 == 0) and 1 or -1
+	for _ = 1, 24 do
+		local big = math.random() < 0.25
 		local lbl = new("TextLabel", {
-			BackgroundTransparency = 1, Size = UDim2.fromOffset(60, 14), Text = dir == 1 and "><(((o>" or "<o)))><",
-			Font = Enum.Font.Code, TextSize = 13, TextColor3 = (i % 3 == 0) and AB.CORAL or AB.CYAN,
-			TextTransparency = 0.25, ZIndex = 31, Parent = FX,
+			AnchorPoint = Vector2.new(0.5, 0.5), BackgroundTransparency = 1, Size = UDim2.fromOffset(14, 14),
+			Text = rndc("*+.'`"), Font = Enum.Font.Code, TextSize = big and 18 or 12,
+			TextColor3 = AU_STARS[math.random(#AU_STARS)], TextTransparency = 0.5, ZIndex = 30, Parent = FX,
 		})
 		table.insert(fxItems, {
-			kind = "abfish", lbl = lbl, x = math.random(0, 720), y = math.random(60, 380), dir = dir,
-			speed = math.random(14, 40), phase = math.random() * 6.28,
+			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = big and math.random(14, 24) or math.random(4, 10),
+			phase = math.random() * 6.28, rate = 1 + math.random() * 2,
 		})
 	end
 
-	-- jellyfish: a bell that pulses, tentacles that wave
-	for i, def in ipairs({ { 90, 150, 1 }, { 330, 90, 0.8 }, { 560, 220, 1.1 } }) do
-		local sc = def[3]
-		local root = new("Frame", {
-			BackgroundTransparency = 1, Position = UDim2.fromOffset(def[1], def[2]), Size = UDim2.fromOffset(44 * sc, 70 * sc),
-			ZIndex = 31, Parent = FX,
-		})
-		local bell = new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(22 * sc, 0), Size = UDim2.fromOffset(44 * sc, 26 * sc),
-			BackgroundColor3 = AB.CORAL, BackgroundTransparency = 0.45, BorderSizePixel = 0, ZIndex = 31, Parent = root,
-		})
-		new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = bell })
-		new("UIStroke", { Color = AB.PEARL, Thickness = 1, Transparency = 0.6, Parent = bell })
-		local glow = new("Frame", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45), Size = UDim2.fromScale(0.5, 0.4),
-			BackgroundColor3 = AB.PEARL, BackgroundTransparency = 0.7, BorderSizePixel = 0, ZIndex = 31, Parent = bell,
-		})
-		new("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = glow })
-		local tents = {}
-		for k = 1, 5 do
-			tents[k] = new("Frame", {
-				Position = UDim2.fromOffset((8 + (k - 1) * 7) * sc, 24 * sc),
-				Size = UDim2.fromOffset(2, (22 + (k % 2) * 12 + math.random(0, 6)) * sc),
-				BackgroundColor3 = AB.CORAL, BackgroundTransparency = 0.5, BorderSizePixel = 0, ZIndex = 30, Parent = root,
-			})
-		end
-		table.insert(fxItems, {
-			kind = "abjelly", lbl = root, bell = bell, tents = tents, bx = def[1], by = def[2], sc = sc, phase = i * 2.1,
-		})
-	end
-
-	-- bubbles
-	for _ = 1, 28 do
-		local s = math.random(4, 12)
-		local b = disc(0, 0, s, AB.PEARL, 0.88, 31)
-		new("UIStroke", { Color = AB.CYAN, Thickness = 1, Transparency = 0.45, Parent = b })
-		table.insert(fxItems, {
-			kind = "abbubble", lbl = b, x = math.random(0, 720), y = math.random(0, 480), speed = math.random(14, 48),
-			phase = math.random() * 6.28, amp = math.random(3, 10),
-		})
-	end
-
-	local _, aitem = FXExtra.abyssFrame(Main, 720, 480)
+	local _, aitem = FXExtra.auroraFrame(Main, 720, 480)
 	table.insert(fxItems, aitem)
 end
 
--- Abyss frame: a riveted submarine hull with a porthole in each corner. Reusable on any window (pw/ph = window size)
-function FXExtra.abyssFrame(parent, pw, ph, topText, botText)
+-- Aurora frame, reusable on any window (pw/ph = window size)
+function FXExtra.auroraFrame(parent, pw, ph)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, AB.CYAN)
+	local A = newArt(-pad, -pad, W, H, AU_G)
 	A.root.Parent = parent
 	local box, round, outline, line = A.box, A.round, A.outline, A.line
+	local cos, sin, rad = math.cos, math.sin, math.rad
 
-	-- steel hull band, lit from the top-left
-	box(W / 2, 13, W, 26, 0, AB.STEEL, 0)
-	box(W / 2, H - 13, W, 26, 0, AB.STEEL, 0)
-	box(13, H / 2, 26, H, 0, AB.STEEL, 0)
-	box(W - 13, H / 2, 26, H, 0, AB.STEEL, 0)
-	line(2, 2, W - 2, 2, 2, AB.STEELHI, 0.2)
-	line(2, 2, 2, H - 2, 2, AB.STEELHI, 0.2)
-	line(W - 2, 2, W - 2, H - 2, 2, AB.DEEP, 0.3)
-	line(2, H - 2, W - 2, H - 2, 2, AB.DEEP, 0.3)
-	-- glowing inner lip
-	local m = 24
-	for _, ln in ipairs({
-		{ W / 2, m, W - m * 2, 3 }, { W / 2, H - m, W - m * 2, 3 }, { m, H / 2, 3, H - m * 2 }, { W - m, H / 2, 3, H - m * 2 },
-	}) do
-		box(ln[1], ln[2], ln[3], ln[4], 0, AB.CYAN, 0.35)
-	end
-	-- rivets
-	local function rivet(x, y)
-		local r = box(x, y, 6, 6, 0, AB.RIVET, 0)
-		round(r)
-		outline(r, 1, AB.DEEP)
-	end
-	for x = 52, W - 52, 26 do
-		rivet(x, 13)
-		rivet(x, H - 13)
-	end
-	for y = 52, H - 52, 26 do
-		rivet(13, y)
-		rivet(W - 13, y)
-	end
-	-- portholes in the corners
-	for _, c in ipairs({ { 25, 25 }, { W - 25, 25 }, { 25, H - 25 }, { W - 25, H - 25 } }) do
-		local ring = box(c[1], c[2], 38, 38, 0, AB.STEELHI, 0)
-		round(ring)
-		outline(ring, 2, AB.DEEP)
-		local glass = box(c[1], c[2], 28, 28, 0, AB.DEEP, 0)
-		round(glass)
-		outline(glass, 1, AB.CYAN)
-		round(box(c[1] - 5, c[2] - 6, 8, 4, -35, AB.PEARL, 0.35))
-	end
-	-- name plates, top and bottom
-	local function plate(tx, ty, text)
-		local p = box(tx, ty, 164, 20, 0, AB.STEEL, 0)
-		outline(p, 2, AB.CYAN)
-		p.ZIndex = 47
-		for _, dx in ipairs({ -74, 74 }) do
-			local r = box(tx + dx, ty, 5, 5, 0, AB.RIVET, 0)
-			round(r)
-			r.ZIndex = 48
+	local outer = chamferPts(12, 26, W, H)
+	local inner = chamferPts(22, 16, W, H)
+	local function poly(pts, th, color, tr)
+		for k = 1, #pts do
+			local a, b = pts[k], pts[k % #pts + 1]
+			line(a[1], a[2], b[1], b[2], th, color, tr)
 		end
-		new("TextLabel", {
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(140, 18),
-			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = AB.CYAN,
-			ZIndex = 49, Parent = A.root,
-		})
 	end
-	plate(W / 2, 13, topText or "~ ABYSS ~")
-	plate(W / 2, H - 13, botText or "-- DEPTH 3000 M --")
+	poly(outer, 2, AU_G, 0)
+	poly(inner, 1, AU_V, 0.2)
 
-	-- sonar blips travelling round the hull
-	local outer = chamferPts(13, 18, W, H)
+	local function diamond(x, y, s, color, tr)
+		local d = box(x, y, s, s, 45, color, tr)
+		outline(d, 1, color)
+		return d
+	end
+	local function rays(x, y, dirDeg, len, spread)
+		for _, off in ipairs({ -spread, 0, spread }) do
+			local r = rad(dirDeg + off)
+			line(x, y, x + cos(r) * len, y + sin(r) * len, 1, AU_G, 0.15)
+		end
+	end
+	local function edgeDetail(x1, y1, x2, y2, nx, ny)
+		local dx, dy = x2 - x1, y2 - y1
+		local len = math.sqrt(dx * dx + dy * dy)
+		local ux, uy = dx / len, dy / len
+		local k = 0
+		for d = 0, len, 13 do
+			local x, y = x1 + ux * d, y1 + uy * d
+			line(x, y, x - nx * 10, y - ny * 10, 1, AU_V, 0.5)
+			local sl = (k % 2 == 0) and 10 or 5
+			line(x, y, x + nx * sl, y + ny * sl, 1, AU_G, 0.2)
+			k += 1
+		end
+	end
+	edgeDetail(60, 12, W - 60, 12, 0, -1)
+	edgeDetail(60, H - 12, W - 60, H - 12, 0, 1)
+	edgeDetail(12, 60, 12, H - 60, -1, 0)
+	edgeDetail(W - 12, 60, W - 12, H - 60, 1, 0)
+
+	for _, c in ipairs({ { 25, 25, -135 }, { W - 25, 25, -45 }, { 25, H - 25, 135 }, { W - 25, H - 25, 45 } }) do
+		diamond(c[1], c[2], 13, AU_G, 0.55)
+		diamond(c[1], c[2], 5, AU_W, 0.05)
+		rays(c[1], c[2], c[3], 12, 28)
+	end
+	for _, m in ipairs({
+		{ W / 2, 12, -90, 1, 0 }, { W / 2, H - 12, 90, 1, 0 }, { 12, H / 2, 180, 0, 1 }, { W - 12, H / 2, 0, 0, 1 },
+	}) do
+		diamond(m[1], m[2], 16, AU_G, 0.5)
+		diamond(m[1], m[2], 6, AU_W, 0.05)
+		diamond(m[1] + m[4] * 36, m[2] + m[5] * 36, 8, AU_V, 0.4)
+		diamond(m[1] - m[4] * 36, m[2] - m[5] * 36, 8, AU_V, 0.4)
+		rays(m[1], m[2], m[3], 10, 26)
+	end
+
 	local cum, total = { 0 }, 0
 	for i = 1, #outer do
 		local a, b = outer[i], outer[i % #outer + 1]
@@ -920,9 +832,9 @@ function FXExtra.abyssFrame(parent, pw, ph, topText, botText)
 	end
 	local dots = {}
 	for k = 0, 2 do
-		local d = box(0, 0, 7, 7, 0, AB.PEARL, 0)
+		local d = box(0, 0, 7, 7, 0, AU_W, 0)
 		round(d)
-		outline(d, 2, AB.CYAN)
+		outline(d, 2, AU_G)
 		dots[k + 1] = { f = d, off = total * k / 3 }
 	end
 	return A.root, { kind = "aframe", lbl = A.root, dots = dots, pts = outer, cum = cum, total = total }
@@ -1317,8 +1229,8 @@ function FXExtra.miniBorder(parent, pw, ph, kind)
 	local pad = 8
 	local W, H = pw + pad * 2, ph + pad * 2
 	local c1, c2, c3
-	if kind == "Abyss" then
-		c1, c2, c3 = AB.CYAN, AB.CORAL, AB.PEARL
+	if kind == "Aurora" then
+		c1, c2, c3 = AU_G, AU_V, AU_W
 	elseif kind == "Synthwave" then
 		c1, c2, c3 = SW_PINK, SW_CYAN, SW_WHITE
 	else
@@ -1500,7 +1412,13 @@ end
 -- per-frame animation ---------------------------------------------------------
 function FXExtra.step(it, t, dt, reshape)
 	local k = it.kind
-	if k == "sgrid" then
+	if k == "curtain" then
+		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * it.rate + it.phase) * 12, 0)
+		it.lbl.TextTransparency = 0.5 + 0.2 * math.sin(t * it.rate * 1.7 + it.phase)
+		if reshape and math.random() < 0.25 then
+			it.lbl.Text = curtainText(it.n)
+		end
+	elseif k == "sgrid" then
 		local f = (it.f + t * 0.18) % 1
 		it.lbl.Position = UDim2.fromOffset(360, SW_HOR + (480 - SW_HOR) * f ^ 2)
 		it.lbl.BackgroundTransparency = 0.85 - 0.5 * f
@@ -1594,48 +1512,6 @@ function FXExtra.step(it, t, dt, reshape)
 		it.lbl.TextSize = math.floor(12 + f * 16)
 	elseif k == "sframe" then
 		it.lbl.GroupTransparency = 0.02 + 0.05 * math.sin(t * 1.1)
-	elseif k == "abray" then
-		it.lbl.Rotation = 12 + math.sin(t * 0.35 + it.phase) * 3
-		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * 0.25 + it.phase) * 14, -30)
-	elseif k == "abbubble" then
-		it.y -= it.speed * dt
-		if it.y < -14 then
-			it.y = 494
-			it.x = math.random(0, 720)
-		end
-		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t * 1.3 + it.phase) * it.amp, it.y)
-	elseif k == "abjelly" then
-		local pulse = math.sin(t * 2.2 + it.phase)
-		it.bell.Size = UDim2.fromOffset(44 * it.sc * (1 - 0.06 * pulse), 26 * it.sc * (1 + 0.14 * pulse))
-		it.lbl.Position = UDim2.fromOffset(
-			it.bx + math.sin(t * 0.35 + it.phase) * 26, it.by - (math.sin(t * 0.5 + it.phase) + pulse * 0.4) * 14
-		)
-		for i, tn in ipairs(it.tents) do
-			tn.Rotation = math.sin(t * 2.2 + it.phase - i * 0.6) * 7
-		end
-	elseif k == "abfish" then
-		it.x += it.dir * it.speed * dt
-		if it.dir == 1 and it.x > 790 then
-			it.x, it.y = -70, math.random(60, 380)
-		elseif it.dir == -1 and it.x < -70 then
-			it.x, it.y = 790, math.random(60, 380)
-		end
-		it.lbl.Position = UDim2.fromOffset(it.x, it.y + math.sin(t * 1.5 + it.phase) * 5)
-	elseif k == "abkelp" then
-		it.lbl.Rotation = math.sin(t * it.rate + it.phase) * 3
-	elseif k == "pixelcat" then
-		local seq = { 1, 2, 3, 2 }
-		local idx = seq[math.floor(t * 5) % 4 + 1]
-		for i, pose in ipairs(it.poses) do
-			pose.Visible = (i == idx)
-		end
-		it.blink.Visible = (math.floor(t * 2) % 9 == 0) and (t * 2 % 1 < 0.3)
-	elseif k == "pixelchase" then
-		local st = math.floor(t * 10)
-		for i, b in ipairs(it.blocks) do
-			local m = (st - i) % 6
-			b.BackgroundTransparency = (m == 0 and 0) or (m == 1 and 0.3) or (m == 2 and 0.55) or 0.82
-		end
 	elseif k == "pixelstar" then
 		local st = math.floor(t * it.rate + it.phase) % 8
 		if it.arms then
@@ -1841,14 +1717,9 @@ local PX = {
 	MOON = Color3.fromRGB(255, 240, 190), CLOUD = Color3.fromRGB(178, 98, 134), CLOUDSH = Color3.fromRGB(104, 58, 118),
 	LAMP = Color3.fromRGB(255, 214, 120), LAMPDIM = Color3.fromRGB(196, 140, 80),
 	CAN = Color3.fromRGB(38, 30, 62), CANHI = Color3.fromRGB(74, 58, 108),
-	FUR = Color3.fromRGB(240, 160, 80), STRIPE = Color3.fromRGB(200, 116, 44), WHITE = Color3.fromRGB(255, 244, 230),
-	EYE = Color3.fromRGB(24, 24, 36), PINK = Color3.fromRGB(255, 140, 160),
 	HILL1 = Color3.fromRGB(78, 42, 104), HILL2 = Color3.fromRGB(46, 26, 78), GROUND = Color3.fromRGB(24, 18, 44),
 }
-local PX_PAL = {
-	o = PX.INK, y = PX.YEL, m = PX.MOON, x = PX.CLOUD, s = PX.CLOUDSH,
-	f = PX.FUR, d = PX.STRIPE, w = PX.WHITE, e = PX.EYE, p = PX.PINK,
-}
+local PX_PAL = { o = PX.INK, y = PX.YEL, m = PX.MOON, x = PX.CLOUD, s = PX.CLOUDSH }
 local PX_SKY = { -- dusk, top of the window to the horizon
 	Color3.fromRGB(12, 12, 40), Color3.fromRGB(20, 16, 58), Color3.fromRGB(32, 22, 74), Color3.fromRGB(48, 28, 88),
 	Color3.fromRGB(68, 34, 98), Color3.fromRGB(92, 42, 106), Color3.fromRGB(120, 50, 108), Color3.fromRGB(150, 62, 104),
@@ -1904,34 +1775,6 @@ local PX_BIRD_A = { "yoo.....", ".oooo...", "..oooooo", "...o.o.." } -- perched,
 local PX_BIRD_B = { "yoo...oo", ".oooooo.", "..oooo..", "...o.o.." } -- perched, tail flicked up
 local PX_FLOCK_UP = { "o...o", "oo.oo", ".ooo." }
 local PX_FLOCK_DN = { ".ooo.", "oo.oo", "o...o" }
-local PX_CAT_BODY = {
-	".....o....o.",
-	".....oo..oo.",
-	".....offffo.",
-	".....ofefeo.",
-	".....offpfo.",
-	"..oooooooo..",
-	".offfffffwo.",
-	".offdfdffwwo",
-	".offfffffwwo",
-	".oooooooooo.",
-	".oo.oo..oo.o",
-}
-local PX_CAT_BLINK = { ".....offffo." } -- closes the eyes (drawn over row 4)
-local PX_CAT_TAIL = {
-	{ "oo...", "of...", ".f...", ".f...", ".ff..", "..fff", ".....", "....." },
-	{ ".....", ".....", "oo...", "off..", "..ff.", "...ff", ".....", "....." },
-	{ ".....", ".....", ".....", ".....", ".....", "..fff", ".ff..", "oo..." },
-}
--- border colours run like the sky: purple at the top to amber at the bottom
-local PX_RAMP = {
-	Color3.fromRGB(130, 90, 220), Color3.fromRGB(176, 90, 200), Color3.fromRGB(226, 100, 160),
-	Color3.fromRGB(255, 138, 100), Color3.fromRGB(255, 180, 90), Color3.fromRGB(255, 220, 130),
-}
-local function pxRamp(f)
-	return PX_RAMP[math.clamp(math.floor(f * #PX_RAMP) + 1, 1, #PX_RAMP)]
-end
-
 
 function FXExtra.pixel(fxItems, FX)
 	local function put(f)
@@ -2115,100 +1958,61 @@ function FXExtra.pixel(fxItems, FX)
 	birdB.Visible = false
 	table.insert(fxItems, { kind = "pixelbird", lbl = birdA, alt = birdB })
 
-	-- the cat, sitting in the grass; tail poses swap to swing it, and it blinks now and then
-	local CP = 6
-	local cat = pxSprite(FX, PX_CAT_BODY, CP, 468, 442 - #PX_CAT_BODY * CP, 34)
-	local poses = {}
-	for i, rows in ipairs(PX_CAT_TAIL) do
-		local tl = pxSprite(cat, rows, CP, -4 * CP, 3 * CP, 34)
-		tl.Visible = (i == 1)
-		poses[i] = tl
-	end
-	local blink = pxSprite(cat, PX_CAT_BLINK, CP, 0, 3 * CP, 34)
-	blink.Visible = false
-	table.insert(fxItems, { kind = "pixelcat", lbl = cat, poses = poses, blink = blink })
-
-	local _, chase = FXExtra.pixelFrame(Main, 720, 480, "> PIXEL <", "[ EVENING ]")
-	table.insert(fxItems, chase)
+	table.insert(fxItems, { kind = "static", lbl = (FXExtra.pixelFrame(Main, 720, 480, "> PIXEL <", "[ EVENING ]")) })
 end
 
--- Pixel frame: a dark band ringed with sunset-coloured light blocks that chase round it, pixel stars in the
--- corners and cross-shaped name tabs. Reusable on any window (pw/ph = window size). Returns root, animation item.
+-- blocky pixel frame, reusable on any window (pw/ph = window size)
 function FXExtra.pixelFrame(parent, pw, ph, topText, botText)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
 	local A = newArt(-pad, -pad, W, H, PX.YEL)
 	A.root.Parent = parent
-	local box = A.box
+	local box, outline = A.box, A.outline
 
 	box(W / 2, 13, W, 26, 0, PX.BAND, 0)
 	box(W / 2, H - 13, W, 26, 0, PX.BAND, 0)
 	box(13, H / 2, 26, H, 0, PX.BAND, 0)
 	box(W - 13, H / 2, 26, H, 0, PX.BAND, 0)
-
-	-- light blocks, listed clockwise so the chase runs round the frame
-	local blocks = {}
-	local G = 14
-	local function block(cx, cy)
-		table.insert(blocks, box(cx, cy, 10, 10, 0, pxRamp(cy / H), 0))
+	-- checker blocks, 13px squares, on top and bottom rows then on both sides
+	local S = 13
+	local cols, rowsN = math.floor(W / S), math.floor(H / S)
+	for i = 0, cols - 1 do
+		local colr = (i % 2 == 0) and PX.RED or PX.YEL
+		box(i * S + S / 2, S / 2, S, S, 0, colr, 0)
+		box(i * S + S / 2, H - S / 2, S, S, 0, (i % 2 == 0) and PX.YEL or PX.RED, 0)
 	end
-	local x = 13
-	while x <= W - 13 do
-		block(x, 13)
-		x += G
+	for j = 1, rowsN - 2 do
+		local colr = (j % 2 == 0) and PX.RED or PX.YEL
+		box(S / 2, j * S + S / 2, S, S, 0, colr, 0)
+		box(W - S / 2, j * S + S / 2, S, S, 0, (j % 2 == 0) and PX.YEL or PX.RED, 0)
 	end
-	local y = 13 + G
-	while y <= H - 13 do
-		block(W - 13, y)
-		y += G
-	end
-	x = W - 13 - G
-	while x >= 13 do
-		block(x, H - 13)
-		x -= G
-	end
-	y = H - 13 - G
-	while y > 13 do
-		block(13, y)
-		y -= G
-	end
-
-	-- double inner border with a lamp-yellow joint in each corner
+	-- inner border (square, no rounding)
 	local m = 22
 	for _, ln in ipairs({
 		{ W / 2, m, W - m * 2, 3 }, { W / 2, H - m, W - m * 2, 3 }, { m, H / 2, 3, H - m * 2 }, { W - m, H / 2, 3, H - m * 2 },
 	}) do
 		box(ln[1], ln[2], ln[3], ln[4], 0, PX.BAND, 0)
 	end
-	for _, c in ipairs({ { m, m }, { W - m, m }, { m, H - m }, { W - m, H - m } }) do
-		box(c[1], c[2], 7, 7, 0, PX.YEL, 0)
-	end
-
-	-- pixel stars on the corners
+	-- corner studs
 	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
-		for _, off in ipairs({ { 0, 0 }, { 4, 0 }, { -4, 0 }, { 0, 4 }, { 0, -4 } }) do
-			local s = box(c[1] + off[1], c[2] + off[2], 4, 4, 0, PX.MOON, 0)
-			s.ZIndex = 47
-		end
+		local b = box(c[1], c[2], 22, 22, 0, PX.YEL, 0)
+		outline(b, 3, PX.BAND)
+		b.ZIndex = 47
 	end
-
-	-- cross-shaped name tabs (two overlapping rectangles, lamp-yellow rim)
 	local function tab(tx, ty, text)
-		for i, d in ipairs({ { 154, 22, PX.YEL }, { 162, 14, PX.YEL }, { 150, 18, PX.BAND }, { 158, 10, PX.BAND } }) do
-			local r = box(tx, ty, d[1], d[2], 0, d[3], 0)
-			r.ZIndex = 46 + i
-		end
+		local t = box(tx, ty, 140, 18, 0, PX.BAND, 0)
+		outline(t, 2, PX.YEL)
+		t.ZIndex = 47
 		new("TextLabel", {
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(tx, ty), Size = UDim2.fromOffset(140, 18),
 			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 11, TextColor3 = PX.YEL,
-			ZIndex = 52, Parent = A.root,
+			ZIndex = 48, Parent = A.root,
 		})
 	end
 	tab(W / 2, 13, topText or "> PIXEL <")
 	tab(W / 2, H - 13, botText or "[ 8-BIT ]")
-	return A.root, { kind = "pixelchase", lbl = A.root, blocks = blocks }
+	return A.root
 end
-
 -- STEAMPUNK = OLDEN DAYS x STEAMPUNK (parchment manuscript frame with text rows, wax seal and candle,
 -- plus brass gears, a steam pipe loop, a pressure gauge and venting steam) ----------------------
 local SP = {
@@ -2758,7 +2562,7 @@ local function buildSakura()
 end
 
 local EXTRA_KINDS = {
-	aframe = true, abray = true, abbubble = true, abjelly = true, abfish = true, abkelp = true, pixelcat = true, pixelchase = true, sframe = true, gear = true, steam = true, scan = true, wire = true, dim = true, pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelcloud = true, sgrid = true, nframe = true,
+	curtain = true, aframe = true, sframe = true, gear = true, steam = true, scan = true, wire = true, dim = true, pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelcloud = true, sgrid = true, nframe = true,
 	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
 }
 
@@ -2769,8 +2573,8 @@ function setThemeFX(name)
 	end
 	if name == "Sakura Tree" then
 		buildSakura()
-	elseif name == "Abyss" then
-		FXExtra.abyss(fxItems, FX)
+	elseif name == "Aurora" then
+		FXExtra.aurora(fxItems, FX)
 	elseif name == "Synthwave" then
 		FXExtra.synth(fxItems, FX)
 	elseif name == "Olden Days" then
@@ -2906,10 +2710,10 @@ local function resolveTheme(arg)
 		return "Steampunk"
 	elseif l:find("blue") or l:find("draft") or l:find("technical") or l:find("schematic") then
 		return "Blueprint"
-	elseif l:find("pixel") or l:find("cat") then
+	elseif l:find("pixel") then
 		return "Pixel"
-	elseif l:find("abyss") or l:find("ocean") or l:find("deep") then
-		return "Abyss"
+	elseif l:find("aurora") then
+		return "Aurora"
 	elseif l:find("synth") or l:find("neon") or l:find("retro") then
 		return "Synthwave"
 	elseif l:find("terminal") or l:find("default") or l:find("black") or l:find("cmd") then
@@ -3337,8 +3141,8 @@ local CMD_LIST = {
 	{ ">_FX=True / False", "theme effects on or off" },
 	{ h = "SECRET" },
 	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
-	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, moon, utility pole with power lines, a cat swinging its tail, bird on the wire, flickering lamp, chasing-lights pixel frame). Also: pixel, cat" },
-	{ ">_Theme=Abyss", "secret theme (deep ocean: sunlight rays, bubbles, pulsing jellyfish, fish, swaying kelp, riveted submarine-hull frame with portholes). Also: ocean, deep" },
+	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, crescent moon, utility pole with power lines, a bird on the wire, flickering lamp, pixel frame). Also: pixel" },
+	{ ">_Theme=Aurora", "secret theme" },
 	{ ">_Theme=Synthwave", "secret theme. Also: synth, neon, retro" },
 	{ ">_Theme=Blueprint", "secret theme (engineering drawing: ruler-tick frame with registration marks and a title block, a rotating wireframe cube, a compass drawing a circle, live dimension numbers). Also: blue, draft, technical" },
 	{ ">_Theme=Steampunk", "secret theme (Olden Days parchment manuscript frame + brass gears, steam pipes and a candle). Also: steam, brass, gear, cog" },
@@ -3366,24 +3170,23 @@ do
 	}, { fs })
 	fade(Frame, "Card", 90, 0)
 	CmdFrame = Frame
-	-- per-theme border: Abyss / Synthwave use the SAME full frames as the main window,
+	-- per-theme border: Aurora / Synthwave use the SAME full frames as the main window,
 	-- Olden Days its full frame, Sakura Tree a mini border, nothing on the default Terminal theme
-	local abRoot, abItem = FXExtra.abyssFrame(Frame, 470, 400, "~ COMMANDS ~", "-- DEPTH 3000 M --")
-	local pxRoot, pxItem = FXExtra.pixelFrame(Frame, 470, 400, "> COMMANDS <", "[ PIXEL ]")
+	local auRoot, auItem = FXExtra.auroraFrame(Frame, 470, 400)
 	local swRoot, swItem = FXExtra.synthFrame(Frame, 470, 400, ">> COMMANDS <<", "[ SYNTH_OS ]")
 	local spRoot = FXExtra.steampunkFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1851 *=-")
 	local ecRoot = FXExtra.eclipseBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* TOTALITY *=-")
 	local bpRoot = FXExtra.blueprintFrame(Frame, 470, 400, "~ COMMANDS ~")
-	local cmdAnim = { ["Abyss"] = abItem, ["Synthwave"] = swItem, ["Pixel"] = pxItem }
+	local cmdAnim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
 	local cmdBorders = {
 		["Olden Days"] = FXExtra.oldenBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* EST. 1884 *=-"),
-		["Abyss"] = abRoot,
+		["Aurora"] = auRoot,
 		["Synthwave"] = swRoot,
 		["Steampunk"] = spRoot,
 		["Blueprint"] = bpRoot,
 		["Eclipse"] = ecRoot,
 		["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* HANAMI *=-")),
-		["Pixel"] = pxRoot,
+		["Pixel"] = FXExtra.pixelFrame(Frame, 470, 400, "> COMMANDS <", "[ PIXEL ]"),
 	}
 	cmdBorders["Olden Days"].Visible = false
 	CmdBorderHook = function(name)
@@ -4452,20 +4255,19 @@ do
 	-- per-theme borders, built the first time the panel opens
 	local borders, anim
 	local function buildBorders()
-		local abRoot, abItem = FXExtra.abyssFrame(Frame, PW, PH, "~ COMBAT ~", "-- DEPTH 3000 M --")
-		local pxRoot, pxItem = FXExtra.pixelFrame(Frame, PW, PH, "> COMBAT <", "[ PIXEL ]")
+		local auRoot, auItem = FXExtra.auroraFrame(Frame, PW, PH)
 		local swRoot, swItem = FXExtra.synthFrame(Frame, PW, PH, ">> COMBAT <<", "[ SYNTH_OS ]")
 		borders = {
 			["Olden Days"] = FXExtra.oldenBorder(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1884 *=-"),
-			["Abyss"] = abRoot,
+			["Aurora"] = auRoot,
 			["Synthwave"] = swRoot,
 			["Steampunk"] = FXExtra.steampunkFrame(Frame, PW, PH, "~ COMBAT ~", "-=* EST. 1851 *=-"),
 			["Eclipse"] = FXExtra.eclipseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* TOTALITY *=-"),
 			["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, PW, PH, "~ COMBAT ~", "-=* HANAMI *=-")),
-			["Pixel"] = pxRoot,
+			["Pixel"] = FXExtra.pixelFrame(Frame, PW, PH, "> COMBAT <", "[ PIXEL ]"),
 			["Blueprint"] = FXExtra.blueprintFrame(Frame, PW, PH, "~ COMBAT ~"),
 		}
-		anim = { ["Abyss"] = abItem, ["Synthwave"] = swItem, ["Pixel"] = pxItem }
+		anim = { ["Aurora"] = auItem, ["Synthwave"] = swItem }
 	end
 	CombatBorderHook = function(name)
 		if borders then
