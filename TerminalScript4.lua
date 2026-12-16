@@ -18,6 +18,9 @@ local ACCESS_CODES = {
 --   KeypadEnter is the numpad Enter. Leave UI on Return and BOTH Enter keys open / close the window.
 --   AimHold can be any keyboard key or MouseButton1 / MouseButton2 / MouseButton3.
 ----------------------------------------------------------------------
+-- MUSIC PLAYER songs: add your own, e.g.  { name = "My Song", id = "1234567890" },
+local SONGS = {
+}
 local KEYBINDS = {
 	UI      = Enum.KeyCode.Return,
 	Aimbot  = Enum.KeyCode.E,
@@ -187,28 +190,57 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(36, 26, 70), Color3.fromRGB(255, 168, 80) },
 	},
-	["Arcane"] = { -- violet night, cyan runes
+	["Frostbound"] = { -- polar night, northern lights, ice runes
 		colors = {
-			Bg = Color3.fromRGB(16, 10, 30), Panel = Color3.fromRGB(30, 20, 52), Elem = Color3.fromRGB(46, 30, 76),
-			Stroke = Color3.fromRGB(104, 80, 160), StrokeOn = Color3.fromRGB(120, 230, 220),
-			Text = Color3.fromRGB(238, 232, 255), Sub = Color3.fromRGB(170, 154, 210),
-			Accent = Color3.fromRGB(120, 230, 220), AccentText = Color3.fromRGB(10, 20, 30),
-			Off = Color3.fromRGB(34, 24, 60), KnobOff = Color3.fromRGB(122, 104, 170),
+			Bg = Color3.fromRGB(8, 20, 32),
+			Panel = Color3.fromRGB(16, 36, 52),
+			Elem = Color3.fromRGB(24, 54, 74),
+			Stroke = Color3.fromRGB(74, 120, 144),
+			StrokeOn = Color3.fromRGB(150, 255, 200),
+			Text = Color3.fromRGB(232, 248, 255),
+			Sub = Color3.fromRGB(148, 186, 204),
+			Accent = Color3.fromRGB(140, 230, 255),
+			AccentText = Color3.fromRGB(6, 20, 30),
+			Off = Color3.fromRGB(18, 42, 58),
+			KnobOff = Color3.fromRGB(90, 140, 166),
 		},
 		grad = {
-			Main = { Color3.fromRGB(10, 6, 24), Color3.fromRGB(58, 30, 92) },
-			Rail = { Color3.fromRGB(66, 40, 110), Color3.fromRGB(14, 10, 28) },
-			Card = { Color3.fromRGB(42, 28, 72), Color3.fromRGB(14, 10, 30) },
-			Toast = { Color3.fromRGB(66, 40, 110), Color3.fromRGB(16, 10, 30) },
-			Border = { Color3.fromRGB(120, 230, 220), Color3.fromRGB(92, 48, 160) },
+			Main = { Color3.fromRGB(4, 12, 24), Color3.fromRGB(26, 72, 90) },
+			Rail = { Color3.fromRGB(28, 80, 86), Color3.fromRGB(6, 16, 28) },
+			Card = { Color3.fromRGB(22, 52, 68), Color3.fromRGB(8, 20, 34) },
+			Toast = { Color3.fromRGB(28, 74, 86), Color3.fromRGB(8, 20, 34) },
+			Border = { Color3.fromRGB(150, 255, 200), Color3.fromRGB(70, 120, 190) },
 		},
-		preview = { Color3.fromRGB(46, 30, 76), Color3.fromRGB(120, 230, 220) },
+		preview = { Color3.fromRGB(24, 54, 74), Color3.fromRGB(140, 230, 255) },
+	},
+	["Vampire"] = { -- blood moon, bats, dripping red runes
+		colors = {
+			Bg = Color3.fromRGB(12, 4, 6),
+			Panel = Color3.fromRGB(30, 8, 12),
+			Elem = Color3.fromRGB(50, 12, 18),
+			Stroke = Color3.fromRGB(120, 32, 40),
+			StrokeOn = Color3.fromRGB(255, 60, 72),
+			Text = Color3.fromRGB(244, 230, 218),
+			Sub = Color3.fromRGB(190, 140, 140),
+			Accent = Color3.fromRGB(210, 24, 46),
+			AccentText = Color3.fromRGB(255, 240, 230),
+			Off = Color3.fromRGB(40, 8, 12),
+			KnobOff = Color3.fromRGB(140, 64, 70),
+		},
+		grad = {
+			Main = { Color3.fromRGB(8, 2, 4), Color3.fromRGB(80, 6, 14) },
+			Rail = { Color3.fromRGB(90, 10, 20), Color3.fromRGB(10, 2, 4) },
+			Card = { Color3.fromRGB(46, 10, 16), Color3.fromRGB(12, 2, 4) },
+			Toast = { Color3.fromRGB(80, 10, 18), Color3.fromRGB(16, 3, 6) },
+			Border = { Color3.fromRGB(210, 24, 46), Color3.fromRGB(60, 4, 10) },
+		},
+		preview = { Color3.fromRGB(30, 8, 12), Color3.fromRGB(210, 24, 46) },
 	},
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Eclipse", "Pixel", "Arcane" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Eclipse"] = true, ["Pixel"] = true, ["Arcane"] = true }
+local SecretOrder = { "Sakura Tree", "Eclipse", "Pixel", "Frostbound", "Vampire" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Eclipse"] = true, ["Pixel"] = true, ["Frostbound"] = true, ["Vampire"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -1165,6 +1197,25 @@ function FXExtra.step(it, t, dt, reshape)
 		local on = math.floor(t * 2.5) % 2 == 0
 		it.a.Visible = on
 		it.b.Visible = not on
+	elseif k == "snow" then
+		it.y += it.speed * dt
+		if it.y > 490 then
+			it.y, it.x = -10, math.random(0, 720)
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x + math.sin(t + it.phase) * 14, it.y)
+	elseif k == "bat" then
+		it.x += it.speed * dt
+		if it.x > 750 then
+			it.x, it.y = -30, math.random(30, 260)
+		end
+		it.lbl.Text = math.sin(t * 9 + it.phase) > 0 and "^v^" or "-v-"
+		it.lbl.Position = UDim2.fromOffset(it.x, it.y + math.sin(t * 2 + it.phase) * 18)
+	elseif k == "drip" then
+		it.y += it.speed * dt
+		if it.y > 490 then
+			it.y, it.x = math.random(-200, -10), math.random(0, 716)
+		end
+		it.lbl.Position = UDim2.fromOffset(it.x, it.y)
 	elseif k == "spin" then
 		it.lbl.Rotation = (t * it.speed) % 360
 	elseif k == "pine" then
@@ -1671,7 +1722,7 @@ function FXExtra.pixelFrame(parent, pw, ph, topText, botText)
 	return A.root, { kind = "pixelmarq", lbl = A.root, a = gA, b = gB }
 end
 
--- ARCANE (turning rune circles, crystal, drifting symbols; rune + knotwork frame) ----
+-- RUNE THEMES: Frostbound + Vampire ---------------------------------------------
 function FXExtra.symRow(pat, shift, n)
 	local k = #pat
 	local t = table.create(n)
@@ -1683,11 +1734,10 @@ function FXExtra.symRow(pat, shift, n)
 end
 
 do
-local NO_OAK = Color3.fromRGB(28, 16, 48)
-local NO_BRONZE = Color3.fromRGB(120, 230, 220)
-local NO_IRON = Color3.fromRGB(150, 110, 220)
-local NO_BONE = Color3.fromRGB(238, 232, 255)
-local NO_BLOOD = Color3.fromRGB(92, 48, 160)
+local function rgb(r, g, b) return Color3.fromRGB(r, g, b) end
+-- dark = frame, main = runes, alt = second ring, pale = highlight, deep = gem core
+local FROST = { dark = rgb(8, 24, 40), main = rgb(140, 230, 255), alt = rgb(150, 255, 200), pale = rgb(240, 252, 255), deep = rgb(40, 90, 150) }
+local VAMP = { dark = rgb(20, 3, 6), main = rgb(225, 35, 55), alt = rgb(140, 20, 34), pale = rgb(244, 230, 218), deep = rgb(90, 4, 14) }
 
 -- rune strokes on an 8 x 14 grid, drawn as lines so they look the same in every font
 local RUNES = {
@@ -1705,81 +1755,50 @@ local function drawRune(A, i, x, y, color)
 	end
 end
 
-local function gem(A, x, y, size)
-	A.outline(A.box(x, y, size, size, 45, NO_BLOOD, 0), 2, NO_BRONZE)
-	A.outline(A.box(x, y, size / 2, size / 2, 45, NO_IRON, 0), 1, NO_BONE)
+local function gem(A, x, y, size, P)
+	A.outline(A.box(x, y, size, size, 45, P.deep, 0), 2, P.main)
+	A.outline(A.box(x, y, size / 2, size / 2, 45, P.alt, 0), 1, P.pale)
 end
 
-local CRYSTAL = table.concat({
-	"    /\\    ",
-	"   /  \\   ",
-	"  / /\\ \\  ",
-	" { {==} } ",
-	"  \\ \\/ /  ",
-	"   \\  /   ",
-	"    \\/    ",
-}, "\n")
-
-function FXExtra.arcane(fxItems, FX)
-	local function textLabel(props)
-		local base = { BackgroundTransparency = 1, Font = Enum.Font.Code, ZIndex = 30, Parent = FX }
-		for k, v in pairs(props) do
-			base[k] = v
-		end
-		return new("TextLabel", base)
+local function label(FX, props)
+	local base = { BackgroundTransparency = 1, Font = Enum.Font.Code, ZIndex = 30, AnchorPoint = Vector2.new(0.5, 0.5), Parent = FX }
+	for k, v in pairs(props) do
+		base[k] = v
 	end
+	return new("TextLabel", base)
+end
 
-	-- two rune circles turning against each other
+-- two rune circles turning against each other
+local function runeRings(fxItems, FX, P, px, py)
 	for n, ring in ipairs({ { count = 12, r = 118, speed = 6 }, { count = 6, r = 72, speed = -10 } }) do
-		local A = newArt(390, 100, 300, 300, NO_BRONZE)
+		local A = newArt(px, py, 300, 300, P.main)
 		A.root.Parent, A.root.ZIndex = FX, 30
 		for i = 1, ring.count do
 			local a = i / ring.count * math.pi * 2
 			local x, y = 150 + math.cos(a) * ring.r, 150 + math.sin(a) * ring.r
-			drawRune(A, i + n, x - 4, y - 7, n == 1 and NO_BRONZE or NO_IRON)
+			drawRune(A, i + n, x - 4, y - 7, n == 1 and P.main or P.alt)
 			local b = (i + 1) / ring.count * math.pi * 2
 			local edge = ring.r + 18
 			A.line(150 + math.cos(a) * edge, 150 + math.sin(a) * edge,
-				150 + math.cos(b) * edge, 150 + math.sin(b) * edge, 1, NO_IRON, 0.3)
+				150 + math.cos(b) * edge, 150 + math.sin(b) * edge, 1, P.alt, 0.3)
 		end
 		A.root.GroupTransparency = 0.45
 		table.insert(fxItems, { kind = "spin", lbl = A.root, speed = ring.speed })
 	end
-
-	-- glowing crystal in the middle
-	local crystal = textLabel({
-		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(540, 250), Size = UDim2.fromOffset(120, 120),
-		Text = CRYSTAL, TextSize = 14, TextColor3 = NO_BRONZE, TextTransparency = 0.3,
-	})
-	table.insert(fxItems, { kind = "glow", lbl = crystal, base = 0.3, phase = 0 })
-
-	-- the border symbols drifting upward
-	for _ = 1, 40 do
-		local lbl = textLabel({
-			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("{}=-/*"),
-			TextSize = math.random(11, 16), TextColor3 = math.random() < 0.5 and NO_BRONZE or NO_IRON,
-		})
-		table.insert(fxItems, {
-			kind = "ember", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
-			speed = math.random(10, 30), phase = math.random() * 6.28, rate = 1 + math.random(),
-		})
-	end
-
-	table.insert(fxItems, { kind = "static", lbl = FXExtra.arcaneBorder(Main, 720, 480, "~ ARCANE ~", "-=* RUNEBOUND *=-") })
 end
 
 -- rune frame with gem corners, reusable on any window (pw/ph = window size)
-function FXExtra.arcaneBorder(parent, pw, ph, topText, botText)
+local function runeBorder(P, parent, pw, ph, topText, botText, topPat, botPat)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
-	local A = newArt(-pad, -pad, W, H, NO_BRONZE)
+	local A = newArt(-pad, -pad, W, H, P.main)
 	A.root.Parent = parent
 	local box, line = A.box, A.line
 
-	box(W / 2, 13, W, 26, 0, NO_OAK, 0.02)
-	box(W / 2, H - 13, W, 26, 0, NO_OAK, 0.02)
-	box(13, H / 2, 26, H, 0, NO_OAK, 0.02)
-	box(W - 13, H / 2, 26, H, 0, NO_OAK, 0.02)
+	box(W / 2, 13, W, 26, 0, P.dark, 0.02)
+	box(W / 2, H - 13, W, 26, 0, P.dark, 0.02)
+	box(13, H / 2, 26, H, 0, P.dark, 0.02)
+	box(W - 13, H / 2, 26, H, 0, P.dark, 0.02)
 
 	local function rect(m, th, color, tr)
 		line(m, m, W - m, m, th, color, tr)
@@ -1787,35 +1806,120 @@ function FXExtra.arcaneBorder(parent, pw, ph, topText, botText)
 		line(W - m, H - m, m, H - m, th, color, tr)
 		line(m, H - m, m, m, th, color, tr)
 	end
-	rect(4, 2, NO_IRON, 0.2)
-	rect(22, 1, NO_BRONZE, 0.1)
-	rect(30, 1, NO_BRONZE, 0.55)
+	rect(4, 2, P.alt, 0.2)
+	rect(22, 1, P.main, 0.1)
+	rect(30, 1, P.main, 0.55)
 
 	local function row(text, y)
 		new("TextLabel", {
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(W / 2, y), Size = UDim2.fromOffset(W - 60, 20),
 			BackgroundTransparency = 1, Text = text, Font = Enum.Font.Code, TextSize = 13,
-			TextColor3 = NO_BRONZE, ZIndex = 46, Parent = A.root,
+			TextColor3 = P.main, ZIndex = 46, Parent = A.root,
 		})
 	end
 	local nH = math.floor((W - 60) / 9)
-	row(odRow(topText or "", nH, "}{=}{-"), 13)
-	row(odRow(botText or "", nH, "/\\/\\=-"), H - 13)
+	row(odRow(topText or "", nH, topPat), 13)
+	row(odRow(botText or "", nH, botPat), H - 13)
 
 	local i = 0
 	for y = 48, H - 62, 30 do
 		i += 1
-		drawRune(A, i, 9, y, NO_BRONZE)
-		drawRune(A, i + 3, W - 17, y, NO_BRONZE)
+		drawRune(A, i, 9, y, P.main)
+		drawRune(A, i + 3, W - 17, y, P.main)
 	end
 
 	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
-		gem(A, c[1], c[2], 24)
+		gem(A, c[1], c[2], 24, P)
 	end
-	gem(A, 90, H - 14, 30) -- where Olden Days has its wax seal
+	gem(A, 90, H - 14, 30, P)
 	return A.root
 end
-end -- arcane
+
+function FXExtra.frostBorder(parent, pw, ph, topText, botText)
+	return runeBorder(FROST, parent, pw, ph, topText, botText, "-*-.", "^v^-")
+end
+
+function FXExtra.vampireBorder(parent, pw, ph, topText, botText)
+	local root = runeBorder(VAMP, parent, pw, ph, topText, botText, "-+-=", "vVv-")
+	-- fangs under the top edge
+	for x = 60, pw - 10, 46 do
+		new("TextLabel", {
+			Position = UDim2.fromOffset(x, 22), Size = UDim2.fromOffset(20, 14), BackgroundTransparency = 1,
+			Text = "V V", Font = Enum.Font.Code, TextSize = 11, TextColor3 = VAMP.pale, ZIndex = 46, Parent = root,
+		})
+	end
+	return root
+end
+
+function FXExtra.frost(fxItems, FX)
+	-- northern lights
+	for i = 1, 14 do
+		local beam = new("Frame", {
+			Position = UDim2.fromOffset((i - 1) * 52, 0), Size = UDim2.fromOffset(34, 150 + (i * 47) % 110),
+			BackgroundColor3 = i % 3 == 0 and FROST.main or FROST.alt, BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}, { new("UIGradient", { Rotation = 90, Transparency = NumberSequence.new(0.72, 1) }) })
+		table.insert(fxItems, { kind = "static", lbl = beam })
+	end
+	runeRings(fxItems, FX, FROST, 390, 100)
+	local flake = label(FX, {
+		Position = UDim2.fromOffset(540, 250), Size = UDim2.fromOffset(120, 120), TextSize = 16, TextColor3 = FROST.pale,
+		Text = "\\  |  /\n \\ | / \n--<*>--\n / | \\ \n/  |  \\",
+	})
+	table.insert(fxItems, { kind = "glow", lbl = flake, base = 0.3, phase = 0 })
+	for _ = 1, 50 do
+		local lbl = label(FX, {
+			Size = UDim2.fromOffset(14, 14), Text = rndc("*+."), TextSize = math.random(10, 17),
+			TextColor3 = math.random() < 0.7 and FROST.pale or FROST.main,
+		})
+		table.insert(fxItems, {
+			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(14, 40), phase = math.random() * 6.28,
+		})
+	end
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.frostBorder(Main, 720, 480, "~ FROSTBOUND ~", "-=* NIFLHEIM *=-") })
+end
+
+function FXExtra.vampire(fxItems, FX)
+	-- blood moon with a halo
+	for _, m in ipairs({ { 170, 0.85 }, { 138, 0.72 }, { 108, 0.3 } }) do
+		local disc = new("Frame", {
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(540, 150), Size = UDim2.fromOffset(m[1], m[1]),
+			BackgroundColor3 = VAMP.main, BackgroundTransparency = m[2], BorderSizePixel = 0, ZIndex = 30, Parent = FX,
+		}, { new("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
+		table.insert(fxItems, { kind = "static", lbl = disc })
+	end
+	runeRings(fxItems, FX, VAMP, 390, 0)
+	local castle = label(FX, {
+		AnchorPoint = Vector2.new(1, 1), Position = UDim2.fromOffset(712, 478), Size = UDim2.fromOffset(240, 150),
+		TextSize = 14, TextColor3 = VAMP.alt, TextTransparency = 0.25, TextYAlignment = Enum.TextYAlignment.Bottom,
+		Text = table.concat({
+			"        /\\         ",
+			" /\\    |  |    /\\  ",
+			"|  |   |[]|   |  | ",
+			"|[]|_n_|  |_n_|[]| ",
+			"|   _    __    _  |",
+			"|  |_|  /  \\  |_| |",
+			"|_______|  |______|",
+		}, "\n"),
+	})
+	table.insert(fxItems, { kind = "static", lbl = castle })
+	for _ = 1, 9 do
+		local lbl = label(FX, { Size = UDim2.fromOffset(44, 16), Text = "^v^", TextSize = math.random(12, 20), TextColor3 = VAMP.main })
+		table.insert(fxItems, {
+			kind = "bat", lbl = lbl, x = math.random(0, 720), y = math.random(30, 260),
+			speed = math.random(30, 75), phase = math.random() * 6.28,
+		})
+	end
+	for _ = 1, 18 do
+		local lbl = new("Frame", {
+			Size = UDim2.fromOffset(3, math.random(8, 16)), BackgroundColor3 = VAMP.main, BorderSizePixel = 0,
+			ZIndex = 30, Parent = FX,
+		}, { new("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+		table.insert(fxItems, { kind = "drip", lbl = lbl, x = math.random(0, 716), y = math.random(-300, 470), speed = math.random(30, 90) })
+	end
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.vampireBorder(Main, 720, 480, "~ VAMPIRE ~", "-=* BLOOD MOON *=-") })
+end
+end -- rune themes
 end -- extra theme art
 
 ----------------------------------------------------------------------
@@ -1922,7 +2026,7 @@ local function buildSakura()
 end
 
 local EXTRA_KINDS = {
-	sframe = true, spin = true, pixelcat = true, pixelcloud = true,
+	snow = true, bat = true, drip = true, sframe = true, spin = true, pixelcat = true, pixelcloud = true,
 	pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelmarq = true,
 	pine = true, glow = true, lava = true,
 	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
@@ -1941,8 +2045,10 @@ function setThemeFX(name)
 		FXExtra.eclipse(fxItems, FX)
 	elseif name == "Pixel" then
 		FXExtra.pixel(fxItems, FX)
-	elseif name == "Arcane" then
-		FXExtra.arcane(fxItems, FX)
+	elseif name == "Frostbound" then
+		FXExtra.frost(fxItems, FX)
+	elseif name == "Vampire" then
+		FXExtra.vampire(fxItems, FX)
 	else
 		return
 	end
@@ -2060,8 +2166,10 @@ end
 ----------------------------------------------------------------------
 local function resolveTheme(arg)
 	local l = arg:lower()
-	if l:find("arcane") or l:find("magic") or l:find("rune") then
-		return "Arcane"
+	if l:find("vamp") or l:find("blood") then
+		return "Vampire"
+	elseif l:find("frost") or l:find("ice") or l:find("rune") then
+		return "Frostbound"
 	elseif l:find("eclipse") or l:find("lunar") or l:find("moon") then
 		return "Eclipse"
 	elseif l:find("pixel") or l:find("cat") then
@@ -2500,7 +2608,8 @@ local CMD_LIST = {
 	{ h = "SECRET" },
 	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
 	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, moon, utility pole with power lines, a bird on the wire, flickering lamp, a cat swinging its tail, marquee-light frame). Also: pixel, cat" },
-	{ ">_Theme=Arcane", "secret theme (turning rune circles, a glowing crystal, drifting symbols, rune border). Also: magic, rune" },
+	{ ">_Theme=Frostbound", "secret theme (northern lights, snowfall, turning rune circles, ice rune border). Also: frost, ice, rune" },
+	{ ">_Theme=Vampire", "secret theme (blood moon, bats, castle, dripping blood, red rune circles and border). Also: vamp, blood" },
 	{ ">_Theme=Eclipse", "secret theme (midnight + corona, aged chart frame). Also: lunar, moon" },
 	{ ">_ImportBackup=True", "startup password only" },
 	{ ">_ConsolePermission=True", "startup password only" },
@@ -2513,6 +2622,8 @@ local CMD_LIST = {
 	{ "E / H / M / N / J", "aimbot / ESP / freecam / noclip / weapon hijack (rebind with >_Keybind=<command> <key> or in the settings tab). Right mouse = aim. Enter = show / hide the UI. Up / Down in the box = command history. Windows are moved by dragging the small minimap box on their title bar" },
 	{ "chat", "every command also works in the Roblox chat when it starts with >_" },
 	{ tiny = true, ">_root@owner:~$ consoletheme", "reveals the secret themes in the THEMES tab and unlocks the theme commands" },
+	{ h = "MUSIC" },
+	{ "Console@Owner:MusicPlayer=True / False", "SECRET COMMAND: adds (or removes) the Music Player tab after the themes tab" },
 }
 
 local CmdUI, CmdUIOpen, CmdFrame
@@ -2535,7 +2646,8 @@ do
 		["Eclipse"] = ecRoot,
 		["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* HANAMI *=-")),
 		["Pixel"] = pxRoot,
-		["Arcane"] = FXExtra.arcaneBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* RUNEBOUND *=-"),
+		["Frostbound"] = FXExtra.frostBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* NIFLHEIM *=-"),
+			["Vampire"] = FXExtra.vampireBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* BLOOD MOON *=-"),
 	}
 	cmdBorders["Olden Days"].Visible = false
 	CmdBorderHook = function(name)
@@ -2690,6 +2802,14 @@ do
 	}, { new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }) })
 	bind(list, "ScrollBarImageColor3", "Accent")
 
+	local MusicTab = tabBtn("music player", 330, 100)
+	local MusicClose = tabBtn("x", 434, 20)
+	MusicTab.Visible, MusicClose.Visible = false, false
+	local MusicPage = new("Frame", {
+		Name = "MusicPage", Position = UDim2.fromOffset(12, 58), Size = UDim2.fromOffset(696, 370),
+		BackgroundTransparency = 1, Visible = false, ZIndex = 35, Parent = Main,
+	})
+
 	local current = "terminal"
 	local function paint(b, active)
 		b.BackgroundColor3 = active and Theme.Accent or Theme.Elem
@@ -2701,12 +2821,15 @@ do
 		paint(ThemeTab, current == "themes")
 		paint(SetClose, false)
 		paint(ThemeClose, false)
+		paint(MusicTab, current == "music")
+		paint(MusicClose, false)
 	end
 	local function showTab(name)
 		current = name
 		Log.Visible = (name == "terminal")
 		Page.Visible = (name == "settings")
 		ThemePage.Visible = (name == "themes")
+		MusicPage.Visible = (name == "music")
 		TabRefresh()
 	end
 	TermTab.Activated:Connect(function()
@@ -2954,6 +3077,17 @@ do
 	keyRow("Aim hold key", function() return AIM_HOLD end, function(v) AIM_HOLD = v end, "aim")
 	keyRow("Aimbot key", function() return AIMBOT_KEY end, function(v) AIMBOT_KEY = v end)
 
+	-- MOVEMENT (left column) --------------------------------------------
+	section("MOVEMENT", ColL)
+	toggleRow("Flight", function() return Flight.On end, function(v) Flight.set(v) end)
+	sliderRow("Flight speed", 10, Flight.Max, 10, function() return Flight.Speed end, function(v) Flight.Speed = v end,
+		function(v) return v .. " st/s" end)
+	keyRow("Flight key", function() return Flight.Key end, function(v) Flight.Key = v end, "key")
+	toggleRow("Speed", function() return Speed.On end, function(v) Speed.set(v) end)
+	sliderRow("Walk speed", 16, Speed.Max, 2, function() return Speed.Speed end, function(v) Speed.Speed = v end,
+		function(v) return tostring(v) end)
+	keyRow("Speed key", function() return Speed.Key end, function(v) Speed.Key = v end)
+
 	-- ESP (right column) --------------------------------------------------
 	section("ESP", ColR)
 	toggleRow("ESP", function() return ESPOpt.On end, function(v) setESP(v) end)
@@ -2994,6 +3128,160 @@ do
 		end
 	end)
 	keyRow("UI toggle key", function() return TOGGLE_KEY end, function(v) TOGGLE_KEY = v end, "key")
+
+	-- MUSIC PLAYER tab (Console@Owner:MusicPlayer=True)
+	local function buildMusic()
+		local sound = new("Sound", { Name = "TerminalMusic", Volume = 0.5, Parent = Gui })
+		local index, paused, rows = 0, false, {}
+
+		local function text(props)
+			local key = props.key
+			props.key = nil
+			local base = { BackgroundTransparency = 1, Font = Enum.Font.Code, TextSize = 12, ZIndex = 36,
+				TextXAlignment = Enum.TextXAlignment.Left, Parent = MusicPage }
+			for k, v in pairs(props) do base[k] = v end
+			local l = new("TextLabel", base)
+			bind(l, "TextColor3", key or "Text")
+			return l
+		end
+		local function button(label, x, y, w, fn, parent)
+			local b = new("TextButton", {
+				Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 24), Text = label, Font = Enum.Font.Code,
+				TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 37, Parent = parent or MusicPage,
+			}, { stroke("Stroke") })
+			bind(b, "BackgroundColor3", "Elem")
+			bind(b, "TextColor3", "Accent")
+			b.Activated:Connect(fn)
+			return b
+		end
+		local function box(hint, x, y, w)
+			local t = new("TextBox", {
+				Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, 24), Text = "", PlaceholderText = hint,
+				ClearTextOnFocus = false, Font = Enum.Font.Code, TextSize = 12, BorderSizePixel = 0, ZIndex = 37, Parent = MusicPage,
+			}, { stroke("Stroke") })
+			bind(t, "BackgroundColor3", "Elem")
+			bind(t, "TextColor3", "Text")
+			bind(t, "PlaceholderColor3", "Sub")
+			return t
+		end
+
+		local now = text({ Size = UDim2.fromOffset(560, 20), Text = "nothing playing", TextSize = 14, key = "Accent" })
+		local clock = text({ Position = UDim2.fromOffset(590, 0), Size = UDim2.fromOffset(100, 20), Text = "0:00 / 0:00",
+			TextXAlignment = Enum.TextXAlignment.Right, key = "Sub" })
+
+		local list = new("ScrollingFrame", {
+			Position = UDim2.fromOffset(0, 100), Size = UDim2.new(1, 0, 1, -100), BackgroundTransparency = 1,
+			BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			ZIndex = 35, Parent = MusicPage,
+		}, { new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }) })
+		bind(list, "ScrollBarImageColor3", "Accent")
+
+		local function mark()
+			for i, b in ipairs(rows) do
+				b.Text = (i == index and "  [>] " or "  [ ] ") .. SONGS[i].name
+			end
+		end
+		local function play(i)
+			if #SONGS == 0 then
+				now.Text = "no songs yet: paste an audio ID below and press ADD"
+				return
+			end
+			index = (i - 1) % #SONGS + 1
+			paused = false
+			sound:Stop()
+			sound.SoundId = "rbxassetid://" .. SONGS[index].id
+			sound.TimePosition = 0
+			sound:Play()
+			local wanted = sound.SoundId
+			now.Text = "playing: " .. SONGS[index].name
+			mark()
+			task.delay(6, function()
+				if sound.Parent and sound.SoundId == wanted and not sound.IsLoaded then
+					now.Text = "could not load that ID (private or removed audio?)"
+				end
+			end)
+		end
+		local function addRow(i)
+			local b = button("", 0, 0, 690, function() play(i) end, list)
+			b.LayoutOrder, b.TextXAlignment = i, Enum.TextXAlignment.Left
+			rows[i] = b
+		end
+
+		button("<<", 0, 28, 50, function() play(index - 1) end)
+		button("play / pause", 56, 28, 110, function()
+			if sound.IsPlaying then
+				sound:Pause()
+				paused = true
+			elseif paused then
+				sound:Resume()
+				paused = false
+			else
+				play(math.max(index, 1))
+			end
+		end)
+		button("stop", 172, 28, 60, function()
+			sound:Stop()
+			paused = false
+		end)
+		button(">>", 238, 28, 50, function() play(index + 1) end)
+		local loopBtn
+		loopBtn = button("loop: off", 294, 28, 90, function()
+			sound.Looped = not sound.Looped
+			loopBtn.Text = sound.Looped and "loop: on" or "loop: off"
+		end)
+		local vol = text({ Position = UDim2.fromOffset(470, 28), Size = UDim2.fromOffset(100, 24), Text = "volume 50%",
+			TextXAlignment = Enum.TextXAlignment.Center })
+		local function volume(d)
+			sound.Volume = math.clamp(math.floor((sound.Volume + d) * 10 + 0.5) / 10, 0, 1)
+			vol.Text = "volume " .. math.floor(sound.Volume * 100 + 0.5) .. "%"
+		end
+		button("-", 438, 28, 28, function() volume(-0.1) end)
+		button("+", 574, 28, 28, function() volume(0.1) end)
+
+		local idBox = box("audio ID", 0, 64, 170)
+		local nameBox = box("song name (optional)", 176, 64, 360)
+		button("ADD + PLAY", 542, 64, 110, function()
+			local id = idBox.Text:match("%d+")
+			if not id then
+				now.Text = "type a number (the Roblox audio ID) first"
+				return
+			end
+			local name = trim(nameBox.Text)
+			table.insert(SONGS, { name = name ~= "" and name or ("track " .. id), id = id })
+			addRow(#SONGS)
+			idBox.Text, nameBox.Text = "", ""
+			play(#SONGS)
+		end)
+
+		for i = 1, #SONGS do addRow(i) end
+		mark()
+		if #SONGS == 0 then
+			now.Text = "no songs yet: paste an audio ID below and press ADD"
+		end
+
+		Session.track(sound.Ended, function() play(index + 1) end)
+		local function fmt(x)
+			return string.format("%d:%02d", math.floor(x / 60), math.floor(x % 60))
+		end
+		Session.track(RunService.Heartbeat, function()
+			if MusicPage.Visible then
+				clock.Text = fmt(sound.TimePosition) .. " / " .. fmt(sound.TimeLength)
+			end
+		end)
+
+		State.MusicUI = function(v)
+			if v == nil then v = not MusicTab.Visible end
+			MusicTab.Visible, MusicClose.Visible = v, v
+			showTab(v and "music" or "terminal")
+			if not v then
+				sound:Stop()
+				paused = false
+			end
+		end
+		MusicTab.Activated:Connect(function() showTab("music") end)
+		MusicClose.Activated:Connect(function() State.MusicUI(false) end)
+	end
+	buildMusic()
 
 	RefreshSettings = function()
 		for _, f in ipairs(refreshers) do
@@ -3687,7 +3975,8 @@ do
 			["Eclipse"] = FXExtra.eclipseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* TOTALITY *=-"),
 			["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, PW, PH, "~ COMBAT ~", "-=* HANAMI *=-")),
 			["Pixel"] = pxRoot,
-			["Arcane"] = FXExtra.arcaneBorder(Frame, PW, PH, "~ COMBAT ~", "-=* RUNEBOUND *=-"),
+			["Frostbound"] = FXExtra.frostBorder(Frame, PW, PH, "~ COMBAT ~", "-=* NIFLHEIM *=-"),
+			["Vampire"] = FXExtra.vampireBorder(Frame, PW, PH, "~ COMBAT ~", "-=* BLOOD MOON *=-"),
 		}
 		anim = { ["Pixel"] = pxItem }
 	end
@@ -4129,6 +4418,21 @@ local function runCommand(raw)
 	if given == normalizeCode(CONSOLE_CODE) then
 		CmdUI(true)
 		return addLine("{A}[ OK ]{/} command list")
+	end
+
+	-- secret music tab (the >_ prefix is optional here, needed in chat)
+	local music = given:gsub("^>_", ""):match("^console@owner:musicplayer=(%a+)$")
+	if music == "true" or music == "false" then
+		local open = music == "true"
+		if open then
+			if UIHidden then
+				showAll()
+			elseif not Main.Visible then
+				setMenu(true)
+			end
+		end
+		State.MusicUI(open)
+		return addLine("{A}[ OK ]{/} music player: " .. (open and "open" or "closed"))
 	end
 
 	local cmd = raw
