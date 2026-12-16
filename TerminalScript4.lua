@@ -1,5 +1,5 @@
 local PREFIX = ">_"
--- Session holds what >_Reload=True needs. Put the raw link to this script between the quotes.
+-- Session holds what /Reload needs. Put the raw link to this script between the quotes.
 local Session = { URL = "https://raw.githubusercontent.com/JesterTC/Roblox-Script/refs/heads/main/TerminalScript3.lua", conns = {} }
 function Session.track(signal, fn)
 	local c = signal:Connect(fn)
@@ -24,6 +24,8 @@ local KEYBINDS = {
 	ESP     = Enum.KeyCode.H,
 	Freecam = Enum.KeyCode.M,
 	Noclip  = Enum.KeyCode.N,
+	Flight  = Enum.KeyCode.LeftBracket, -- the [ key
+	Speed   = Enum.KeyCode.X,
 	Hijack  = Enum.KeyCode.J, -- WeaponHijack (owner / admin)
 	AimHold = Enum.UserInputType.MouseButton2,
 }
@@ -31,9 +33,9 @@ local KEYBINDS = {
 local KeyUtil = {
 	defaults = {
 		UI = Enum.KeyCode.Return, Aimbot = Enum.KeyCode.E, ESP = Enum.KeyCode.H, Freecam = Enum.KeyCode.M,
-		Noclip = Enum.KeyCode.N, Hijack = Enum.KeyCode.J, AimHold = Enum.UserInputType.MouseButton2,
+		Noclip = Enum.KeyCode.N, Hijack = Enum.KeyCode.J, Flight = Enum.KeyCode.LeftBracket, Speed = Enum.KeyCode.X, AimHold = Enum.UserInputType.MouseButton2,
 	},
-	letterOnly = { Aimbot = true, ESP = true, Freecam = true, Noclip = true, Hijack = true },
+	letterOnly = { Aimbot = true, ESP = true, Freecam = true, Noclip = true, Hijack = true, Speed = true },
 	reserved = { W = true, A = true, S = true, D = true },
 }
 function KeyUtil.isMouseAim(v)
@@ -2166,6 +2168,8 @@ local setFreecam
 local NOCLIP_KEY = KeyUtil.make("Noclip")
 local Noclip = { On = false, Full = false }
 local setNoclip
+local Flight = { On = false, Speed = 60, Max = 1000, Key = KeyUtil.make("Flight") }
+local Speed = { On = false, Speed = 50, Max = 500, Key = KeyUtil.make("Speed") }
 local HIJACK_KEY = KeyUtil.make("Hijack")
 local Hijack = { On = false, AutoFire = true, AutoReload = true, NoRecoil = true, Rate = 0.03 }
 local setHijack
@@ -2498,7 +2502,8 @@ local function help()
 		"{A}>_Aimbot=True{/} (key E)  {A}>_ESP=True{/} (key H)  {A}>_AimHold=True/False{/}",
 		"{A}>_Freecam=True{/} (key M)  {A}>_Noclip=True{/} (key N)  {A}>_Keybind=<command> <key>{/}",
 		"{A}>_CombatPanel=True{/}  hack buttons + TP list (close it with its X)",
-		"{A}>_TeleportLoop=<name>{/} (False to stop)  {A}>_Reload=True{/}",
+		"{A}>_TeleportLoop=<name>{/} (False to stop)  {A}/Reload{/}",
+		"{A}>_Flight=True{/} or {A}>_Fly=100{/} (key [)  {A}>_Speed=True{/} or {A}>_Speed=100{/} (key X)",
 		"{A}>_WeaponHijack=True{/} (key J)  auto reload, auto fire (hold LMB), zero recoil, fast fire (owner / admin)",
 		"{A}>_FX=True/False{/}  {A}>_Clear{/}  {A}>_Hide{/}  {A}>_Show{/}",
 	}) do
@@ -2516,7 +2521,9 @@ local CMD_LIST = {
 	{ ">_Help", "short help in the terminal log" },
 	{ ">_Hide", "hides ALL windows (terminal, command list). Aliases: >_Exit, >_Close" },
 	{ ">_Show", "brings the windows back. Alias: >_Open. The UI key (Enter by default) does the same" },
-	{ ">_Reload=True", "downloads the script again from Session.URL (top of the file) and restarts it" },
+	{ ">_Flight=True / False / <speed>", "fly toward the camera with WASD, Space / Ctrl = up / down. Max speed 1000. Key [. Alias: >_Fly" },
+	{ ">_Speed=True / False / <speed>", "faster walking. Max speed 500. Key X" },
+	{ "/Reload", "downloads the script again from Session.URL (top of the file) and restarts it" },
 	{ ">_TeleportLoop=(Username)", "keeps teleporting you to that player. >_TeleportLoop=False (or STOP in the combat panel) ends it" },
 	{ ">_Menu", "show / hide the terminal window only (leaves the [ TERMINAL ] button)" },
 	{ ">_Clear", "wipe the terminal log. Alias: >_Cls" },
@@ -3247,6 +3254,80 @@ do
 end
 
 ----------------------------------------------------------------------
+-- FLIGHT (>_Flight=True / >_Fly=100, key [) and SPEED (>_Speed=True / >_Speed=100, key X)
+----------------------------------------------------------------------
+do
+	local mover, gyro
+	local normal = setmetatable({}, { __mode = "k" }) -- humanoid -> WalkSpeed before the hack
+
+	local function humanoid()
+		return LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+	end
+	local function removeMovers()
+		if mover then mover:Destroy() end
+		if gyro then gyro:Destroy() end
+		mover, gyro = nil, nil
+		local hum = humanoid()
+		if hum then hum.PlatformStand = false end
+	end
+	local function report(label, obj)
+		local text = obj.On and ("on, speed " .. obj.Speed) or "off"
+		RefreshSettings()
+		addLine("{A}[ OK ]{/} " .. label:lower() .. ": " .. text .. "  {S}(key " .. (obj.Key == Enum.KeyCode.LeftBracket and "[" or obj.Key.Name) .. "){/}")
+		Notify(label, text, 2)
+	end
+
+	function Flight.set(v)
+		if v == nil then v = not Flight.On end
+		Flight.On = v
+		if not v then removeMovers() end
+		report("Flight", Flight)
+	end
+
+	function Speed.set(v)
+		if v == nil then v = not Speed.On end
+		Speed.On = v
+		if not v then
+			for hum, ws in pairs(normal) do
+				hum.WalkSpeed = ws
+			end
+			table.clear(normal)
+		end
+		report("Speed", Speed)
+	end
+
+	Session.track(RunService.Heartbeat, function()
+		local hum = humanoid()
+		if not hum then return end
+		if Speed.On then
+			normal[hum] = normal[hum] or hum.WalkSpeed
+			hum.WalkSpeed = Speed.Speed
+		end
+		local root = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+		local cam = Workspace.CurrentCamera
+		if not (Flight.On and root and cam) then return end
+		if not mover or mover.Parent ~= root then -- first frame, or after a respawn
+			removeMovers()
+			mover = new("BodyVelocity", { MaxForce = Vector3.one * 1e9, Parent = root })
+			gyro = new("BodyGyro", { MaxTorque = Vector3.one * 1e9, P = 1e4, D = 500, Parent = root })
+		end
+		hum.PlatformStand = true
+		local dir = Vector3.zero
+		if not UIS:GetFocusedTextBox() and not Freecam.On then
+			local look = cam.CFrame
+			if UIS:IsKeyDown(Enum.KeyCode.W) then dir += look.LookVector end
+			if UIS:IsKeyDown(Enum.KeyCode.S) then dir -= look.LookVector end
+			if UIS:IsKeyDown(Enum.KeyCode.D) then dir += look.RightVector end
+			if UIS:IsKeyDown(Enum.KeyCode.A) then dir -= look.RightVector end
+			if UIS:IsKeyDown(Enum.KeyCode.Space) then dir += Vector3.yAxis end
+			if UIS:IsKeyDown(Enum.KeyCode.LeftControl) then dir -= Vector3.yAxis end
+		end
+		mover.Velocity = dir.Magnitude > 0 and dir.Unit * Flight.Speed or Vector3.zero
+		gyro.CFrame = cam.CFrame
+	end)
+end
+
+----------------------------------------------------------------------
 -- WEAPON HIJACK (>_WeaponHijack=True) - OWNER / ADMIN tool for your own game.
 -- Client-side: patches the equipped gun's settings (attributes + any settings ModuleScript inside the tool),
 -- keeps the ammo full, forces full-auto while LMB is held and fires faster than the gun's own delay.
@@ -3563,12 +3644,15 @@ local Binds = {
 	freecam = { kind = "letter", get = function() return FREECAM_KEY end, set = function(k) FREECAM_KEY = k end },
 	noclip = { kind = "letter", get = function() return NOCLIP_KEY end, set = function(k) NOCLIP_KEY = k end },
 	hijack = { kind = "letter", get = function() return HIJACK_KEY end, set = function(k) HIJACK_KEY = k end },
+	flight = { kind = "key", get = function() return Flight.Key end, set = function(k) Flight.Key = k end },
+	speed = { kind = "letter", get = function() return Speed.Key end, set = function(k) Speed.Key = k end },
 	ui = { kind = "key", get = function() return TOGGLE_KEY end, set = function(k) TOGGLE_KEY = k end },
 	aimhold = { kind = "aim", get = function() return AIM_HOLD end, set = function(k) AIM_HOLD = k end },
 }
-local BindOrder = { "aimbot", "esp", "freecam", "noclip", "hijack", "ui", "aimhold" }
-local BindAlias = { menu = "ui", toggle = "ui", hold = "aimhold", aimkey = "aimhold", fc = "freecam", nc = "noclip", weaponhijack = "hijack", wh = "hijack", gun = "hijack" }
+local BindOrder = { "aimbot", "esp", "freecam", "noclip", "flight", "speed", "hijack", "ui", "aimhold" }
+local BindAlias = { fly = "flight", menu = "ui", toggle = "ui", hold = "aimhold", aimkey = "aimhold", fc = "freecam", nc = "noclip", weaponhijack = "hijack", wh = "hijack", gun = "hijack" }
 local KeyAlias = {
+	["["] = Enum.KeyCode.LeftBracket,
 	rmb = Enum.UserInputType.MouseButton2, rightmouse = Enum.UserInputType.MouseButton2, mouse2 = Enum.UserInputType.MouseButton2,
 	lmb = Enum.UserInputType.MouseButton1, leftmouse = Enum.UserInputType.MouseButton1, mouse1 = Enum.UserInputType.MouseButton1,
 	mmb = Enum.UserInputType.MouseButton3, mouse3 = Enum.UserInputType.MouseButton3,
@@ -3630,7 +3714,7 @@ end
 ----------------------------------------------------------------------
 local CombatUI, CombatUIOpen
 do
-	local PW, PH = 340, 510
+	local PW, PH = 340, 574
 	local Frame = new("Frame", {
 		Name = "CombatPanel", Size = UDim2.fromOffset(PW, PH), AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(0, 215, 0.5, 0), BorderSizePixel = 0, Active = true, Visible = false,
@@ -3706,6 +3790,8 @@ do
 		{ "ESP", function() return ESPOpt.On end, function(v) setESP(v) end },
 		{ "Freecam", function() return Freecam.On end, function(v) setFreecam(v) end },
 		{ "Noclip", function() return Noclip.On end, function(v) setNoclip(v) end },
+		{ "Flight", function() return Flight.On end, function(v) Flight.set(v) end },
+		{ "Speed", function() return Speed.On end, function(v) Speed.set(v) end },
 		{ "Weapon Hijack", function() return Hijack.On end, function(v) setHijack(v) end },
 	}
 	local hackBtns = {}
@@ -3740,9 +3826,9 @@ do
 	end
 
 	-- teleport list ----------------------------------------------------
-	sectionLabel("TELEPORT  (type a name, press ENTER)", 226)
+	sectionLabel("TELEPORT  (type a name, press ENTER)", 290)
 	local tpBox = new("TextBox", {
-		Position = UDim2.fromOffset(10, 246), Size = UDim2.new(1, -66, 0, 24), Text = "",
+		Position = UDim2.fromOffset(10, 310), Size = UDim2.new(1, -66, 0, 24), Text = "",
 		PlaceholderText = "player name, ENTER to teleport", ClearTextOnFocus = false, Font = Enum.Font.Code,
 		TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
 	}, { stroke("StrokeOn"), new("UIPadding", { PaddingLeft = UDim.new(0, 6) }) })
@@ -3750,13 +3836,13 @@ do
 	bind(tpBox, "TextColor3", "Text")
 	bind(tpBox, "PlaceholderColor3", "Sub")
 	local goBtn = new("TextButton", {
-		Position = UDim2.new(1, -52, 0, 246), Size = UDim2.fromOffset(42, 24), Text = "GO", Font = Enum.Font.Code,
+		Position = UDim2.new(1, -52, 0, 310), Size = UDim2.fromOffset(42, 24), Text = "GO", Font = Enum.Font.Code,
 		TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
 	}, { stroke("StrokeOn") })
 	bind(goBtn, "BackgroundColor3", "Accent")
 	bind(goBtn, "TextColor3", "AccentText")
 	local list = new("ScrollingFrame", {
-		Position = UDim2.fromOffset(10, 336), Size = UDim2.new(1, -20, 1, -346), BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(10, 400), Size = UDim2.new(1, -20, 1, -410), BackgroundTransparency = 1,
 		BorderSizePixel = 0, ScrollBarThickness = 3, CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 10, Parent = Frame,
 	}, { new("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }) })
@@ -3881,9 +3967,9 @@ do
 	goBtn.Activated:Connect(goTP)
 
 	-- loop teleport ----------------------------------------------------
-	sectionLabel("LOOP TELEPORT", 278)
+	sectionLabel("LOOP TELEPORT", 342)
 	local loopBox = new("TextBox", {
-		Position = UDim2.fromOffset(10, 298), Size = UDim2.new(1, -86, 0, 24), Text = "",
+		Position = UDim2.fromOffset(10, 362), Size = UDim2.new(1, -86, 0, 24), Text = "",
 		PlaceholderText = "username to loop", ClearTextOnFocus = false, Font = Enum.Font.Code,
 		TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
 	}, { stroke("StrokeOn"), new("UIPadding", { PaddingLeft = UDim.new(0, 6) }) })
@@ -3891,7 +3977,7 @@ do
 	bind(loopBox, "TextColor3", "Text")
 	bind(loopBox, "PlaceholderColor3", "Sub")
 	local loopBtn = new("TextButton", {
-		Position = UDim2.new(1, -72, 0, 298), Size = UDim2.fromOffset(62, 24), Text = "LOOP", Font = Enum.Font.Code,
+		Position = UDim2.new(1, -72, 0, 362), Size = UDim2.fromOffset(62, 24), Text = "LOOP", Font = Enum.Font.Code,
 		TextSize = 12, AutoButtonColor = false, BorderSizePixel = 0, ZIndex = 11, Parent = Frame,
 	}, { stroke("StrokeOn") })
 	bind(loopBtn, "BackgroundColor3", "Accent")
@@ -4039,7 +4125,7 @@ function Session.reload()
 	if State.stopTeleportLoop then
 		State.stopTeleportLoop()
 	end
-	for _, h in ipairs({ { Aim, setAimbot }, { ESPOpt, setESP }, { Freecam, setFreecam }, { Noclip, setNoclip }, { Hijack, setHijack } }) do
+	for _, h in ipairs({ { Flight, Flight.set }, { Speed, Speed.set }, { Aim, setAimbot }, { ESPOpt, setESP }, { Freecam, setFreecam }, { Noclip, setNoclip }, { Hijack, setHijack } }) do
 		if h[1].On then
 			pcall(h[2], false)
 		end
@@ -4073,6 +4159,9 @@ local function runCommand(raw)
 	addLine("{A}user@terminal:~${/} " .. esc(raw))
 
 	local given = normalizeCode(raw)
+	if given == "/reload" then
+		return Session.reload()
+	end
 	if given == normalizeCode(REVEAL_CODE) or given == normalizeCode(REVEAL_CODE:sub(#PREFIX + 1)) then
 		return unlockSecret()
 	end
@@ -4097,9 +4186,17 @@ local function runCommand(raw)
 	end
 	name, arg = name:lower(), trim(arg)
 
-	if name == "reload" then
-		if parseBool(arg) ~= false then
-			Session.reload()
+	if name == "flight" or name == "fly" or name == "speed" then
+		local hack = name == "speed" and Speed or Flight
+		local value = arg:gsub("[()%s]", "")
+		local n = tonumber(value)
+		if not n then
+			hack.set(parseBool(value))
+		elseif n > 0 then
+			hack.Speed = math.min(n, hack.Max)
+			hack.set(true)
+		else
+			hack.set(false)
 		end
 	elseif name == "teleportloop" or name == "tploop" then
 		State.teleportLoop((arg:gsub("[()]", "")))
@@ -4263,7 +4360,7 @@ local function handleChat(msg)
 		return
 	end
 	msg = trim(unescape(msg))
-	if msg:sub(1, #PREFIX) ~= PREFIX then
+	if msg:sub(1, #PREFIX) ~= PREFIX and msg:lower() ~= "/reload" then
 		return
 	end
 	-- several detection paths can fire for one message; run it once
@@ -4372,6 +4469,10 @@ Session.track(UIS.InputBegan, function(input, gpe)
 		setESP()
 	elseif input.KeyCode == FREECAM_KEY then
 		setFreecam()
+	elseif input.KeyCode == Flight.Key then
+		Flight.set()
+	elseif input.KeyCode == Speed.Key then
+		Speed.set()
 	elseif input.KeyCode == NOCLIP_KEY then
 		setNoclip()
 	elseif input.KeyCode == HIJACK_KEY then
@@ -4535,7 +4636,7 @@ task.spawn(function()
 	add("{A}[ OK ]{/} user: " .. esc(LocalPlayer.Name:lower()))
 	add("{A}[ OK ]{/} theme loaded: " .. esc(CurrentThemeName))
 	add("{A}[ OK ]{/} effects engine ready")
-	add("{A}[ OK ]{/} keybinds: E = aimbot, H = esp, M = freecam, N = noclip, J = weapon hijack")
+	add("{A}[ OK ]{/} keybinds: E = aimbot, H = esp, M = freecam, N = noclip, [ = flight, X = speed, J = weapon hijack")
 	add("{A}[ OK ]{/} secret themes: locked")
 	add("")
 	add("send {A}>_TerminalCommand=True{/} in chat for the full command list, {A}>_TerminalSettings=True{/} for the settings tab.", 0.1)
