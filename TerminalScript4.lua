@@ -1,6 +1,6 @@
 local PREFIX = ">_"
 -- Session holds what /Reload needs. Put the raw link to this script between the quotes.
-local Session = { URL = "https://raw.githubusercontent.com/JesterTC/Roblox-Script/refs/heads/main/TerminalScript3.lua", conns = {} }
+local Session = { URL = "https://raw.githubusercontent.com/JesterTC/Roblox-Script/refs/heads/main/TerminalScript4.lua", conns = {} }
 function Session.track(signal, fn)
 	local c = signal:Connect(fn)
 	table.insert(Session.conns, c)
