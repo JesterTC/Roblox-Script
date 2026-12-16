@@ -187,28 +187,28 @@ local Themes = {
 		},
 		preview = { Color3.fromRGB(36, 26, 70), Color3.fromRGB(255, 168, 80) },
 	},
-	["Norsemen"] = { -- cold north sea, carved oak and bronze
+	["Arcane"] = { -- violet night, cyan runes
 		colors = {
-			Bg = Color3.fromRGB(14, 20, 30), Panel = Color3.fromRGB(34, 28, 24), Elem = Color3.fromRGB(52, 40, 30),
-			Stroke = Color3.fromRGB(128, 100, 62), StrokeOn = Color3.fromRGB(226, 184, 110),
-			Text = Color3.fromRGB(236, 228, 208), Sub = Color3.fromRGB(170, 166, 156),
-			Accent = Color3.fromRGB(212, 164, 88), AccentText = Color3.fromRGB(24, 14, 6),
-			Off = Color3.fromRGB(38, 32, 28), KnobOff = Color3.fromRGB(130, 116, 96),
+			Bg = Color3.fromRGB(16, 10, 30), Panel = Color3.fromRGB(30, 20, 52), Elem = Color3.fromRGB(46, 30, 76),
+			Stroke = Color3.fromRGB(104, 80, 160), StrokeOn = Color3.fromRGB(120, 230, 220),
+			Text = Color3.fromRGB(238, 232, 255), Sub = Color3.fromRGB(170, 154, 210),
+			Accent = Color3.fromRGB(120, 230, 220), AccentText = Color3.fromRGB(10, 20, 30),
+			Off = Color3.fromRGB(34, 24, 60), KnobOff = Color3.fromRGB(122, 104, 170),
 		},
 		grad = {
-			Main = { Color3.fromRGB(8, 12, 24), Color3.fromRGB(36, 66, 84) },
-			Rail = { Color3.fromRGB(74, 50, 30), Color3.fromRGB(20, 16, 14) },
-			Card = { Color3.fromRGB(40, 36, 36), Color3.fromRGB(12, 18, 28) },
-			Toast = { Color3.fromRGB(72, 50, 32), Color3.fromRGB(18, 16, 18) },
-			Border = { Color3.fromRGB(226, 184, 110), Color3.fromRGB(90, 58, 30) },
+			Main = { Color3.fromRGB(10, 6, 24), Color3.fromRGB(58, 30, 92) },
+			Rail = { Color3.fromRGB(66, 40, 110), Color3.fromRGB(14, 10, 28) },
+			Card = { Color3.fromRGB(42, 28, 72), Color3.fromRGB(14, 10, 30) },
+			Toast = { Color3.fromRGB(66, 40, 110), Color3.fromRGB(16, 10, 30) },
+			Border = { Color3.fromRGB(120, 230, 220), Color3.fromRGB(92, 48, 160) },
 		},
-		preview = { Color3.fromRGB(36, 66, 84), Color3.fromRGB(212, 164, 88) },
+		preview = { Color3.fromRGB(46, 30, 76), Color3.fromRGB(120, 230, 220) },
 	},
 }
 
 local ThemeOrder = { "Terminal" }
-local SecretOrder = { "Sakura Tree", "Eclipse", "Pixel", "Norsemen" }
-local SecretThemes = { ["Sakura Tree"] = true, ["Eclipse"] = true, ["Pixel"] = true, ["Norsemen"] = true }
+local SecretOrder = { "Sakura Tree", "Eclipse", "Pixel", "Arcane" }
+local SecretThemes = { ["Sakura Tree"] = true, ["Eclipse"] = true, ["Pixel"] = true, ["Arcane"] = true }
 local SecretUnlocked = false
 local CurrentThemeName = ThemeOrder[1]
 
@@ -1165,8 +1165,8 @@ function FXExtra.step(it, t, dt, reshape)
 		local on = math.floor(t * 2.5) % 2 == 0
 		it.a.Visible = on
 		it.b.Visible = not on
-	elseif k == "rune" then
-		it.lbl.GroupTransparency = 0.25 + 0.35 * math.sin(t * 1.2 + it.phase) ^ 2
+	elseif k == "spin" then
+		it.lbl.Rotation = (t * it.speed) % 360
 	elseif k == "pine" then
 		it.lbl.Rotation = math.sin(t * 0.6 + it.phase) * 0.8
 	elseif k == "glow" then
@@ -1671,7 +1671,7 @@ function FXExtra.pixelFrame(parent, pw, ph, topText, botText)
 	return A.root, { kind = "pixelmarq", lbl = A.root, a = gA, b = gB }
 end
 
--- NORSEMEN (northern lights, stars, falling snow, carved runes, a longship rocking on the sea; oak + bronze frame) ----
+-- ARCANE (turning rune circles, crystal, drifting symbols; rune + knotwork frame) ----
 function FXExtra.symRow(pat, shift, n)
 	local k = #pat
 	local t = table.create(n)
@@ -1683,12 +1683,11 @@ function FXExtra.symRow(pat, shift, n)
 end
 
 do
-local NO_OAK = Color3.fromRGB(46, 30, 20)
-local NO_BRONZE = Color3.fromRGB(205, 160, 90)
-local NO_IRON = Color3.fromRGB(150, 160, 170)
-local NO_BONE = Color3.fromRGB(236, 228, 208)
-local NO_BLOOD = Color3.fromRGB(142, 38, 32)
-local NO_SEA = { Color3.fromRGB(70, 120, 150), Color3.fromRGB(110, 165, 190), Color3.fromRGB(190, 220, 232) }
+local NO_OAK = Color3.fromRGB(28, 16, 48)
+local NO_BRONZE = Color3.fromRGB(120, 230, 220)
+local NO_IRON = Color3.fromRGB(150, 110, 220)
+local NO_BONE = Color3.fromRGB(238, 232, 255)
+local NO_BLOOD = Color3.fromRGB(92, 48, 160)
 
 -- rune strokes on an 8 x 14 grid, drawn as lines so they look the same in every font
 local RUNES = {
@@ -1706,37 +1705,22 @@ local function drawRune(A, i, x, y, color)
 	end
 end
 
-local function circle(A, x, y, size, color, rim)
-	local f = A.box(x, y, size, size, 0, color, 0)
-	A.round(f)
-	A.outline(f, 2, rim)
-	return f
+local function gem(A, x, y, size)
+	A.outline(A.box(x, y, size, size, 45, NO_BLOOD, 0), 2, NO_BRONZE)
+	A.outline(A.box(x, y, size / 2, size / 2, 45, NO_IRON, 0), 1, NO_BONE)
 end
 
-local function shield(A, x, y, size)
-	circle(A, x, y, size, NO_BLOOD, NO_IRON)
-	A.line(x - size / 2 + 2, y, x + size / 2 - 2, y, 3, NO_BONE, 0)
-	A.line(x, y - size / 2 + 2, x, y + size / 2 - 2, 3, NO_BONE, 0)
-	circle(A, x, y, math.floor(size / 3), NO_BRONZE, NO_OAK)
-end
-
-local function ink(col, str)
-	return "<font color='" .. col .. "'>" .. str .. "</font>"
-end
-
--- rich text, never uses & < >
-local LONGSHIP = table.concat({
-	ink("#8e2620", "           |~~~      "),
-	ink("#c9a06a", "      _____|_____    "),
-	ink("#ece4d0", "     /") .. ink("#8e2620", "##") .. ink("#ece4d0", "  ") .. ink("#8e2620", "##") .. ink("#ece4d0", "  ##\\   "),
-	ink("#ece4d0", "    |") .. ink("#8e2620", "##") .. ink("#ece4d0", "   ") .. ink("#8e2620", "##") .. ink("#ece4d0", "   ##|  "),
-	ink("#ece4d0", "     \\") .. ink("#8e2620", "##") .. ink("#ece4d0", "__") .. ink("#8e2620", "##") .. ink("#ece4d0", "__##/   "),
-	ink("#c9a06a", " @}        |       {@ "),
-	ink("#a8763e", "  \\\\__") .. ink("#cd5a46", "(O)") .. ink("#96a0aa", "(@)") .. ink("#cd5a46", "(O)") .. ink("#96a0aa", "(@)") .. ink("#cd5a46", "(O)") .. ink("#a8763e", "__// "),
-	ink("#8a5c30", "   \\_______________/  "),
+local CRYSTAL = table.concat({
+	"    /\\    ",
+	"   /  \\   ",
+	"  / /\\ \\  ",
+	" { {==} } ",
+	"  \\ \\/ /  ",
+	"   \\  /   ",
+	"    \\/    ",
 }, "\n")
 
-function FXExtra.norse(fxItems, FX)
+function FXExtra.arcane(fxItems, FX)
 	local function textLabel(props)
 		local base = { BackgroundTransparency = 1, Font = Enum.Font.Code, ZIndex = 30, Parent = FX }
 		for k, v in pairs(props) do
@@ -1745,76 +1729,47 @@ function FXExtra.norse(fxItems, FX)
 		return new("TextLabel", base)
 	end
 
-	-- northern lights
-	for i, col in ipairs({ Color3.fromRGB(90, 220, 160), Color3.fromRGB(80, 190, 210), Color3.fromRGB(150, 120, 220) }) do
-		local lbl = textLabel({
-			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(360, 66 + i * 20), Size = UDim2.fromOffset(760, 18),
-			Text = FXExtra.symRow("~-~=~--~", i * 3, 110), TextSize = 18, TextColor3 = col, TextTransparency = 0.72,
-			Rotation = (i - 2) * 2,
-		})
-		table.insert(fxItems, { kind = "glow", lbl = lbl, base = 0.72, phase = i * 2 })
-	end
-
-	-- stars
-	for _ = 1, 30 do
-		local lbl = textLabel({
-			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(12, 12), Text = rndc(".*+'"),
-			TextSize = math.random(10, 14), TextColor3 = NO_BONE, TextTransparency = 0.5,
-		})
-		table.insert(fxItems, {
-			kind = "star", lbl = lbl, x = math.random(0, 720), y = math.random(0, 220),
-			speed = math.random(2, 5), phase = math.random() * 6.28, rate = 1 + math.random() * 2,
-		})
-	end
-
-	-- glowing runes down the right side
-	for i = 1, 6 do
-		local A = newArt(668, 66 + i * 40, 24, 26, NO_BRONZE)
+	-- two rune circles turning against each other
+	for n, ring in ipairs({ { count = 12, r = 118, speed = 6 }, { count = 6, r = 72, speed = -10 } }) do
+		local A = newArt(390, 100, 300, 300, NO_BRONZE)
 		A.root.Parent, A.root.ZIndex = FX, 30
-		drawRune(A, i, 8, 6, NO_BRONZE)
-		table.insert(fxItems, { kind = "rune", lbl = A.root, phase = i * 1.1 })
+		for i = 1, ring.count do
+			local a = i / ring.count * math.pi * 2
+			local x, y = 150 + math.cos(a) * ring.r, 150 + math.sin(a) * ring.r
+			drawRune(A, i + n, x - 4, y - 7, n == 1 and NO_BRONZE or NO_IRON)
+			local b = (i + 1) / ring.count * math.pi * 2
+			local edge = ring.r + 18
+			A.line(150 + math.cos(a) * edge, 150 + math.sin(a) * edge,
+				150 + math.cos(b) * edge, 150 + math.sin(b) * edge, 1, NO_IRON, 0.3)
+		end
+		A.root.GroupTransparency = 0.45
+		table.insert(fxItems, { kind = "spin", lbl = A.root, speed = ring.speed })
 	end
 
-	-- the longship
-	local ship = textLabel({
-		AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(530, 466),
-		AutomaticSize = Enum.AutomaticSize.XY, Size = UDim2.fromOffset(0, 0), RichText = true, Text = LONGSHIP,
-		TextSize = 15, LineHeight = 0.9, TextColor3 = Color3.new(1, 1, 1), TextTransparency = 0.08,
+	-- glowing crystal in the middle
+	local crystal = textLabel({
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(540, 250), Size = UDim2.fromOffset(120, 120),
+		Text = CRYSTAL, TextSize = 14, TextColor3 = NO_BRONZE, TextTransparency = 0.3,
 	})
-	table.insert(fxItems, { kind = "pine", lbl = ship, phase = 0 }) -- "pine" = gentle sway
+	table.insert(fxItems, { kind = "glow", lbl = crystal, base = 0.3, phase = 0 })
 
-	-- rolling sea ("lava" = a row of symbols that scrolls)
-	for i, row in ipairs({
-		{ y = 462, pat = "~^~-.__.-", rate = 3, dir = 1 },
-		{ y = 473, pat = "_.-~^~-._", rate = 4, dir = -1 },
-		{ y = 484, pat = "~~-_~^~_-", rate = 5, dir = 1 },
-	}) do
+	-- the border symbols drifting upward
+	for _ = 1, 40 do
 		local lbl = textLabel({
-			AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(360, row.y), Size = UDim2.fromOffset(720, 14),
-			Text = FXExtra.symRow(row.pat, 0, 110), TextSize = 13, TextColor3 = NO_SEA[i], TextTransparency = 0.1,
+			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("{}=-/*"),
+			TextSize = math.random(11, 16), TextColor3 = math.random() < 0.5 and NO_BRONZE or NO_IRON,
 		})
 		table.insert(fxItems, {
-			kind = "lava", lbl = lbl, pat = row.pat, rate = row.rate, dir = row.dir, last = 0, phase = i,
+			kind = "ember", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
+			speed = math.random(10, 30), phase = math.random() * 6.28, rate = 1 + math.random(),
 		})
 	end
 
-	-- falling snow
-	for _ = 1, 30 do
-		local lbl = textLabel({
-			AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(14, 14), Text = rndc("*.+'"),
-			TextSize = math.random(10, 15), TextColor3 = NO_BONE, TextTransparency = 0.45,
-		})
-		table.insert(fxItems, {
-			kind = "snow", lbl = lbl, x = math.random(0, 720), y = math.random(0, 480),
-			speed = math.random(14, 38), phase = math.random() * 6.28,
-		})
-	end
-
-	table.insert(fxItems, { kind = "static", lbl = FXExtra.norseBorder(Main, 720, 480, "~ NORSEMEN ~", "-=* VALHALLA *=-") })
+	table.insert(fxItems, { kind = "static", lbl = FXExtra.arcaneBorder(Main, 720, 480, "~ ARCANE ~", "-=* RUNEBOUND *=-") })
 end
 
--- carved oak frame with shield corners, reusable on any window (pw/ph = window size)
-function FXExtra.norseBorder(parent, pw, ph, topText, botText)
+-- rune frame with gem corners, reusable on any window (pw/ph = window size)
+function FXExtra.arcaneBorder(parent, pw, ph, topText, botText)
 	local pad = 26
 	local W, H = pw + pad * 2, ph + pad * 2
 	local A = newArt(-pad, -pad, W, H, NO_BRONZE)
@@ -1855,12 +1810,12 @@ function FXExtra.norseBorder(parent, pw, ph, topText, botText)
 	end
 
 	for _, c in ipairs({ { 13, 13 }, { W - 13, 13 }, { 13, H - 13 }, { W - 13, H - 13 } }) do
-		shield(A, c[1], c[2], 24)
+		gem(A, c[1], c[2], 24)
 	end
-	shield(A, 90, H - 14, 30) -- where Olden Days has its wax seal
+	gem(A, 90, H - 14, 30) -- where Olden Days has its wax seal
 	return A.root
 end
-end -- norsemen
+end -- arcane
 end -- extra theme art
 
 ----------------------------------------------------------------------
@@ -1967,7 +1922,7 @@ local function buildSakura()
 end
 
 local EXTRA_KINDS = {
-	sframe = true, rune = true, pixelcat = true, pixelcloud = true,
+	sframe = true, spin = true, pixelcat = true, pixelcloud = true,
 	pixelstar = true, pixelshoot = true, pixellamp = true, pixelbird = true, pixelflock = true, pixelmarq = true,
 	pine = true, glow = true, lava = true,
 	ember = true, flame = true, lantern = true, oakcanopy = true, leaf = true, corona = true, snow = true,
@@ -1986,8 +1941,8 @@ function setThemeFX(name)
 		FXExtra.eclipse(fxItems, FX)
 	elseif name == "Pixel" then
 		FXExtra.pixel(fxItems, FX)
-	elseif name == "Norsemen" then
-		FXExtra.norse(fxItems, FX)
+	elseif name == "Arcane" then
+		FXExtra.arcane(fxItems, FX)
 	else
 		return
 	end
@@ -2105,8 +2060,8 @@ end
 ----------------------------------------------------------------------
 local function resolveTheme(arg)
 	local l = arg:lower()
-	if l:find("norse") or l:find("viking") or l:find("valhalla") or l:find("rune") then
-		return "Norsemen"
+	if l:find("arcane") or l:find("magic") or l:find("rune") then
+		return "Arcane"
 	elseif l:find("eclipse") or l:find("lunar") or l:find("moon") then
 		return "Eclipse"
 	elseif l:find("pixel") or l:find("cat") then
@@ -2545,7 +2500,7 @@ local CMD_LIST = {
 	{ h = "SECRET" },
 	{ ">_Theme=SakuraTree", "secret theme (locked until the reveal code is sent). Also: sakura" },
 	{ ">_Theme=Pixel", "secret theme (evening pixel sky: twinkling stars, shooting star, moon, utility pole with power lines, a bird on the wire, flickering lamp, a cat swinging its tail, marquee-light frame). Also: pixel, cat" },
-	{ ">_Theme=Norsemen", "secret theme (northern lights, carved runes, a longship on the sea, oak frame with shields). Also: norse, viking, valhalla, rune" },
+	{ ">_Theme=Arcane", "secret theme (turning rune circles, a glowing crystal, drifting symbols, rune border). Also: magic, rune" },
 	{ ">_Theme=Eclipse", "secret theme (midnight + corona, aged chart frame). Also: lunar, moon" },
 	{ ">_ImportBackup=True", "startup password only" },
 	{ ">_ConsolePermission=True", "startup password only" },
@@ -2580,7 +2535,7 @@ do
 		["Eclipse"] = ecRoot,
 		["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, 470, 400, "~ COMMANDS ~", "-=* HANAMI *=-")),
 		["Pixel"] = pxRoot,
-		["Norsemen"] = FXExtra.norseBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* VALHALLA *=-"),
+		["Arcane"] = FXExtra.arcaneBorder(Frame, 470, 400, "~ COMMANDS ~", "-=* RUNEBOUND *=-"),
 	}
 	cmdBorders["Olden Days"].Visible = false
 	CmdBorderHook = function(name)
@@ -3732,7 +3687,7 @@ do
 			["Eclipse"] = FXExtra.eclipseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* TOTALITY *=-"),
 			["Sakura Tree"] = (FXExtra.sakuraFrame(Frame, PW, PH, "~ COMBAT ~", "-=* HANAMI *=-")),
 			["Pixel"] = pxRoot,
-			["Norsemen"] = FXExtra.norseBorder(Frame, PW, PH, "~ COMBAT ~", "-=* VALHALLA *=-"),
+			["Arcane"] = FXExtra.arcaneBorder(Frame, PW, PH, "~ COMBAT ~", "-=* RUNEBOUND *=-"),
 		}
 		anim = { ["Pixel"] = pxItem }
 	end
