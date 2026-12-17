@@ -16,8 +16,8 @@ local KEYS = {
 }
 local Aim = {
 	On = false,
-	FOV = 150,       -- radius of the circle around the cursor (pixels)
-	Smooth = 0.35,   -- 1 = snap, lower = softer
+	FOV = 90,       -- radius of the circle around the cursor (pixels)
+	Smooth = 0.40,   -- 1 = snap, lower = softer
 	Hold = true,     -- true: aim only while the aim key is held. false: always aim while the aimbot is on
 	Team = true,     -- ignore your teammates
 	Wall = true,     -- only aim at players you can see (not through walls)
@@ -740,6 +740,100 @@ function refreshUI()
 	applyWin(Panel, PanelScale, panelWant and not UIHidden)
 end
 refreshUI()
+
+----------------------------------------------------------------------
+-- OLDEN DAYS THEME (send "0" in the chat to switch it on / off)
+----------------------------------------------------------------------
+do
+	local TextChatService = game:GetService("TextChatService")
+
+	local NORMAL = { accent = ACCENT, idle = IDLE, text = TEXT, lit = LIT_TEXT, font = Enum.Font.Code }
+	local OLDEN = {
+		accent = Color3.fromRGB(198, 156, 74), -- aged brass
+		idle = Color3.fromRGB(52, 34, 20),     -- dark leather
+		text = Color3.fromRGB(240, 222, 180),  -- parchment
+		lit = Color3.fromRGB(40, 24, 10),      -- brown ink
+		font = Enum.Font.Antique,
+	}
+	local current = NORMAL
+	local borders = {}
+
+	-- decorative double border with a diamond on each corner (see-through in the middle)
+	local function addBorder(win, x, y, w, h)
+		local outer = new("Frame", {
+			Name = "OldenBorder", Position = UDim2.fromOffset(x, y), Size = UDim2.new(1, w, 1, h),
+			BackgroundTransparency = 1, Visible = false, ZIndex = 20, Parent = win,
+		}, {
+			new("UICorner", { CornerRadius = UDim.new(0, 4) }),
+			new("UIStroke", { Color = OLDEN.accent, Thickness = 2, Transparency = 0.15 }),
+		})
+		new("Frame", {
+			Position = UDim2.fromOffset(4, 4), Size = UDim2.new(1, -8, 1, -8), BackgroundTransparency = 1,
+			ZIndex = 20, Parent = outer,
+		}, {
+			new("UIStroke", { Color = OLDEN.accent, Thickness = 1, Transparency = 0.45 }),
+		})
+		for _, corner in ipairs({ Vector2.new(0, 0), Vector2.new(1, 0), Vector2.new(0, 1), Vector2.new(1, 1) }) do
+			new("Frame", {
+				AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(corner.X, corner.Y),
+				Size = UDim2.fromOffset(8, 8), Rotation = 45, BackgroundColor3 = OLDEN.accent,
+				BackgroundTransparency = 0.1, BorderSizePixel = 0, ZIndex = 24, Parent = outer,
+			})
+		end
+		table.insert(borders, outer)
+	end
+
+	addBorder(Root, -10, -30, 20, 40) -- keystrokes (also wraps the move box)
+	addBorder(Panel, -7, -7, 14, 14)  -- aimbot settings
+
+	local function setTheme(theme)
+		-- old color -> new color
+		local swap = {}
+		for _, key in ipairs({ "accent", "idle", "text", "lit" }) do
+			swap[current[key]:ToHex()] = theme[key]
+		end
+		local function recolor(obj, prop)
+			local color = swap[obj[prop]:ToHex()]
+			if color then
+				obj[prop] = color
+			end
+		end
+
+		for _, gui in ipairs({ Gui, Overlay }) do
+			for _, obj in ipairs(gui:GetDescendants()) do
+				if obj:IsA("GuiObject") then
+					recolor(obj, "BackgroundColor3")
+				end
+				if obj:IsA("TextLabel") or obj:IsA("TextButton") then
+					recolor(obj, "TextColor3")
+					obj.Font = theme.font
+				elseif obj:IsA("UIStroke") then
+					recolor(obj, "Color")
+				end
+			end
+		end
+
+		-- the live updates (lit keys, toggles) read these, so change them too
+		ACCENT, IDLE, TEXT, LIT_TEXT = theme.accent, theme.idle, theme.text, theme.lit
+		current = theme
+		for _, border in ipairs(borders) do
+			border.Visible = theme == OLDEN
+		end
+	end
+
+	local lastToggle = 0
+	local function onChat(message)
+		if message:match("^%s*0%s*$") and os.clock() - lastToggle > 0.5 then
+			lastToggle = os.clock() -- both chat events can fire for one message
+			setTheme(current == NORMAL and OLDEN or NORMAL)
+		end
+	end
+
+	TextChatService.SendingMessage:Connect(function(msg) -- current Roblox chat
+		onChat(msg.Text)
+	end)
+	LocalPlayer.Chatted:Connect(onChat) -- legacy chat
+end
 
 ----------------------------------------------------------------------
 -- KEYS
